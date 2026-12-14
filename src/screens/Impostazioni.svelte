@@ -5,6 +5,7 @@
   import { profiles } from '../lib/config/load';
   import { isNative } from '../lib/native/platform';
   import { router } from '../lib/router.svelte';
+  import { store } from '../lib/store/store.svelte';
   import BigButton from '../ui/BigButton.svelte';
   import Card from '../ui/Card.svelte';
   import Chip from '../ui/Chip.svelte';
@@ -112,6 +113,9 @@
           <input type="file" accept="application/json,.json" onchange={importFile} />
         </label>
         {#each errors as e (e)}<p class="err" role="alert">{e}</p>{/each}
+        {#if import.meta.env.DEV}
+          <BigButton variant="secondary" icon="database" onclick={() => { store.loadDemo(); snack.show(it.settings.demoLoaded); }}>{it.settings.demoData}</BigButton>
+        {/if}
       </Card>
     </section>
   </div>

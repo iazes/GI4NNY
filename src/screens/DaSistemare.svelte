@@ -17,7 +17,7 @@
   // anything it would write still waits for Conferma in the conversation.
   function fix(id: string, testo: string) {
     assistantUi.show();
-    if (assistantUi.send(testo)) store.dati = { ...store.dati, daSistemare: store.dati.daSistemare.filter((x) => x.id !== id) };
+    if (assistantUi.send(testo)) store.commit({ ...store.dati, daSistemare: store.dati.daSistemare.filter((x) => x.id !== id) });
   }
 </script>
 

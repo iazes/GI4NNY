@@ -8,7 +8,7 @@ Updated by the agent at the end of every milestone. Newest log entry on top.
 | M0 Scaffold, CI | done | CI green, debug APK only until signing secrets exist |
 | M1 Design system, shell | done | 20 screens on demo data, light and dark, screenshots checked by hand |
 | M2 Security, config, onboarding | done | Native parts (biometric, FLAG_SECURE, font scale) built in CI, not yet tried on a phone |
-| M3 Data layer | todo | |
+| M3 Data layer | done | Encrypted store with daily copies; restart keeping data still to try on a phone |
 | M4 Voice (on-device) | todo | `speech.ts` interface ready, native recognizer is the TODO |
 | M5 Local bot | partly done | Offline Italian bot with 13 intents, confirm card, fallback; writes in memory until M3 |
 | M6 Clienti, Agenda, Oggi | todo | |
@@ -54,6 +54,8 @@ Updated by the agent at the end of every milestone. Newest log entry on top.
 - Not verifiable here: glass and scroll-driven titles inside the Android WebView, speech on the phone (M4).
 
 ## Log
+- 2026-12-14 · M3 data layer: AES-GCM store file with atomic write, 3 daily copies and recovery, key in secure storage, migrations, 30-day purge of deleted records. Every change goes through `store.commit()` and is saved after 400 ms or when the app goes to the background. Bot writes are now kept. Tests: round-trip, tampering, damaged file recovery, v1→v2 fixture, 5 000 records under 300 ms, e2e reload keeps a new client. Also: fade under the floating tab bar. Next: M4 voice.
+- 2026-12-14 · Direction change by Nicola: no API keys or cloud AI, an offline Italian bot (Gianny), Apple-style design. Done in the commits before this entry.
 - 2026-12-14 · Change of direction from Nicola: no API keys, a local bot, Apple-style design, all in Italian. Removed every cloud AI piece (key step, settings, config, CSP host, tests). Built "Gianny", an on-device rule-based Italian assistant (numbers and dates in words, 13 intents, vocabulary in config, confirm card for every write, fallback chips) wired into the assistant sheet. Redesigned tokens, components and every screen (glass only on the floating layer). Documents are now entered by hand. Docs and decisions D19–D27 updated. Next: Session B (M3 data layer, M4 on-device voice, M5 bot completion).
 - 2026-12-14 · Session A done: M0 scaffold and CI, M1 design system and demo shell, M2 lock, config, onboarding, settings. 23 unit tests, 45 e2e tests. A fresh install now shows onboarding first and locks only after it. Next: Session B (M3 data layer, M4 voice) on request.
 - 2026-12-14 · Project prepared (docs, vendored skills, CI skeleton, config, graph). No app code yet. Next: Session A (M0–M2).

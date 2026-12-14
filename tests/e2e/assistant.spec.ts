@@ -39,6 +39,15 @@ test.describe('assistant (offline, on the phone)', () => {
     await expect(page.getByRole('link', { name: /Mario Bruno/ })).toBeVisible();
   });
 
+  test('a confirmed client is still there after the app restarts', async ({ page }) => {
+    await say(page, 'nuovo cliente Carla Persistente 3339998877');
+    await page.getByRole('region', { name: 'Ho capito così:' }).getByRole('button', { name: 'Conferma' }).click();
+    await expect(page.getByRole('log')).toContainText('Carla Persistente');
+    await page.waitForTimeout(700); // the store saves 400 ms after a change
+    await page.goto('/#/clienti');
+    await expect(page.getByRole('link', { name: /Carla Persistente/ })).toBeVisible();
+  });
+
   test('Annulla writes nothing; Correggi puts the phrase back to fix it', async ({ page }) => {
     await say(page, 'nuovo cliente Paolo Ferri 3471112222');
     await page.getByRole('region', { name: 'Ho capito così:' }).getByRole('button', { name: 'Annulla' }).click();

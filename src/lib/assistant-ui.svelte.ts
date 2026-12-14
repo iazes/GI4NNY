@@ -86,7 +86,7 @@ class AssistantUi {
     if (!turn || turn.from !== 'bot' || turn.state !== 'open' || !turn.reply.confirm) return;
     const now = new Date();
     const out = apply(turn.reply.confirm.draft, store.dati, now);
-    store.dati = out.dati;
+    store.commit(out.dati);
     turn.state = 'confirmed';
     turn.said = savedText(turn.reply.confirm.draft, now);
     snack.show(turn.said, { label: say.see, run: () => this.go(out.route) });

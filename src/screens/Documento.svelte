@@ -42,12 +42,12 @@
     if (data.trim() && !when) return void (dateError = it.archivio.badDate);
     dateError = '';
     const now = toLocalIso(new Date());
-    store.dati = {
+    store.commit({
       ...d,
       documenti: d.documenti.map((v) =>
         v.id === x.id ? { ...v, numero: numero.trim() || undefined, data: when ? toLocalIso(when) : v.data, verificato: true, updatedAt: now } : v,
       ),
-    };
+    });
     snack.show(it.archivio.savedChecked);
   }
 </script>

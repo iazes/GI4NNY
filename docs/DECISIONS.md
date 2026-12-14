@@ -84,5 +84,23 @@ Why: five labels at 16 px need the full width of the capsule at 412 px; putting 
 **D26 · One scroll container with large titles that collapse.**
 Why: the `main` element scrolls, so the large title scrolls away and a small title fades into a sticky bar via CSS scroll-driven animations (no JS listener). Without support the large title simply scrolls away. The bar uses a scroll-edge fade, not a blur, to keep backdrop-filter to the few floating elements.
 
-**D27 · Assistant writes are in memory until M3.**
+**D27 · Assistant writes are in memory until M3.** (Superseded by D28: they are saved now.)
 Why: the data layer (encrypted store) is M3. Confirmed writes update the reactive store now and will persist once M3 lands; nothing else changes in the bot.
+
+**D28 · One write path: `store.commit(next)`, saved 400 ms later or when the app goes to the background.**
+Why: every screen and the bot already produced a new `Dati` value; a single commit point keeps saving, debouncing and "never overwrite an unreadable file" in one place.
+
+**D29 · The schema version is written in clear in the file header and authenticated by the AES-GCM additional data.**
+Why: the loader must know which migrations to run before decrypting; the AAD makes a changed version number fail to decrypt.
+
+**D30 · Daily copies are rotated before the first write of a new day, three kept.**
+Why: a damaged current file loses at most today's changes; the app says so with a notice.
+
+**D31 · In a browser the store uses IndexedDB with a fixed development key and starts from demo data.**
+Why: Playwright and dev need content on every screen; this data never reaches a phone. On the phone a fresh install starts empty, and "Carica dati di prova" exists only in dev builds.
+
+**D32 · No precomputed `searchText`; search normalizes on the fly.**
+Why: a few thousand records at most; the 5 000-record load test passes with time to spare, and one fewer derived field cannot go stale. Revisit if search feels slow on the phone.
+
+**D33 · `@capacitor/filesystem` 8.1 added (listed in ARCHITECTURE §2).**
+Why: the store file lives in `Directory.Data/gi4nny/`, the app's private directory.

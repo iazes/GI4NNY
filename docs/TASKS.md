@@ -45,10 +45,10 @@ Session plan (the kickoff prompt says which range to run):
 **Accept**: fresh install → onboarding → lock works on device (manual check list in PROGRESS.md); PIN hash never appears in Preferences, logs or the JSON store (unit test greps the serialized config); CI green.
 
 ## M3 — Data layer  ·  read: ARCHITECTURE §4
-- [ ] `models.ts`, `store.svelte.ts` (runes; typed CRUD; soft delete; `searchText`), `queries.ts` (oggi, in attesa, senza posa, agenda range, search), `migrations.ts`.
-- [ ] `persist/crypto.ts` (AES-GCM, key from secure storage), `encrypted-file.ts` (atomic write + rotation + recovery), `indexeddb.ts`, `memory.ts`. Adapter chosen by platform.
-- [ ] `format/money.ts`, `format/measure.ts`, `format/date.ts` with exhaustive tests (it-IT: "€ 1.234,50", "1.200 × 1.450 mm", input "120 cm" → 1200 mm, "1,2 m" → 1200).
-- [ ] Replace demo memory data with the real store (demo data only via Settings → "Carica dati di prova" in dev builds).
+- [x] `models.ts`, `store.svelte.ts` (runes; typed CRUD; soft delete; `searchText`), `queries.ts` (oggi, in attesa, senza posa, agenda range, search), `migrations.ts`.
+- [x] `persist/crypto.ts` (AES-GCM, key from secure storage), `encrypted-file.ts` (atomic write + rotation + recovery), `indexeddb.ts`, `memory.ts`. Adapter chosen by platform.
+- [x] `format/money.ts`, `format/measure.ts`, `format/date.ts` with exhaustive tests (it-IT: "€ 1.234,50", "1.200 × 1.450 mm", input "120 cm" → 1200 mm, "1,2 m" → 1200).
+- [x] Replace demo memory data with the real store (demo data only via Settings → "Carica dati di prova" in dev builds).
 **Accept**: tests cover round-trip encrypt/decrypt, corrupted file recovery, migration v1→v2 fixture, 5 000-record load < 300 ms in Node; app restarts keep data on device (manual).
 
 ## M4 — Voice (on-device only)  ·  read: ARCHITECTURE §7, DESIGN.md §5 Assistente

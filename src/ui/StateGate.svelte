@@ -15,7 +15,8 @@
     <span class="sr-only">{it.states.loadingTitle}</span>
   </div>
 {:else if store.status === 'error'}
-  <EmptyState icon="triangle-exclamation-point" title={it.states.errorTitle} body={it.states.errorBody}>
+  {@const body = store.error === 'unreadable' ? it.states.unreadableBody : store.error === 'newer' ? it.states.newerBody : it.states.errorBody}
+  <EmptyState icon="triangle-exclamation-point" title={it.states.errorTitle} {body}>
     <BigButton onclick={() => store.load()}>{it.common.retry}</BigButton>
   </EmptyState>
 {:else}

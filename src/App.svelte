@@ -27,11 +27,14 @@
   import Icon from './ui/Icon.svelte';
   import MicButton from './ui/MicButton.svelte';
   import Snackbar from './ui/Snackbar.svelte';
+  import { snack } from './ui/snack.svelte';
   import TabBar from './ui/TabBar.svelte';
 
   onMount(() => {
     void config.load().then(() => lock.start());
-    store.load();
+    void store.load().then(() => {
+      if (store.restoredFrom) snack.show(it.states.restored);
+    });
     const online = () => (store.offline = false);
     const offline = () => (store.offline = true);
     window.addEventListener('online', online);

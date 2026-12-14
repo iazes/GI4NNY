@@ -7,7 +7,7 @@ const lucide = JSON.parse(readFileSync('node_modules/@iconify-json/lucide/icons.
 const simple = JSON.parse(readFileSync('node_modules/@iconify-json/simple-icons/icons.json', 'utf8'));
 
 const LUCIDE = [
-  'sun', 'users', 'hammer', 'calendar-days', 'archive', 'mic', 'phone', 'navigation', 'map-pin', 'plus',
+  'sun', 'users', 'hammer', 'calendar-days', 'archive', 'database', 'mic', 'phone', 'navigation', 'map-pin', 'plus',
   'chevron-left', 'chevron-right', 'chevron-down', 'check', 'x', 'clock', 'camera', 'image', 'send',
   'settings', 'search', 'wifi-off', 'lock', 'fingerprint-pattern', 'shield-check', 'trash', 'pencil', 'ruler',
   'receipt-euro', 'package', 'truck', 'loader-circle', 'circle-check', 'circle', 'file-text', 'file-check',

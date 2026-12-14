@@ -33,4 +33,4 @@ export const secure = {
   },
 };
 
-export const SECRET = { pinHash: 'app_pin' } as const;
+export const SECRET = { pinHash: 'app_pin', storeKey: 'store_key' } as const;

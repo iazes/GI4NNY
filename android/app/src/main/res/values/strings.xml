@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">GI4NNY</string>
+    <string name="title_activity_main">GI4NNY</string>
+    <string name="package_name">app.gi4nny</string>
+    <string name="custom_url_scheme">app.gi4nny</string>
+</resources>

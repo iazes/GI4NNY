@@ -85,6 +85,7 @@
   {/if}
   <!-- While the assistant sheet is open the screen behind it is inert (modal, HIG sheets). -->
   <main class="screen" bind:this={main} inert={assistantUi.open}><Screen /></main>
+  <div class="edge" aria-hidden="true"></div>
   <div class="nav" inert={assistantUi.open}><TabBar /></div>
   {#if !assistantUi.open}
     <div class="mic">
@@ -113,5 +114,17 @@
     position: fixed; z-index: 11;
     right: max(var(--float-gap), calc((100vw - var(--content-max)) / 2 + var(--float-gap)));
     bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + var(--float-gap) * 2);
+  }
+  /* Scroll edge effect (layout.md › Visual hierarchy): content fades out where it meets the
+     floating tab bar, instead of showing through the gap under it. */
+  .edge {
+    position: fixed;
+    z-index: 9;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(var(--tabbar) + var(--float-gap) * 2 + env(safe-area-inset-bottom));
+    background: linear-gradient(to bottom, transparent, var(--bg) 55%);
+    pointer-events: none;
   }
 </style>

@@ -39,6 +39,9 @@
     display: flex;
     padding: 4px;
     border-radius: var(--r-full);
+    /* Labels sit over scrolling text: the denser fill keeps them readable even where the
+       WebView renders no blur (Android, see liquid-glass.md › React Native / Android). */
+    background: var(--glass-strong);
   }
   .tab {
     flex: 1;

@@ -22,13 +22,7 @@ const SCHEMA = obj({
   assistant: obj({
     displayName: s({ nonEmpty: true }), spokenName: s(), speakReplies: b,
     speechRate: n({ min: 0.5, max: 2 }), micMode: s({ oneOf: ['hold', 'tap'] }),
-    silenceTimeoutMs: n({ min: 500, max: 10000, int: true }), promptFile: s(),
-    maxToolRounds: n({ min: 1, max: 12, int: true }), memoryTurns: n({ min: 0, max: 40, int: true }),
-  }),
-  ai: obj({
-    enabled: b, provider: s({ oneOf: ['anthropic'] }), model: s({ nonEmpty: true }), visionModel: s({ nonEmpty: true }),
-    maxTokens: n({ min: 100, max: 8000, int: true }), timeoutMs: n({ min: 3000, max: 120000, int: true }),
-    monthlyTokenSoftLimit: n({ min: 0, int: true }),
+    silenceTimeoutMs: n({ min: 500, max: 10000, int: true }), memoryTurns: n({ min: 0, max: 40, int: true }),
   }),
   security: obj({
     lockOnOpen: b, relockAfterMinutes: n({ min: 0, max: 60 }), flagSecure: b, allowAppPinFallback: b,

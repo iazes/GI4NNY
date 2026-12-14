@@ -3,10 +3,10 @@ import type { Plugin } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 
 // Content Security Policy, added to the built index.html only (the dev server needs inline HMR scripts).
-// The only network host allowed is the AI provider. See docs/SECURITY.md.
+// The app makes no network calls: connect-src is 'self' only. See docs/SECURITY.md.
 const CSP = [
   "default-src 'self'",
-  "connect-src 'self' https://api.anthropic.com",
+  "connect-src 'self'",
   "img-src 'self' data: blob:",
   "media-src 'self' blob:",
   "style-src 'self' 'unsafe-inline'",

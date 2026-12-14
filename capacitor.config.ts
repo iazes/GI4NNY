@@ -5,8 +5,9 @@ const config: CapacitorConfig = {
   appName: 'GI4NNY',
   webDir: 'dist',
   android: { allowMixedContent: false },
+  // No network calls from the app: the native HTTP bridge stays off.
   plugins: {
-    CapacitorHttp: { enabled: true },
+    CapacitorHttp: { enabled: false },
   },
 };
 

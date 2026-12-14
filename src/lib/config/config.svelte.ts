@@ -1,7 +1,6 @@
-// Reactive configuration. Overrides persist in Preferences (non-secret). The API key is in secure storage.
+// Reactive configuration. Overrides persist in Preferences (non-secret). The only secret (app PIN) is in pin.ts.
 import { setFlagSecure } from '../native/app-security';
 import { prefs } from '../native/prefs';
-import { SECRET, secure } from '../native/secure';
 import { defaults } from './defaults';
 import { buildConfig, parseImported, profileById } from './load';
 import type { Config } from './types';
@@ -23,7 +22,6 @@ class ConfigStore {
   value = $state<Config>(defaults);
   loaded = $state(false);
   onboarded = $state(false);
-  hasApiKey = $state(false);
   private overrides: Json = {};
 
   get profile() {
@@ -41,7 +39,6 @@ class ConfigStore {
     }
     this.value = buildConfig(this.overrides).config;
     this.onboarded = (await prefs.get(KEY_ONBOARDED)) === '1';
-    this.hasApiKey = await secure.has(SECRET.aiApiKey);
     this.loaded = true;
     this.apply();
   }
@@ -77,15 +74,6 @@ class ConfigStore {
   async finishOnboarding() {
     this.onboarded = true;
     await prefs.set(KEY_ONBOARDED, '1');
-  }
-
-  async setApiKey(key: string) {
-    await secure.set(SECRET.aiApiKey, key.trim());
-    this.hasApiKey = true;
-  }
-  async removeApiKey() {
-    await secure.remove(SECRET.aiApiKey);
-    this.hasApiKey = false;
   }
 
   /** Theme and text size from the config. */

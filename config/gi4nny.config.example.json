@@ -16,19 +16,7 @@
     "speechRate": 1.0,
     "micMode": "hold",
     "silenceTimeoutMs": 1800,
-    "promptFile": "prompts/assistant.it.md",
-    "maxToolRounds": 6,
     "memoryTurns": 10
-  },
-
-  "ai": {
-    "enabled": true,
-    "provider": "anthropic",
-    "model": "claude-haiku-5-5",
-    "visionModel": "claude-sonnet-5-5",
-    "maxTokens": 800,
-    "timeoutMs": 25000,
-    "monthlyTokenSoftLimit": 2000000
   },
 
   "security": {
@@ -56,8 +44,7 @@
     "archivio": true,
     "certificazioni": true,
     "commercialista": false,
-    "briefing": true,
-    "aiDocumentReading": true
+    "briefing": true
   },
 
   "units": {

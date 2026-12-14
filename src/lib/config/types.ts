@@ -24,18 +24,7 @@ export interface Config {
     speechRate: number;
     micMode: 'hold' | 'tap';
     silenceTimeoutMs: number;
-    promptFile: string;
-    maxToolRounds: number;
     memoryTurns: number;
-  };
-  ai: {
-    enabled: boolean;
-    provider: string;
-    model: string;
-    visionModel: string;
-    maxTokens: number;
-    timeoutMs: number;
-    monthlyTokenSoftLimit: number;
   };
   security: { lockOnOpen: boolean; relockAfterMinutes: number; flagSecure: boolean; allowAppPinFallback: boolean };
   ui: { theme: 'system' | 'light' | 'dark'; textScale: number; tabs: string[]; labels: Record<string, string> };
@@ -53,6 +42,3 @@ export interface Config {
   business: Record<string, string>;
   suppliers: SupplierConfig[];
 }
-
-/** Secrets never live in Config. They are read from secure storage on demand. */
-export type SecretName = 'aiApiKey';

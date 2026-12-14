@@ -14,25 +14,11 @@
   import TopBar from '../ui/TopBar.svelte';
 
   let name = $state(config.value.user.name);
-  let newKey = $state('');
-  let showKeyField = $state(false);
-  let model = $state(config.value.ai.model);
   let errors = $state<string[]>([]);
 
   async function change(path: string, value: unknown) {
     errors = await config.update(path, value);
     if (!errors.length) snack.show(it.settings.saved);
-  }
-  async function saveKey() {
-    if (newKey.trim().length < 20) return;
-    await config.setApiKey(newKey);
-    newKey = '';
-    showKeyField = false;
-    snack.show(it.onboarding.keySaved);
-  }
-  async function removeKey() {
-    await config.removeApiKey();
-    snack.show(it.settings.keyRemoved);
   }
   async function exportConfig() {
     const text = config.exportJson();
@@ -110,28 +96,13 @@
     <section class="section">
       <h2>{it.settings.assistant}</h2>
       <Card flush>
-        <Toggle label={it.settings.aiOn} checked={config.value.ai.enabled} onchange={(v) => change('ai.enabled', v)} />
-      </Card>
-      <Card>
-        <p>{config.hasApiKey ? it.settings.keyStored : it.settings.keyMissing}</p>
-        {#if showKeyField || !config.hasApiKey}
-          <Field label={it.onboarding.keyLabel} type="password" placeholder={it.onboarding.keyPlaceholder} bind:value={newKey} />
-          <BigButton icon="check" disabled={newKey.trim().length < 20} onclick={saveKey}>{it.common.save}</BigButton>
-        {:else}
-          <BigButton variant="secondary" icon="pencil" onclick={() => (showKeyField = true)}>{it.settings.changeKey}</BigButton>
-          <BigButton variant="secondary" icon="trash" onclick={removeKey}>{it.settings.removeKey}</BigButton>
-        {/if}
-      </Card>
-      <Card>
-        <p>{it.settings.aiUsage}</p>
-        <p class="muted small">{it.settings.aiUsageSoon}</p>
+        <Toggle label={it.settings.speakReplies} checked={config.value.assistant.speakReplies} onchange={(v) => change('assistant.speakReplies', v)} />
       </Card>
     </section>
 
     <section class="section">
       <h2>{it.settings.advanced}</h2>
       <Card>
-        <Field label={it.settings.model} bind:value={model} oninput={() => model.trim() && change('ai.model', model.trim())} />
         <BigButton variant="secondary" icon="share-2" onclick={exportConfig}>{it.settings.exportConfig}</BigButton>
         <label class="file">
           <span class="fbtn"><span>{it.settings.importConfig}</span></span>

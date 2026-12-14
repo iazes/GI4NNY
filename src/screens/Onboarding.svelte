@@ -1,7 +1,6 @@
 <script lang="ts">
   import { BiometricAuth } from '@aparajita/capacitor-biometric-auth';
   import { it } from '../lib/i18n/it';
-  import { testApiKey, type KeyTest } from '../lib/assistant/api-key-test';
   import { config } from '../lib/config/config.svelte';
   import { profiles } from '../lib/config/load';
   import { lock } from '../lib/native/lock.svelte';
@@ -13,35 +12,22 @@
   import Icon from '../ui/Icon.svelte';
   import Segmented from '../ui/Segmented.svelte';
 
-  const TOTAL = 5;
+  const TOTAL = 4;
   let step = $state(1);
   let name = $state(config.value.user.name);
-  let apiKey = $state('');
-  let keyResult = $state<KeyTest | 'saved' | null>(null);
-  let testing = $state(false);
   let pin1 = $state('');
   let pin2 = $state('');
   let pinError = $state('');
   let lockNote = $state('');
 
   $effect(() => {
-    if (step === 4) void lock.detect();
+    if (step === 3) void lock.detect();
   });
 
   async function saveName() {
     const n = name.trim();
     await config.update('user.name', n);
     await config.update('user.callMe', n);
-  }
-
-  async function testKey() {
-    testing = true;
-    keyResult = await testApiKey(apiKey, config.value.ai.model);
-    testing = false;
-    if (keyResult === 'ok' || keyResult === 'offline') {
-      await config.setApiKey(apiKey);
-      if (keyResult === 'ok') await config.update('ai.enabled', true);
-    }
   }
 
   async function tryUnlock() {
@@ -85,13 +71,6 @@
   }
   const back = () => (step = Math.max(1, step - 1));
 
-  const keyMessage = $derived(
-    keyResult === 'ok' ? it.onboarding.keyOk
-    : keyResult === 'invalid' || keyResult === 'forbidden' ? it.onboarding.keyBad
-    : keyResult === 'limit' ? it.onboarding.keyOk
-    : keyResult === 'offline' ? it.onboarding.keyOffline
-    : '',
-  );
   const canNext = $derived(step === 1 ? name.trim().length > 0 : true);
 </script>
 
@@ -113,12 +92,6 @@
         onchange={(v) => config.update('profile', v)}
       />
     {:else if step === 3}
-      <h1>{it.onboarding.keyTitle}</h1>
-      <p class="muted">{it.onboarding.keyBody}</p>
-      <Field label={it.onboarding.keyLabel} placeholder={it.onboarding.keyPlaceholder} type="password" bind:value={apiKey} />
-      <BigButton variant="secondary" icon="shield-check" loading={testing} disabled={apiKey.trim().length < 20} onclick={testKey}>{it.onboarding.keyTest}</BigButton>
-      {#if keyMessage}<p class="note" role="status">{keyMessage}</p>{/if}
-    {:else if step === 4}
       <h1>{it.onboarding.lockTitle}</h1>
       <p class="muted">{it.onboarding.lockBody}</p>
       {#if lock.method === 'device'}
@@ -144,7 +117,7 @@
   <div class="nav">
     <BigButton icon={step === TOTAL ? 'check' : undefined} disabled={!canNext} onclick={next}>{step === TOTAL ? it.onboarding.finish : it.onboarding.next}</BigButton>
     {#if step > 1}<BigButton variant="text" onclick={back}>{it.onboarding.back}</BigButton>{/if}
-    {#if step === 3 || step === 4}<BigButton variant="text" onclick={next}>{it.onboarding.skip}</BigButton>{/if}
+    {#if step === 3}<BigButton variant="text" onclick={next}>{it.onboarding.skip}</BigButton>{/if}
   </div>
 </div>
 

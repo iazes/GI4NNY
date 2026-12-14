@@ -1,5 +1,5 @@
 // Non-secret preferences. Capacitor Preferences on the phone, localStorage in a browser.
-// Secrets (API key, PIN hash) never go through here: see secure.ts.
+// Secrets (the app PIN hash) never go through here: see secure.ts.
 import { Preferences } from '@capacitor/preferences';
 import { isNative } from './platform';
 

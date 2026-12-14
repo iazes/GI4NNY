@@ -24,9 +24,9 @@ describe('config', () => {
   });
 
   it('reports out of range values', () => {
-    const { validation } = buildConfig({ ui: { textScale: 3 }, ai: { model: '' } });
+    const { validation } = buildConfig({ ui: { textScale: 3 }, assistant: { displayName: '' } });
     expect(validation.errors).toContain('Il campo "ui.textScale" non può essere maggiore di 1.6.');
-    expect(validation.errors).toContain('Il campo "ai.model" non può essere vuoto.');
+    expect(validation.errors).toContain('Il campo "assistant.displayName" non può essere vuoto.');
   });
 
   it('rejects a default VAT that is not in the list', () => {

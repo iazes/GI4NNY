@@ -2,8 +2,8 @@
   import type { Snippet } from 'svelte';
   import { it } from '../lib/i18n/it';
 
-  type Props = { open: boolean; onclose: () => void; title?: string; children: Snippet };
-  let { open, onclose, title, children }: Props = $props();
+  type Props = { open: boolean; onclose: () => void; title?: string; tall?: boolean; children: Snippet };
+  let { open, onclose, title, tall = false, children }: Props = $props();
 
   let dragY = $state(0);
   let dragging = $state(false);
@@ -37,7 +37,8 @@
 {#if open}
   <div class="scrim" onclick={onclose} role="presentation"></div>
   <div
-    class="sheet"
+    class="sheet glass"
+    class:tall
     class:dragging
     role="dialog"
     aria-modal="true"
@@ -57,22 +58,23 @@
     position: fixed; inset: 0; background: var(--scrim); z-index: 20;
     animation: fade var(--d-mid) var(--ease-out);
   }
+  /* Glass sheet (floating layer). Regular variant: thick fill because it carries a lot of text. */
   .sheet {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 21;
-    max-height: 88dvh;
-    max-width: var(--content-max);
+    position: fixed; left: var(--s2); right: var(--s2); bottom: var(--s2); z-index: 21;
+    max-height: calc(92dvh - env(safe-area-inset-top));
+    max-width: calc(var(--content-max) - var(--s4));
     margin-inline: auto;
     display: flex; flex-direction: column;
-    background: var(--bg);
-    border-radius: var(--r-lg) var(--r-lg) 0 0;
-    box-shadow: var(--shadow-2);
+    background: var(--glass-strong);
+    border-radius: var(--r-xl);
     padding-bottom: env(safe-area-inset-bottom);
     animation: rise var(--d-slow) var(--ease-out);
   }
+  .tall { height: calc(92dvh - env(safe-area-inset-top)); }
   .dragging { transition: none; animation: none; }
-  .handle { flex: none; height: 32px; display: flex; align-items: center; justify-content: center; touch-action: none; }
-  .handle span { width: 48px; height: 5px; border-radius: var(--r-full); background: var(--line); }
-  .body { overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--pad) var(--s5); }
+  .handle { flex: none; height: 28px; display: flex; align-items: center; justify-content: center; touch-action: none; }
+  .handle span { width: 44px; height: 5px; border-radius: var(--r-full); background: var(--line); opacity: 0.7; }
+  .body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--pad) var(--s4); }
   @keyframes rise { from { transform: translateY(100%); } }
   @keyframes fade { from { opacity: 0; } }
 </style>

@@ -10,7 +10,8 @@
 
 {#if store.status === 'loading'}
   <div class="loading" role="status" aria-live="polite">
-    <div class="sk"></div><div class="sk"></div><div class="sk short"></div>
+    <div class="tiles"><div class="sk"></div><div class="sk"></div></div>
+    <div class="sk tall"></div><div class="sk short"></div>
     <span class="sr-only">{it.states.loadingTitle}</span>
   </div>
 {:else if store.status === 'error'}
@@ -23,8 +24,10 @@
 
 <style>
   .loading { display: flex; flex-direction: column; gap: var(--s3); padding: var(--s2) 0; }
-  .sk { height: 64px; border-radius: var(--r-md); background: var(--line-soft); animation: pulse 1.2s ease-in-out infinite alternate; }
-  .short { width: 60%; }
-  @keyframes pulse { from { opacity: 0.55; } to { opacity: 1; } }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); }
+  .sk { height: 132px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--hairline); animation: pulse 1.2s ease-in-out infinite alternate; }
+  .tall { height: 200px; }
+  .short { height: 96px; width: 70%; }
+  @keyframes pulse { from { opacity: 0.5; } to { opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
 </style>

@@ -15,20 +15,20 @@
 
 <style>
   .nf { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; }
-  label { font-size: var(--t-small); color: var(--ink-2); }
+  label { font-size: var(--t-small); color: var(--ink-2); font-weight: 600; padding-inline: var(--s1); }
   .box {
     display: flex; align-items: baseline; gap: var(--s2);
     min-height: var(--tap-primary);
     padding: 0 var(--s4);
-    border-radius: var(--r-sm);
-    border: 2px solid var(--line);
+    border-radius: var(--r-md);
+    border: 1.5px solid var(--line);
     background: var(--surface);
   }
-  .box:focus-within { border-color: var(--primary); outline: 3px solid var(--primary); }
+  .box:focus-within { border-color: var(--focus); outline: 3px solid var(--focus); }
   .bad { border-color: var(--danger); }
   input {
     flex: 1; min-width: 0; border: 0; background: transparent; outline: 0;
-    font-size: var(--t-display); font-weight: 700; font-variant-numeric: tabular-nums;
+    font-size: var(--t-display); font-weight: 600; font-variant-numeric: tabular-nums;
     padding: var(--s2) 0;
   }
   .unit { color: var(--ink-2); font-size: var(--t-body); }

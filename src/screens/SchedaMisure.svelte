@@ -1,5 +1,6 @@
 <script lang="ts">
   import { it } from '../lib/i18n/it';
+  import { assistantUi } from '../lib/assistant-ui.svelte';
   import { formatSize } from '../lib/format/measure';
   import { clienteById, live } from '../lib/store/queries';
   import { router } from '../lib/router.svelte';
@@ -43,7 +44,7 @@
         {/each}
 
         <div class="actions">
-          <BigButton icon="mic">{it.misure.addByVoice}</BigButton>
+          <BigButton icon="mic" onclick={() => assistantUi.start(it.misure.startPhrase(cliente?.nome ?? ''))}>{it.misure.addByVoice}</BigButton>
           <BigButton variant="secondary" icon="send">{it.misure.sendSupplier}</BigButton>
         </div>
       {/if}

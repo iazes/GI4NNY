@@ -10,6 +10,7 @@
   import BigButton from '../ui/BigButton.svelte';
   import Field from '../ui/Field.svelte';
   import Icon from '../ui/Icon.svelte';
+  import { examples } from '../lib/assistant/phrases.it';
   import Segmented from '../ui/Segmented.svelte';
 
   const TOTAL = 4;
@@ -75,9 +76,15 @@
 </script>
 
 <div class="onb">
+  <div class="progress" aria-hidden="true">
+    {#each Array.from({ length: TOTAL }, (_, i) => i + 1) as n (n)}<span class:done={n <= step}></span>{/each}
+  </div>
   <p class="count">{it.onboarding.step(step, TOTAL)}</p>
 
   <div class="body">
+    <span class="hero t-{['peach', 'blue', 'green', 'lilac'][step - 1]}" aria-hidden="true">
+      <Icon name={(['user', 'hammer', 'lock', 'audio-lines'] as const)[step - 1]!} size={32} />
+    </span>
     {#if step === 1}
       <h1>{it.onboarding.nameTitle}</h1>
       <p class="muted">{it.onboarding.nameBody}</p>
@@ -108,9 +115,12 @@
       {/if}
       {#if lockNote}<p class="note" role="status">{lockNote}</p>{/if}
     {:else}
-      <h1>{it.onboarding.voiceTitle}</h1>
-      <p class="muted">{it.onboarding.voiceBody}</p>
-      <p class="soon"><Icon name="hourglass" size={24} /> {it.onboarding.soon}</p>
+      <h1>{it.onboarding.botTitle(config.value.assistant.spokenName || config.value.assistant.displayName)}</h1>
+      <p class="muted">{it.onboarding.botBody}</p>
+      <ul class="examples">
+        {#each examples.help.slice(0, 4) as ex (ex)}<li>{ex}</li>{/each}
+      </ul>
+      <p class="soon"><Icon name="mic" size={24} /> {it.onboarding.voiceSoon}</p>
     {/if}
   </div>
 
@@ -123,15 +133,30 @@
 
 <style>
   .onb {
-    position: fixed; inset: 0; z-index: 40; background: var(--bg);
+    position: fixed; inset: 0; z-index: 40;
     padding: calc(env(safe-area-inset-top) + var(--s4)) var(--pad) calc(env(safe-area-inset-bottom) + var(--s4));
-    display: flex; flex-direction: column; gap: var(--s4);
+    display: flex; flex-direction: column; gap: var(--s3);
     max-width: var(--content-max); margin-inline: auto;
     overflow-y: auto;
   }
-  .count { color: var(--ink-2); font-weight: 600; }
-  .body { flex: 1; display: flex; flex-direction: column; gap: var(--s4); }
-  h1 { font-size: var(--t-display); font-weight: 700; line-height: 1.15; }
+  .progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .progress span { height: 6px; border-radius: var(--r-full); background: var(--fill); border: 1px solid var(--hairline); }
+  .progress .done { background: var(--ink); border-color: var(--ink); }
+  .count { color: var(--ink-2); font-weight: 600; font-size: var(--t-small); }
+  .body { flex: 1; display: flex; flex-direction: column; gap: var(--s4); padding-top: var(--s5); }
+  .hero { width: 72px; height: 72px; border-radius: var(--r-full); display: grid; place-items: center; color: var(--ink); border: 1px solid var(--hairline); }
+  .t-peach { background: var(--tint-peach); }
+  .t-blue { background: var(--tint-blue); }
+  .t-green { background: var(--tint-green); }
+  .t-lilac { background: var(--tint-lilac); }
+  h1 { font-size: var(--t-large); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
+  h2 { font-size: var(--t-title); font-weight: 700; }
   .note, .soon { display: flex; align-items: center; gap: var(--s2); font-weight: 600; }
+  .examples {
+    list-style: none; margin: 0; padding: var(--s2) var(--s4); display: flex; flex-direction: column;
+    background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-lg); box-shadow: var(--shadow-1);
+  }
+  .examples li { padding: var(--s3) 0; font-weight: 600; }
+  .examples li + li { border-top: 1px solid var(--hairline); }
   .nav { display: flex; flex-direction: column; gap: var(--s1); }
 </style>

@@ -7,6 +7,7 @@
   import { router } from '../lib/router.svelte';
   import BigButton from '../ui/BigButton.svelte';
   import Card from '../ui/Card.svelte';
+  import Chip from '../ui/Chip.svelte';
   import Field from '../ui/Field.svelte';
   import Segmented from '../ui/Segmented.svelte';
   import { snack } from '../ui/snack.svelte';
@@ -64,20 +65,19 @@
         <Toggle label={it.settings.hideInRecents} checked={config.value.security.flagSecure} onchange={(v) => change('security.flagSecure', v)} />
       </Card>
       <Card>
-        <p>{it.settings.relock}</p>
-        <Segmented
-          label={it.settings.relock}
-          options={minutes.map((m) => ({ value: String(m), label: it.settings.minutes(m) }))}
-          value={String(config.value.security.relockAfterMinutes)}
-          onchange={(v) => change('security.relockAfterMinutes', Number(v))}
-        />
+        <p class="label">{it.settings.relock}</p>
+        <div class="chips" role="radiogroup" aria-label={it.settings.relock}>
+          {#each minutes as m (m)}
+            <Chip role="radio" selected={config.value.security.relockAfterMinutes === m} onclick={() => change('security.relockAfterMinutes', m)}>{it.settings.minutes(m)}</Chip>
+          {/each}
+        </div>
       </Card>
     </section>
 
     <section class="section">
       <h2>{it.settings.look}</h2>
       <Card>
-        <p>{it.settings.theme}</p>
+        <p class="label">{it.settings.theme}</p>
         <Segmented
           label={it.settings.theme}
           options={[
@@ -88,13 +88,16 @@
           value={config.value.ui.theme}
           onchange={(v) => change('ui.theme', v)}
         />
-        <p>{it.settings.textSize}</p>
+        <p class="label">{it.settings.textSize}</p>
         <Segmented label={it.settings.textSize} options={sizes} value={String(config.value.ui.textScale)} onchange={(v) => change('ui.textScale', Number(v))} />
       </Card>
     </section>
 
     <section class="section">
       <h2>{it.settings.assistant}</h2>
+      <Card>
+        <p class="muted">{it.settings.assistantNote}</p>
+      </Card>
       <Card flush>
         <Toggle label={it.settings.speakReplies} checked={config.value.assistant.speakReplies} onchange={(v) => change('assistant.speakReplies', v)} />
       </Card>
@@ -120,6 +123,8 @@
   .file input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
   .fbtn {
     min-height: var(--tap-primary); display: flex; align-items: center; justify-content: center;
-    border: 2px solid var(--line); border-radius: var(--r-md); background: var(--surface); font-weight: 600;
+    border-radius: var(--r-full); background: var(--fill); font-weight: 600;
   }
+  .label { font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
 </style>

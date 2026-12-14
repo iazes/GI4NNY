@@ -59,6 +59,13 @@
     preventivi: Preventivo, misure: SchedaMisure, documenti: Documento,
     certificazioni: Certificazioni, impostazioni: Impostazioni, 'da-sistemare': DaSistemare,
   };
+  // Each screen starts at the top. The main element is the one scroll container (large titles collapse in it).
+  let main: HTMLElement | undefined = $state();
+  $effect(() => {
+    void router.route.path;
+    main?.scrollTo(0, 0);
+  });
+
   const Screen = $derived.by((): Component => {
     const r = router.route;
     if (r.name === 'clienti' && r.params[0]) return Cliente;
@@ -76,11 +83,12 @@
   {#if store.offline}
     <div class="offline" role="status"><Icon name="wifi-off" size={20} /><span>{it.states.offline}</span></div>
   {/if}
-  <main class="screen"><Screen /></main>
-  <TabBar />
+  <!-- While the assistant sheet is open the screen behind it is inert (modal, HIG sheets). -->
+  <main class="screen" bind:this={main} inert={assistantUi.open}><Screen /></main>
+  <div class="nav" inert={assistantUi.open}><TabBar /></div>
   {#if !assistantUi.open}
     <div class="mic">
-      <MicButton state={assistantUi.mic} onclick={() => assistantUi.toggle()} />
+      <MicButton state={assistantUi.mic} onclick={() => assistantUi.show()} />
     </div>
   {/if}
   <Assistente />
@@ -90,15 +98,20 @@
 
 <style>
   .shell { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-  .screen { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .nav { display: contents; }
+  .screen {
+    flex: 1; min-height: 0;
+    overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  }
   .offline {
     flex: none; display: flex; align-items: center; gap: var(--s2);
-    min-height: 40px; padding: var(--s1) var(--pad);
-    background: var(--ink); color: var(--bg); font-size: var(--t-small); font-weight: 600;
+    min-height: 44px; padding: var(--s1) var(--pad);
+    background: var(--ink); color: var(--on-ink); font-size: var(--t-small); font-weight: 600;
   }
+  /* The mic floats above the tab bar, on the right where the thumb is. */
   .mic {
-    position: fixed; z-index: 10;
-    right: max(var(--pad), calc((100vw - var(--content-max)) / 2 + var(--pad)));
-    bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + var(--s4));
+    position: fixed; z-index: 11;
+    right: max(var(--float-gap), calc((100vw - var(--content-max)) / 2 + var(--float-gap)));
+    bottom: calc(var(--tabbar) + env(safe-area-inset-bottom) + var(--float-gap) * 2);
   }
 </style>

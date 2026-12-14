@@ -17,7 +17,7 @@ html, body, #app { height: 100%; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
   color: var(--ink);
   font-family: var(--font);
   font-size: var(--t-body);
@@ -25,6 +25,19 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   overscroll-behavior: none;
+}
+
+/* Soft colour glows behind everything (content layer). Fixed, painted once, no blur filter. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 45% at 92% -5%, var(--glow-1), transparent 70%),
+    radial-gradient(60% 40% at -10% 28%, var(--glow-2), transparent 70%),
+    radial-gradient(70% 45% at 105% 92%, var(--glow-3), transparent 70%);
 }
 
 #app {
@@ -35,7 +48,7 @@ body {
 }
 
 h1, h2, h3, p { margin: 0; }
-h1 { font-size: var(--t-title); font-weight: 600; text-wrap: balance; }
+h1 { font-size: var(--t-title); font-weight: 700; text-wrap: balance; letter-spacing: -0.01em; }
 h2 { font-size: var(--t-body); font-weight: 600; }
 p { text-wrap: pretty; }
 
@@ -58,10 +71,10 @@ input, textarea, select { font-size: max(1rem, 16px); }
 a { color: inherit; }
 
 /* Selection and caret in the palette, not browser defaults. */
-::selection { background: var(--primary); color: var(--on-primary); }
-input, textarea { caret-color: var(--primary); }
+::selection { background: var(--accent); color: var(--on-accent); }
+input, textarea { caret-color: var(--focus); }
 
-:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
@@ -72,21 +85,25 @@ input, textarea { caret-color: var(--primary); }
 .muted { color: var(--ink-2); }
 .small { font-size: var(--t-small); }
 
-.scroll {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-}
+.scroll { display: block; }
 .page {
   width: 100%;
   max-width: var(--content-max);
   margin-inline: auto;
-  padding: var(--s4) var(--pad) calc(var(--mic) + var(--s7));
+  /* room for the floating tab bar and the mic above it */
+  padding: var(--s2) var(--pad) calc(var(--tabbar) + var(--mic) + var(--float-gap) * 3 + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: var(--s5);
 }
 .section { display: flex; flex-direction: column; gap: var(--s2); }
-.section > h2 { color: var(--ink-2); padding-inline: var(--s1); }
+.section > h2 { font-size: var(--t-title); font-weight: 700; letter-spacing: -0.01em; padding-inline: var(--s1); }
+
+/* Glass: floating layer only (tab bar, mic, sheets). Opaque fallbacks live in tokens.css. */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-edge), var(--glass-shadow);
+}

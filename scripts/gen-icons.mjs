@@ -10,9 +10,10 @@ const LUCIDE = [
   'sun', 'users', 'hammer', 'calendar-days', 'archive', 'mic', 'phone', 'navigation', 'map-pin', 'plus',
   'chevron-left', 'chevron-right', 'chevron-down', 'check', 'x', 'clock', 'camera', 'image', 'send',
   'settings', 'search', 'wifi-off', 'lock', 'fingerprint-pattern', 'shield-check', 'trash', 'pencil', 'ruler',
-  'receipt', 'package', 'truck', 'loader-circle', 'circle-check', 'circle', 'file-text', 'file-check',
+  'receipt-euro', 'package', 'truck', 'loader-circle', 'circle-check', 'circle', 'file-text', 'file-check',
   'file-plus', 'share-2', 'volume-2', 'keyboard', 'info', 'user', 'triangle-exclamation-point', 'list-checks',
   'hourglass', 'circle-x', 'stamp', 'download', 'mail', 'file-question-mark', 'repeat', 'eye', 'eye-off',
+  'audio-lines', 'message-circle',
 ];
 const SIMPLE = ['whatsapp', 'googlemaps'];
 

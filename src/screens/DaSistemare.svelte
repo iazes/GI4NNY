@@ -1,5 +1,6 @@
 <script lang="ts">
   import { it } from '../lib/i18n/it';
+  import { assistantUi } from '../lib/assistant-ui.svelte';
   import { formatDayShort, formatTime } from '../lib/format/date';
   import { live } from '../lib/store/queries';
   import { router } from '../lib/router.svelte';
@@ -11,6 +12,13 @@
   import TopBar from '../ui/TopBar.svelte';
 
   const list = $derived(live(store.dati.daSistemare));
+
+  // "Sistema" hands the phrase to the assistant. If it understands, the item leaves the queue;
+  // anything it would write still waits for Conferma in the conversation.
+  function fix(id: string, testo: string) {
+    assistantUi.show();
+    if (assistantUi.send(testo)) store.dati = { ...store.dati, daSistemare: store.dati.daSistemare.filter((x) => x.id !== id) };
+  }
 </script>
 
 <TopBar title={it.daSistemare.title} onback={() => router.back() || router.replace('/oggi')} />
@@ -24,7 +32,7 @@
         <Card>
           <p class="small muted">{it.daSistemare.reasons[x.motivo]} · {formatDayShort(new Date(x.quando))}, {formatTime(new Date(x.quando))}</p>
           <p>{x.testo}</p>
-          <BigButton variant="secondary" icon="pencil">{it.daSistemare.fix}</BigButton>
+          <BigButton variant="tonal" icon="audio-lines" onclick={() => fix(x.id, x.testo)}>{it.daSistemare.fix}</BigButton>
         </Card>
       {/each}
     </StateGate>

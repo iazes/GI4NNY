@@ -1,56 +1,128 @@
-/* Tokens come from DESIGN.md §2. Change them there first. Components read tokens only. */
+/* Tokens come from DESIGN.md §2. Change them there first. Components read tokens only.
+   Language: soft cool background with blurred colour glows, white rounded content cards,
+   ink-filled selection, glass only on the floating layer (tab bar, mic, sheets). */
 :root {
-  --bg: #F5F2EB;
-  --surface: #FFFFFF;
-  --ink: #16140F;
-  --ink-2: #3F3B33;
-  --line: #8C8576;
-  --line-soft: #E3DED3;
-  --primary: #123A8C;   --on-primary: #FFFFFF;
-  --accent: #F5913F;    --on-accent: #16140F;
-  --ok: #135C33;        --on-ok: #FFFFFF;
-  --warn-text: #7A4500;
-  --danger: #A3201A;    --on-danger: #FFFFFF;
-  --scrim: rgb(22 20 15 / 0.45);
+  /* content layer */
+  --bg: #EEF0F5;           /* cool grey with a hint of lavender */
+  --surface: #FFFFFF;      /* cards */
+  --surface-2: #F6F7FA;    /* grouped rows inside a sheet, pressed rows */
+  --ink: #111318;          /* 18.6:1 on surface, 16.3:1 on bg */
+  --ink-2: #454955;        /* 9.0:1 on surface, 7.9:1 on bg: secondary text, never lighter */
+  --on-ink: #FFFFFF;       /* text on ink fills: 18.6:1 */
+  --line: #858A96;         /* 3.5:1 on surface: borders that carry meaning (fields) */
+  --hairline: rgb(17 19 24 / 0.08); /* card edges, dividers */
+  --fill: rgb(17 19 24 / 0.06);     /* chip and segmented tracks, pressed states */
 
+  /* the only colour: peach accent for the mic and the listening state */
+  --accent: #FFB78F;       --on-accent: #111318; /* 11.0:1 */
+  --accent-strong: #FF8F57;
+
+  /* status: icons in colour, text stays ink (contrast) */
+  --ok: #11643A;           /* 7.2:1 on surface */
+  --warn-text: #7A4300;    /* 8.0:1 on surface */
+  --danger: #A21C15;       --on-danger: #FFFFFF; /* 7.7:1 */
+  --focus: #2F5BD3;        /* focus ring, 5.2:1 on bg */
+  --brand-whatsapp: #128C7E; /* WhatsApp glyph on the buttons that open WhatsApp */
+
+  /* icon-in-circle tints */
+  --tint-peach: #FFE3D3; --tint-blue: #DCE5FF; --tint-green: #DCF1E4;
+  --tint-amber: #FDEBD3; --tint-red: #FCE1DE;  --tint-lilac: #E6E3FA;
+
+  /* primary action = ink fill (Apple prominent style, monochrome) */
+  --primary: var(--ink);   --on-primary: var(--on-ink);
+
+  /* background glows (content layer, static, no blur filter: radial gradients are already soft) */
+  --glow-1: rgb(255 186 146 / 0.55);
+  --glow-2: rgb(164 192 255 / 0.50);
+  --glow-3: rgb(206 190 255 / 0.40);
+
+  /* glass: floating layer only (tab bar, mic, sheets). Never on cards. */
+  --glass: rgb(255 255 255 / 0.66);
+  --glass-strong: rgb(250 250 252 / 0.84);
+  --glass-edge: rgb(255 255 255 / 0.85);     /* hairline highlight on top */
+  --glass-line: rgb(17 19 24 / 0.10);        /* outer hairline */
+  --glass-blur: blur(24px) saturate(1.5);
+  --glass-shadow: 0 10px 30px rgb(30 34 60 / 0.14), 0 2px 6px rgb(30 34 60 / 0.06);
+
+  --scrim: rgb(17 19 24 / 0.32);
+  --shadow-1: 0 1px 2px rgb(30 34 60 / 0.04), 0 6px 20px rgb(30 34 60 / 0.06);
+  --shadow-2: 0 12px 40px rgb(30 34 60 / 0.18);
+
+  /* type: system font, rem so Android font scale applies; html = 112.5% = 18px */
   --font: system-ui, Roboto, "Segoe UI", sans-serif;
-  --t-body: 1rem;
-  --t-small: 0.889rem;
-  --t-title: 1.333rem;
-  --t-display: 1.778rem;
+  --t-body: 1rem;          /* 18px */
+  --t-small: 0.889rem;     /* 16px, minimum anywhere */
+  --t-title: 1.333rem;     /* 24px */
+  --t-display: 1.778rem;   /* 32px numbers that matter */
+  --t-large: 1.889rem;     /* 34px large titles */
+  --t-hero: 2.667rem;      /* 48px summary numbers on Oggi */
   --lh: 1.4;
 
+  /* space (4px grid) */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
-  --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-full: 999px;
-  --tap: 56px; --tap-primary: 64px; --mic: 76px; --tabbar: 72px; --topbar: 64px;
+  /* radius: concentric, cards 28 like the reference */
+  --r-sm: 14px; --r-md: 20px; --r-lg: 28px; --r-xl: 34px; --r-full: 999px;
+  /* targets: 56 minimum, 64 primary (hard rules) */
+  --tap: 56px; --tap-primary: 64px; --chip: 48px; --icon-btn: 48px;
+  --mic: 72px; --tabbar: 72px; --topbar: 64px;
+  --float-gap: 12px;       /* floating bar distance from the screen edges */
 
-  --d-fast: 120ms; --d-mid: 200ms; --d-slow: 280ms;
+  --d-fast: 120ms; --d-mid: 200ms; --d-slow: 300ms;
   --ease-out: cubic-bezier(0.2, 0, 0, 1);
   --ease-in: cubic-bezier(0.3, 0, 1, 1);
-  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.08), 0 2px 8px rgb(0 0 0 / 0.06);
-  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.14), 0 12px 32px rgb(0 0 0 / 0.12);
 
   --content-max: 560px;
   --pad: 16px;
 }
 
+/* Dark: the same language, not an invert. Cards lift by lightness, glows dimmed. */
 :root[data-theme="dark"] {
-  --bg: #121110; --surface: #1D1B18; --ink: #F3EFE6; --ink-2: #CFC8BA; --line: #6E675A; --line-soft: #2C2924;
-  --primary: #9DBBFF; --on-primary: #0B1A3A; --accent: #FF8B3D; --on-accent: #16140F;
-  --ok: #6FD39A; --on-ok: #0B2414; --warn-text: #FFC76B; --danger: #FF8A80; --on-danger: #2A0806;
-  --scrim: rgb(0 0 0 / 0.6);
-  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.5);
+  --bg: #0E0F13; --surface: #1B1D24; --surface-2: #23252D;
+  --ink: #F4F5F8; --ink-2: #B8BCC8; --on-ink: #0E0F13; --line: #6F7480;
+  --hairline: rgb(255 255 255 / 0.08); --fill: rgb(255 255 255 / 0.08);
+  --accent: #FFB48C; --on-accent: #0E0F13; --accent-strong: #FF9A66;
+  --ok: #6FD39A; --warn-text: #FFC76B; --danger: #FF9A90; --on-danger: #2A0806; --focus: #8FB0FF;
+  --tint-peach: #3A2A22; --tint-blue: #1F2A44; --tint-green: #17362A;
+  --tint-amber: #3A2C16; --tint-red: #3D1D1B; --tint-lilac: #2A2540;
+  --glow-1: rgb(255 140 90 / 0.16); --glow-2: rgb(90 120 255 / 0.20); --glow-3: rgb(150 110 255 / 0.14);
+  --glass: rgb(30 32 40 / 0.62); --glass-strong: rgb(30 32 40 / 0.86);
+  --glass-edge: rgb(255 255 255 / 0.14); --glass-line: rgb(0 0 0 / 0.5);
+  --glass-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+  --scrim: rgb(0 0 0 / 0.55);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-2: 0 12px 40px rgb(0 0 0 / 0.6);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #121110; --surface: #1D1B18; --ink: #F3EFE6; --ink-2: #CFC8BA; --line: #6E675A; --line-soft: #2C2924;
-    --primary: #9DBBFF; --on-primary: #0B1A3A; --accent: #FF8B3D; --on-accent: #16140F;
-    --ok: #6FD39A; --on-ok: #0B2414; --warn-text: #FFC76B; --danger: #FF8A80; --on-danger: #2A0806;
-    --scrim: rgb(0 0 0 / 0.6);
-    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
-    --shadow-2: 0 4px 12px rgb(0 0 0 / 0.5);
+    --bg: #0E0F13; --surface: #1B1D24; --surface-2: #23252D;
+    --ink: #F4F5F8; --ink-2: #B8BCC8; --on-ink: #0E0F13; --line: #6F7480;
+    --hairline: rgb(255 255 255 / 0.08); --fill: rgb(255 255 255 / 0.08);
+    --accent: #FFB48C; --on-accent: #0E0F13; --accent-strong: #FF9A66;
+    --ok: #6FD39A; --warn-text: #FFC76B; --danger: #FF9A90; --on-danger: #2A0806; --focus: #8FB0FF;
+    --tint-peach: #3A2A22; --tint-blue: #1F2A44; --tint-green: #17362A;
+    --tint-amber: #3A2C16; --tint-red: #3D1D1B; --tint-lilac: #2A2540;
+    --glow-1: rgb(255 140 90 / 0.16); --glow-2: rgb(90 120 255 / 0.20); --glow-3: rgb(150 110 255 / 0.14);
+    --glass: rgb(30 32 40 / 0.62); --glass-strong: rgb(30 32 40 / 0.86);
+    --glass-edge: rgb(255 255 255 / 0.14); --glass-line: rgb(0 0 0 / 0.5);
+    --glass-shadow: 0 10px 30px rgb(0 0 0 / 0.5);
+    --scrim: rgb(0 0 0 / 0.55);
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-2: 0 12px 40px rgb(0 0 0 / 0.6);
+  }
+}
+
+/* Reduce Transparency: glass becomes opaque, no blur. (:root x3 outranks the dark-theme selectors.) */
+@media (prefers-reduced-transparency: reduce) {
+  :root:root:root { --glass: var(--surface); --glass-strong: var(--surface); --glass-blur: none; }
+}
+
+/* Increase Contrast: opaque floating layer, visible borders, no glows. */
+@media (prefers-contrast: more) {
+  :root:root:root {
+    --glass: var(--surface); --glass-strong: var(--surface); --glass-blur: none;
+    --glass-line: var(--ink-2); --hairline: var(--line); --fill: transparent;
+    --glow-1: transparent; --glow-2: transparent; --glow-3: transparent;
   }
 }
 

@@ -15,8 +15,11 @@
 
 <style>
   .empty { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s3); padding: var(--s6) var(--s4); }
-  .mark { color: var(--ink-2); }
-  h2 { font-size: var(--t-title); }
+  .mark {
+    width: 80px; height: 80px; border-radius: var(--r-full); display: grid; place-items: center;
+    background: var(--surface); border: 1px solid var(--hairline); box-shadow: var(--shadow-1); color: var(--ink);
+  }
+  h2 { font-size: var(--t-title); font-weight: 700; }
   p { max-width: 28ch; }
   .action { width: 100%; margin-top: var(--s3); }
 </style>

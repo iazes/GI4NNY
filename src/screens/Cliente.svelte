@@ -9,6 +9,7 @@
   import BigButton from '../ui/BigButton.svelte';
   import Card from '../ui/Card.svelte';
   import EmptyState from '../ui/EmptyState.svelte';
+  import Icon from '../ui/Icon.svelte';
   import Row from '../ui/Row.svelte';
   import StateGate from '../ui/StateGate.svelte';
   import TopBar from '../ui/TopBar.svelte';
@@ -25,18 +26,24 @@
   const go = (url: string) => (location.href = url);
 </script>
 
-<TopBar title={it.tabs.clienti} onback={() => router.back() || router.replace('/clienti')} />
+<TopBar title={c?.nome ?? it.tabs.clienti} eyebrow={c ? it.clienti.eyebrow : undefined} onback={() => router.back() || router.replace('/clienti')} />
 <div class="scroll">
   <div class="page">
     <StateGate>
       {#if !c}
         <EmptyState icon="user" title={it.clienti.notFound} />
       {:else}
-        <h1 class="name">{c.nome}</h1>
-        <div class="actions3">
-          <BigButton variant="secondary" icon="phone" disabled={!phone} onclick={() => phone && go(telHref(phone))}>{it.clienti.call}</BigButton>
-          <BigButton variant="secondary" icon="whatsapp" brandIcon disabled={!phone} onclick={() => phone && go(whatsappHref(phone))}>{it.clienti.whatsapp}</BigButton>
-          <BigButton variant="secondary" icon="navigation" disabled={!address} onclick={() => address && go(mapsHref(address))}>{it.clienti.navigate}</BigButton>
+        {#if address}<p class="addr">{address}</p>{/if}
+        <div class="quick">
+          <button class="qa" disabled={!phone} onclick={() => phone && go(telHref(phone))}>
+            <span class="qi t-green"><Icon name="phone" /></span><span>{it.clienti.call}</span>
+          </button>
+          <button class="qa" disabled={!phone} onclick={() => phone && go(whatsappHref(phone))}>
+            <span class="qi t-green wa"><Icon name="whatsapp" brand /></span><span>{it.clienti.whatsapp}</span>
+          </button>
+          <button class="qa" disabled={!address} onclick={() => address && go(mapsHref(address))}>
+            <span class="qi t-blue"><Icon name="navigation" /></span><span>{it.clienti.navigate}</span>
+          </button>
         </div>
         <BigButton icon="file-plus" onclick={() => router.go('/preventivi/p03')}>{it.clienti.newQuote}</BigButton>
 
@@ -78,6 +85,20 @@
 </div>
 
 <style>
-  .name { font-size: var(--t-display); font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; }
-  .actions3 { display: grid; grid-template-columns: 1fr; gap: var(--s2); }
+  .addr { color: var(--ink-2); margin-top: calc(-1 * var(--s4)); padding-inline: var(--s1); }
+  /* Quick actions like a contact card: three white tiles, icon in a tinted circle, label under it. */
+  .quick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); }
+  .qa {
+    min-height: 96px; padding: var(--s3) var(--s1); border-radius: var(--r-lg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s2);
+    background: var(--surface); border: 1px solid var(--hairline); box-shadow: var(--shadow-1);
+    font-weight: 600; font-size: var(--t-small); color: var(--ink);
+    transition: transform var(--d-fast) var(--ease-out);
+  }
+  .qa:active:not(:disabled) { transform: scale(0.97); }
+  .qa:disabled { opacity: 0.45; }
+  .qi { width: 44px; height: 44px; border-radius: var(--r-full); display: grid; place-items: center; }
+  .t-green { background: var(--tint-green); }
+  .t-blue { background: var(--tint-blue); }
+  .wa { color: var(--brand-whatsapp); }
 </style>

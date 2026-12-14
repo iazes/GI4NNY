@@ -6,7 +6,8 @@ const NOW = new Date('2026-12-14T09:00:00Z');
 
 const screens: { name: string; hash: string; heading?: RegExp }[] = [
   { name: 'oggi', hash: '#/oggi', heading: /Lunedì 14 dicembre/ },
-  { name: 'oggi-conferma', hash: '#/oggi?demo=confirm' },
+  { name: 'assistente', hash: '#/oggi' },
+  { name: 'assistente-conversazione', hash: '#/oggi' },
   { name: 'clienti', hash: '#/clienti', heading: /Clienti/ },
   { name: 'cliente', hash: '#/clienti/c02' },
   { name: 'lavori', hash: '#/lavori', heading: /Lavori/ },
@@ -37,7 +38,15 @@ for (const scheme of ['light', 'dark'] as const) {
         await page.addInitScript(() => localStorage.setItem('gi4nny.onboarded', '1'));
         await page.clock.setFixedTime(NOW);
         await page.goto(`/${s.hash}`);
-        if (s.name === 'oggi-conferma') await page.getByRole('button', { name: /Parla con GI4NNY/ }).click();
+        if (s.name.startsWith('assistente')) await page.getByRole('button', { name: /Parla con GI4NNY/ }).click();
+        if (s.name === 'assistente-conversazione') {
+          const box = page.getByRole('textbox', { name: 'Scrivi invece' });
+          await box.fill('cosa ho oggi');
+          await box.press('Enter');
+          await box.fill('nuovo cliente Mario Bruno 3331234567');
+          await box.press('Enter');
+          await expect(page.getByRole('region', { name: 'Ho capito così:' })).toBeVisible();
+        }
         if (s.heading) await expect(page.locator('h1').first()).toHaveText(s.heading);
         else await page.waitForTimeout(150);
         await page.waitForTimeout(350); // let entry animations finish

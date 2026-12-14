@@ -24,7 +24,7 @@
   <div class="page">
     <StateGate>
       {#if !p || !t}
-        <EmptyState icon="receipt" title={it.preventivo.notFound} />
+        <EmptyState icon="receipt-euro" title={it.preventivo.notFound} />
       {:else}
         <div class="head">
           <StatusChip label={it.preventivo.states[p.stato]} icon={preventivoLook[p.stato].icon} tone={preventivoLook[p.stato].tone} />

@@ -9,6 +9,7 @@
   import EmptyState from '../ui/EmptyState.svelte';
   import Icon from '../ui/Icon.svelte';
   import Row from '../ui/Row.svelte';
+  import Segmented from '../ui/Segmented.svelte';
   import StateGate from '../ui/StateGate.svelte';
   import StatusChip from '../ui/StatusChip.svelte';
   import TopBar from '../ui/TopBar.svelte';
@@ -26,10 +27,12 @@
 <TopBar title={it.lavori.title} />
 <div class="scroll">
   <div class="page">
-    <div class="seg" role="tablist">
-      <button role="tab" aria-selected={seg === 'lavori'} class:on={seg === 'lavori'} onclick={() => setSeg('lavori')}>{it.lavori.segJobs}</button>
-      <button role="tab" aria-selected={seg === 'preventivi'} class:on={seg === 'preventivi'} onclick={() => setSeg('preventivi')}>{it.lavori.segQuotes}</button>
-    </div>
+    <Segmented
+      label={it.lavori.title}
+      options={[{ value: 'lavori', label: it.lavori.segJobs }, { value: 'preventivi', label: it.lavori.segQuotes }]}
+      value={seg}
+      onchange={setSeg}
+    />
 
     <StateGate>
       {#if seg === 'lavori'}
@@ -62,7 +65,7 @@
           {/each}
         {/if}
       {:else if !preventivi.length}
-        <EmptyState icon="receipt" title={it.lavori.emptyQuotesTitle} body={it.lavori.emptyQuotesBody} />
+        <EmptyState icon="receipt-euro" title={it.lavori.emptyQuotesTitle} body={it.lavori.emptyQuotesBody} />
       {:else}
         <Card flush>
           {#each preventivi as p (p.id)}
@@ -79,8 +82,5 @@
 </div>
 
 <style>
-  .seg { display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
-  .seg button { min-height: var(--tap); font-weight: 600; }
-  .seg .on { background: var(--primary); color: var(--on-primary); }
-  .fold { min-height: var(--tap); font-weight: 600; color: inherit; text-align: left; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
+  .fold { min-height: var(--tap); font-weight: inherit; color: inherit; text-align: left; width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
 </style>

@@ -6,6 +6,7 @@
   import { store } from '../lib/store/store.svelte';
   import BigButton from '../ui/BigButton.svelte';
   import Card from '../ui/Card.svelte';
+  import Chip from '../ui/Chip.svelte';
   import EmptyState from '../ui/EmptyState.svelte';
   import Field from '../ui/Field.svelte';
   import Row from '../ui/Row.svelte';
@@ -20,7 +21,7 @@
   let adding = $state(false);
 
   const icons: Record<TipoDocumento, LucideName> = {
-    preventivo: 'receipt', fattura: 'file-text', ddt: 'truck', ordine: 'package', scheda_tecnica: 'file-text',
+    preventivo: 'receipt-euro', fattura: 'file-text', ddt: 'truck', ordine: 'package', scheda_tecnica: 'file-text',
     certificazione: 'shield-check', doc_cliente: 'user', foto: 'image', altro: 'file-question-mark',
   };
   const all = $derived(live(d.documenti));
@@ -43,10 +44,10 @@
         </EmptyState>
       {:else}
         <Field label={it.common.search} hideLabel type="search" placeholder={it.archivio.searchPlaceholder} bind:value={q} />
-        <div class="chips" role="group">
-          <button class="fc" class:on={filter === 'tutti'} onclick={() => (filter = 'tutti')}>{it.archivio.all}</button>
+        <div class="chips" role="radiogroup" aria-label={it.archivio.filter}>
+          <Chip role="radio" selected={filter === 'tutti'} onclick={() => (filter = 'tutti')}>{it.archivio.all}</Chip>
           {#each types as t (t)}
-            <button class="fc" class:on={filter === t} onclick={() => (filter = t)}>{it.archivio.types[t]}</button>
+            <Chip role="radio" selected={filter === t} onclick={() => (filter = t)}>{it.archivio.types[t]}</Chip>
           {/each}
         </div>
         {#if list.length}
@@ -72,6 +73,8 @@
 
 <Sheet open={adding} onclose={() => (adding = false)} title={it.archivio.add}>
   <div class="sheetbtns">
+    <h2>{it.archivio.add}</h2>
+    <p class="hint">{it.archivio.manualHint}</p>
     <BigButton variant="secondary" icon="camera">{it.archivio.camera}</BigButton>
     <BigButton variant="secondary" icon="image">{it.archivio.gallery}</BigButton>
     <BigButton variant="secondary" icon="file-text">{it.archivio.file}</BigButton>
@@ -79,11 +82,13 @@
 </Sheet>
 
 <style>
-  .chips { display: flex; gap: var(--s2); overflow-x: auto; padding-bottom: var(--s1); scrollbar-width: none; }
-  .fc {
-    flex: none; min-height: var(--tap); padding: 0 var(--s4); border-radius: var(--r-full);
-    border: 2px solid var(--line); background: var(--surface); font-weight: 600;
+  /* One scrolling row of filter chips, bleeding to the screen edges. */
+  .chips {
+    display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none;
+    margin-inline: calc(-1 * var(--pad)); padding: 4px var(--pad);
   }
-  .fc.on { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
-  .sheetbtns { display: flex; flex-direction: column; gap: var(--s2); }
+  .chips > :global(*) { flex: none; }
+  .sheetbtns { display: flex; flex-direction: column; gap: var(--s2); padding-bottom: var(--s2); }
+  .hint { color: var(--ink-2); }
+  h2 { font-size: var(--t-title); font-weight: 700; }
 </style>

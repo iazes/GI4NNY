@@ -33,7 +33,7 @@
           </div>
           <p class="muted">{lavoroTitolo(c.lavoroId)}</p>
           <p class="small muted">{last ? `${formatNumeric(new Date(last.quando))} · ${last.cosa}` : it.cert.noLog}</p>
-          {#if c.stato === 'da_richiedere' || c.stato === 'non_trovata'}<BigButton icon="file-plus">{it.cert.ask}</BigButton>{/if}
+          {#if c.stato === 'da_richiedere' || c.stato === 'non_trovata'}<BigButton variant="tonal" icon="file-plus">{it.cert.ask}</BigButton>{/if}
         </Card>
       {/each}
     </StateGate>

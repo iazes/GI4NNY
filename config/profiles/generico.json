@@ -3,7 +3,6 @@
   "id": "generico",
   "label": "Artigiano (generico)",
   "_note": "Base per un altro mestiere: copia questo file, rinominalo (es. elettricista.json) e riempi le liste con le parole del mestiere.",
-
   "products": [],
   "openings": [],
   "materials": [],
@@ -31,5 +30,13 @@
     "altro": "Altro"
   },
   "measureRowFields": ["prodotto", "quantita", "larghezza", "altezza", "note"],
-  "spokenNumberHints": []
+  "vocabulary": {
+    "_note": "Parole in più per questo mestiere, si aggiungono a quelle di assistant.vocabulary.",
+    "appuntamento": ["vado da", "passo da"]
+  },
+  "productAliases": {},
+  "eventAliases": {
+    "intervento": "posa",
+    "lavoro": "posa"
+  }
 }

@@ -16,7 +16,24 @@
     "speechRate": 1.0,
     "micMode": "hold",
     "silenceTimeoutMs": 1800,
-    "memoryTurns": 10
+    "memoryTurns": 10,
+    "vocabulary": {
+      "_note": "Frasi che fanno scattare ogni azione dell'assistente. Aggiungi le parole che usi tu: maiuscole e accenti non contano. Le azioni sono in ordine di priorità nel codice (src/lib/assistant/vocabulary.ts).",
+      "aiuto": ["aiuto", "cosa sai fare", "che sai fare", "cosa puoi fare", "che puoi fare", "come funzioni", "come funziona", "cosa posso dire", "che posso dire"],
+      "nuovoCliente": ["nuovo cliente", "nuova cliente", "aggiungi cliente", "aggiungi il cliente", "aggiungi un cliente", "aggiungi la cliente", "crea cliente", "crea il cliente", "segna cliente", "segna il cliente", "salva cliente", "salva il cliente", "nuovo contatto"],
+      "misura": ["aggiungi misura", "aggiungi la misura", "aggiungi una misura", "nuova misura", "segna misura", "segna la misura", "misura", "misure"],
+      "appuntamento": ["fissa", "fissami", "segna", "segnami", "metti in agenda", "mettimi", "prenota", "nuovo appuntamento", "nuovo sopralluogo", "aggiungi in agenda", "aggiungi appuntamento"],
+      "promemoria": ["ricordami", "ricordami di", "ricordati di", "ricorda di", "promemoria", "segnami di", "non farmi dimenticare di", "non farmi scordare di", "devo ricordarmi di"],
+      "chiama": ["chiama", "chiamami", "telefona", "telefona a", "fai il numero di", "fammi parlare con"],
+      "naviga": ["naviga verso", "naviga fino a", "naviga da", "naviga", "portami da", "portami dal", "portami dalla", "portami a", "portami in", "portami", "strada per", "come arrivo da", "come arrivo a", "indicazioni per"],
+      "preventiviInAttesa": ["preventivi in attesa", "preventivo in attesa", "preventivi aperti", "preventivi senza risposta", "chi deve rispondere", "chi non ha risposto", "chi non mi ha risposto", "preventivi mandati", "preventivi inviati"],
+      "lavoriSenzaData": ["lavori pronti", "lavori pronti senza data", "pronti senza data", "senza data di posa", "pronti per la posa", "da posare", "senza posa"],
+      "certificazioni": ["certificazioni", "certificazione", "certificati", "certificato", "dop", "certificati da chiedere"],
+      "daSistemare": ["da sistemare", "cose in sospeso", "in sospeso", "cosa non hai capito", "cose rimaste"],
+      "agenda": ["cosa ho", "che ho", "che cosa ho", "cosa devo fare", "che devo fare", "impegni", "che appuntamenti", "quali appuntamenti", "appuntamenti di", "agenda", "programma di", "cosa c'è oggi", "cosa c'è domani", "com'è la giornata", "giornata di"],
+      "cercaCliente": ["cerca il cliente", "cerca cliente", "cerca la cliente", "apri il cliente", "apri cliente", "apri la scheda di", "scheda di", "cerca", "trova", "apri", "fammi vedere", "mostrami", "dov'è"],
+      "stopWords": ["il", "lo", "la", "l", "i", "gli", "le", "un", "uno", "una", "di", "del", "dello", "della", "dei", "degli", "delle", "d", "da", "dal", "dallo", "dalla", "dai", "dagli", "dalle", "a", "al", "allo", "alla", "ai", "agli", "alle", "in", "nel", "nella", "per", "con", "su", "sul", "sulla", "verso", "e", "che", "mi", "me", "ti", "signor", "signore", "signora", "sig", "dottor", "dottore", "geometra", "cliente", "clienti", "casa", "numero", "scheda", "favore", "grazie", "gianny", "ok", "allora", "poi", "anche", "senti", "vado", "andare", "devo", "c", "è", "sono"]
+    }
   },
 
   "security": {

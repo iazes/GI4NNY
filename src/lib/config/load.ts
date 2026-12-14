@@ -15,6 +15,12 @@ export interface Profile {
   accessories: string[];
   jobTypes: string[];
   eventTypes: Record<string, string>;
+  /** Extra assistant phrases for this trade, added to assistant.vocabulary. */
+  vocabulary?: Record<string, unknown>;
+  /** Spoken names of products: "portone" -> "portoncino". */
+  productAliases?: Record<string, string>;
+  /** Spoken words for event types: "misure" -> "sopralluogo". */
+  eventAliases?: Record<string, string>;
   [key: string]: unknown;
 }
 

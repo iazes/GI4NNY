@@ -23,6 +23,7 @@ const SCHEMA = obj({
     displayName: s({ nonEmpty: true }), spokenName: s(), speakReplies: b,
     speechRate: n({ min: 0.5, max: 2 }), micMode: s({ oneOf: ['hold', 'tap'] }),
     silenceTimeoutMs: n({ min: 500, max: 10000, int: true }), memoryTurns: n({ min: 0, max: 40, int: true }),
+    vocabulary: obj(),
   }),
   security: obj({
     lockOnOpen: b, relockAfterMinutes: n({ min: 0, max: 60 }), flagSecure: b, allowAppPinFallback: b,
@@ -94,6 +95,13 @@ export function validateConfig(value: unknown): Validation {
   const errors: string[] = [];
   check(value, SCHEMA, '', errors);
   const c = value as Partial<Config>;
+  const vocab = c.assistant?.vocabulary;
+  if (!errors.length && vocab) {
+    for (const [k, v] of Object.entries(vocab)) {
+      if (k.startsWith('_')) continue;
+      if (!Array.isArray(v) || v.some((x) => typeof x !== 'string')) errors.push(`Il campo "assistant.vocabulary.${k}" deve essere una lista di frasi.`);
+    }
+  }
   if (!errors.length && c.money && !c.money.vatRatesBp.includes(c.money.defaultVatBp)) {
     errors.push('Il campo "money.defaultVatBp" deve essere una delle aliquote in "money.vatRatesBp".');
   }

@@ -25,6 +25,8 @@ export interface Config {
     micMode: 'hold' | 'tap';
     silenceTimeoutMs: number;
     memoryTurns: number;
+    /** Trigger phrases per intent and stop words. Keys starting with "_" are notes. */
+    vocabulary: Record<string, string[] | string>;
   };
   security: { lockOnOpen: boolean; relockAfterMinutes: number; flagSecure: boolean; allowAppPinFallback: boolean };
   ui: { theme: 'system' | 'light' | 'dark'; textScale: number; tabs: string[]; labels: Record<string, string> };

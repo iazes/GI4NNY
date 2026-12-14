@@ -1,0 +1,779 @@
+{
+ "anchor": "2026-12-14",
+ "clienti": [
+  {
+   "id": "c01",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "nome": "Mario Rossi",
+   "telefoni": [
+    "+39 333 1112233"
+   ],
+   "email": "mario.rossi@example.it",
+   "indirizzi": [
+    {
+     "etichetta": "Casa",
+     "testo": "Via dei Glicini 12, Sassuolo"
+    }
+   ],
+   "tags": [
+    "privato"
+   ]
+  },
+  {
+   "id": "c02",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "nome": "Società Cooperativa Edilizia San Giuseppe a r.l.",
+   "telefoni": [
+    "+39 0536 123456"
+   ],
+   "email": "amministrazione@example.it",
+   "indirizzi": [
+    {
+     "etichetta": "Cantiere",
+     "testo": "Via Giovanni Amendola 118/B, Fiorano Modenese"
+    }
+   ],
+   "tags": [
+    "impresa"
+   ],
+   "note": "Paga a 60 giorni. Chiedere sempre di Paolo."
+  },
+  {
+   "id": "c03",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "nome": "Lucia Bianchi",
+   "telefoni": [
+    "+39 347 5558899",
+    "+39 0536 998877"
+   ],
+   "indirizzi": [
+    {
+     "etichetta": "Casa",
+     "testo": "Corso Cavour 4, Maranello"
+    }
+   ],
+   "tags": [
+    "privato"
+   ]
+  },
+  {
+   "id": "c04",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "nome": "Giuseppe Esposito",
+   "telefoni": [
+    "+39 338 4445566"
+   ],
+   "indirizzi": [
+    {
+     "etichetta": "Casa",
+     "testo": "Via Roma 77, Formigine"
+    }
+   ],
+   "tags": [
+    "privato"
+   ]
+  },
+  {
+   "id": "c05",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "nome": "Hotel Belvedere di Ferrari Anna Maria & C. s.n.c.",
+   "telefoni": [
+    "+39 0522 765432"
+   ],
+   "indirizzi": [
+    {
+     "etichetta": "Hotel",
+     "testo": "Strada Provinciale 486 km 12, Castelnovo ne’ Monti"
+    }
+   ],
+   "tags": [
+    "azienda"
+   ]
+  },
+  {
+   "id": "c06",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "nome": "Franco Neri",
+   "telefoni": [],
+   "indirizzi": [
+    {
+     "etichetta": "Casa",
+     "testo": "Via Don Minzoni 9, Modena"
+    }
+   ],
+   "tags": [
+    "privato"
+   ],
+   "note": "Senza telefono: scrivere solo per posta o passare."
+  },
+  {
+   "id": "c07",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "nome": "Elena Gallo",
+   "telefoni": [
+    "+39 349 7771122"
+   ],
+   "indirizzi": [
+    {
+     "etichetta": "Casa",
+     "testo": "Via Mazzini 31, Sassuolo"
+    }
+   ],
+   "tags": [
+    "privato"
+   ]
+  },
+  {
+   "id": "c08",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "nome": "Antonio De Santis",
+   "telefoni": [
+    "+39 335 8889900"
+   ],
+   "indirizzi": [
+    {
+     "etichetta": "Casa",
+     "testo": "Via Emilia Ovest 210, Modena"
+    }
+   ],
+   "tags": [
+    "privato"
+   ]
+  },
+  {
+   "id": "c09",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "nome": "Pasticceria Dolce Sosta di Marchetti",
+   "telefoni": [
+    "+39 0536 445566"
+   ],
+   "indirizzi": [
+    {
+     "etichetta": "Negozio",
+     "testo": "Piazza Garibaldi 3, Sassuolo"
+    }
+   ],
+   "tags": [
+    "negozio"
+   ]
+  },
+  {
+   "id": "c10",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "nome": "Roberta Fontana",
+   "telefoni": [
+    "+39 331 2223344"
+   ],
+   "indirizzi": [
+    {
+     "etichetta": "Casa",
+     "testo": "Via Verdi 15, Fiorano Modenese"
+    }
+   ],
+   "tags": [
+    "privato"
+   ]
+  }
+ ],
+ "note": [],
+ "eventi": [
+  {
+   "id": "e01",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "sopralluogo",
+   "titolo": "Sopralluogo finestre",
+   "inizio": "2026-12-14T09:30:00",
+   "tuttoIlGiorno": false,
+   "promemoriaMinuti": [
+    60
+   ],
+   "fatto": false,
+   "clienteId": "c01",
+   "indirizzo": "Via dei Glicini 12, Sassuolo"
+  },
+  {
+   "id": "e02",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "appuntamento",
+   "titolo": "Consegna preventivo veranda",
+   "inizio": "2026-12-14T15:00:00",
+   "tuttoIlGiorno": false,
+   "promemoriaMinuti": [
+    60
+   ],
+   "fatto": false,
+   "clienteId": "c05",
+   "indirizzo": "Strada Provinciale 486 km 12, Castelnovo ne’ Monti"
+  },
+  {
+   "id": "e03",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "da_fare",
+   "titolo": "Chiamare il fornitore dei vetri",
+   "inizio": "2026-12-12T10:00:00",
+   "tuttoIlGiorno": false,
+   "promemoriaMinuti": [
+    60
+   ],
+   "fatto": false
+  },
+  {
+   "id": "e04",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "da_fare",
+   "titolo": "Ordinare maniglie per Bianchi",
+   "inizio": "2026-12-14T08:00:00",
+   "tuttoIlGiorno": false,
+   "promemoriaMinuti": [
+    60
+   ],
+   "fatto": false
+  },
+  {
+   "id": "e05",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "posa",
+   "titolo": "Posa finestre Gallo",
+   "inizio": "2026-12-15T08:00:00",
+   "tuttoIlGiorno": false,
+   "promemoriaMinuti": [
+    60
+   ],
+   "fatto": false,
+   "clienteId": "c07",
+   "lavoroId": "l03",
+   "indirizzo": "Via Mazzini 31, Sassuolo"
+  },
+  {
+   "id": "e06",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "sopralluogo",
+   "titolo": "Misure portone",
+   "inizio": "2026-12-16T14:30:00",
+   "tuttoIlGiorno": false,
+   "promemoriaMinuti": [
+    60
+   ],
+   "fatto": false,
+   "clienteId": "c04",
+   "indirizzo": "Via Roma 77, Formigine"
+  },
+  {
+   "id": "e07",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "consegna",
+   "titolo": "Arrivo vetri Cristal Sud",
+   "inizio": "2026-12-17T11:00:00",
+   "tuttoIlGiorno": false,
+   "promemoriaMinuti": [
+    60
+   ],
+   "fatto": false
+  },
+  {
+   "id": "e08",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "richiamo",
+   "titolo": "Richiamare Neri per il preventivo",
+   "inizio": "2026-12-18T17:00:00",
+   "tuttoIlGiorno": false,
+   "promemoriaMinuti": [
+    60
+   ],
+   "fatto": false,
+   "clienteId": "c06"
+  }
+ ],
+ "schede": [
+  {
+   "id": "s01",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "clienteId": "c01",
+   "titolo": "Casa Rossi, piano terra",
+   "foto": [],
+   "righe": [
+    {
+     "id": "r01",
+     "prodotto": "Finestra",
+     "quantita": 2,
+     "larghezzaMm": 1200,
+     "altezzaMm": 1450,
+     "accessori": [
+      "Zanzariera"
+     ],
+     "apertura": "Anta-ribalta",
+     "materiale": "PVC",
+     "colore": "Bianco",
+     "vetro": "Doppio vetro basso emissivo",
+     "note": "Soggiorno, muro portante"
+    },
+    {
+     "id": "r02",
+     "prodotto": "Finestra",
+     "quantita": 1,
+     "larghezzaMm": 800,
+     "altezzaMm": 1450,
+     "accessori": [],
+     "apertura": "Anta-ribalta",
+     "materiale": "PVC",
+     "colore": "Bianco",
+     "vetro": "Doppio vetro basso emissivo"
+    },
+    {
+     "id": "r03",
+     "prodotto": "Portafinestra",
+     "quantita": 1,
+     "larghezzaMm": 1400,
+     "altezzaMm": 2380,
+     "accessori": [
+      "Tapparella"
+     ],
+     "apertura": "Due ante",
+     "materiale": "PVC",
+     "colore": "Bianco",
+     "vetro": "Doppio vetro basso emissivo"
+    }
+   ]
+  }
+ ],
+ "preventivi": [
+  {
+   "id": "p01",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "numero": "2026/041",
+   "clienteId": "c01",
+   "schedaId": "s01",
+   "stato": "inviato",
+   "inviatoIl": "2026-12-05T09:00:00",
+   "ivaBp": 2200,
+   "scontoCents": 15000,
+   "manodopera": {
+    "modalita": "a_corpo",
+    "valore": 120000
+   },
+   "voci": [
+    {
+     "id": "v01",
+     "descrizione": "Finestra PVC bianca 1.200 × 1.450 mm, anta-ribalta",
+     "quantita": 2,
+     "prezzoUnitarioCents": 68000
+    },
+    {
+     "id": "v02",
+     "descrizione": "Finestra PVC bianca 800 × 1.450 mm, anta-ribalta",
+     "quantita": 1,
+     "prezzoUnitarioCents": 52000
+    },
+    {
+     "id": "v03",
+     "descrizione": "Portafinestra PVC bianca 1.400 × 2.380 mm con tapparella",
+     "quantita": 1,
+     "prezzoUnitarioCents": 112000
+    }
+   ]
+  },
+  {
+   "id": "p02",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "numero": "2026/042",
+   "clienteId": "c02",
+   "stato": "inviato",
+   "inviatoIl": "2026-12-10T09:00:00",
+   "ivaBp": 1000,
+   "scontoCents": 0,
+   "manodopera": {
+    "modalita": "a_corpo",
+    "valore": 450000
+   },
+   "voci": [
+    {
+     "id": "v04",
+     "descrizione": "Finestre PVC per 12 appartamenti, fornitura e posa",
+     "quantita": 36,
+     "prezzoUnitarioCents": 59000
+    }
+   ]
+  },
+  {
+   "id": "p03",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "numero": "2026/043",
+   "clienteId": "c05",
+   "stato": "da_preparare",
+   "ivaBp": 2200,
+   "scontoCents": 0,
+   "manodopera": {
+    "modalita": "a_corpo",
+    "valore": 0
+   },
+   "voci": []
+  },
+  {
+   "id": "p04",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "numero": "2026/039",
+   "clienteId": "c07",
+   "stato": "accettato",
+   "inviatoIl": "2026-11-24T09:00:00",
+   "ivaBp": 1000,
+   "scontoCents": 0,
+   "manodopera": {
+    "modalita": "a_corpo",
+    "valore": 90000
+   },
+   "voci": [
+    {
+     "id": "v05",
+     "descrizione": "Finestre PVC antracite 1.000 × 1.300 mm",
+     "quantita": 4,
+     "prezzoUnitarioCents": 61000
+    }
+   ]
+  },
+  {
+   "id": "p05",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "numero": "2026/035",
+   "clienteId": "c06",
+   "stato": "rifiutato",
+   "inviatoIl": "2026-11-04T09:00:00",
+   "ivaBp": 2200,
+   "scontoCents": 0,
+   "manodopera": {
+    "modalita": "a_corpo",
+    "valore": 60000
+   },
+   "voci": [
+    {
+     "id": "v06",
+     "descrizione": "Portoncino blindato",
+     "quantita": 1,
+     "prezzoUnitarioCents": 185000
+    }
+   ]
+  }
+ ],
+ "lavori": [
+  {
+   "id": "l01",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "titolo": "Veranda Hotel Belvedere",
+   "clienteId": "c05",
+   "tipo": "Veranda",
+   "stato": "da_iniziare",
+   "materiali": [],
+   "foto": []
+  },
+  {
+   "id": "l02",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "titolo": "Portone Esposito",
+   "clienteId": "c04",
+   "tipo": "Portone",
+   "stato": "da_iniziare",
+   "materiali": [],
+   "foto": [],
+   "dataLavorazione": "2026-12-19T09:00:00"
+  },
+  {
+   "id": "l03",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "titolo": "Finestre Gallo",
+   "clienteId": "c07",
+   "tipo": "Finestre",
+   "stato": "pronto_posa",
+   "materiali": [],
+   "foto": [],
+   "dataPosa": "2026-12-15T08:00:00",
+   "preventivoId": "p04",
+   "indirizzoPosa": "Via Mazzini 31, Sassuolo"
+  },
+  {
+   "id": "l04",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "titolo": "Finestre Fontana",
+   "clienteId": "c10",
+   "tipo": "Finestre",
+   "stato": "in_lavorazione",
+   "materiali": [],
+   "foto": [],
+   "dataLavorazione": "2026-12-12T09:00:00"
+  },
+  {
+   "id": "l05",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "titolo": "Persiane De Santis",
+   "clienteId": "c08",
+   "tipo": "Persiane",
+   "stato": "pronto_posa",
+   "materiali": [],
+   "foto": []
+  },
+  {
+   "id": "l06",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "titolo": "Vetrina Dolce Sosta",
+   "clienteId": "c09",
+   "tipo": "Vetrina",
+   "stato": "completato",
+   "materiali": [],
+   "foto": [],
+   "dataPosa": "2026-12-02T09:00:00"
+  },
+  {
+   "id": "l07",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "titolo": "Finestre Bianchi",
+   "clienteId": "c03",
+   "tipo": "Finestre",
+   "stato": "completato",
+   "materiali": [],
+   "foto": [],
+   "dataPosa": "2026-11-19T09:00:00"
+  }
+ ],
+ "documenti": [
+  {
+   "id": "d01",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "ddt",
+   "titolo": "DDT 4821 Cristal Sud",
+   "numero": "4821",
+   "data": "2026-12-08T09:00:00",
+   "fornitoreId": "f01",
+   "lavoroId": "l04",
+   "file": {
+    "path": "demo/ddt-4821.pdf",
+    "mime": "application/pdf",
+    "bytes": 200000,
+    "sha256": "ddt-4821.pdf"
+   },
+   "verificato": true
+  },
+  {
+   "id": "d02",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "fattura",
+   "titolo": "Fattura 2026/1188 Cristal Sud",
+   "numero": "2026/1188",
+   "data": "2026-12-08T09:00:00",
+   "fornitoreId": "f01",
+   "lavoroId": "l04",
+   "file": {
+    "path": "demo/fattura-1188.pdf",
+    "mime": "application/pdf",
+    "bytes": 200000,
+    "sha256": "fattura-1188.pdf"
+   },
+   "verificato": true
+  },
+  {
+   "id": "d03",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "preventivo",
+   "titolo": "Preventivo 2026/041 Rossi",
+   "numero": "2026/041",
+   "data": "2026-12-05T09:00:00",
+   "clienteId": "c01",
+   "file": {
+    "path": "demo/prev-041.pdf",
+    "mime": "application/pdf",
+    "bytes": 200000,
+    "sha256": "prev-041.pdf"
+   },
+   "verificato": true
+  },
+  {
+   "id": "d04",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "foto",
+   "titolo": "Foto sopralluogo Neri",
+   "data": "2026-11-29T09:00:00",
+   "clienteId": "c06",
+   "file": {
+    "path": "demo/neri.jpg",
+    "mime": "image/jpeg",
+    "bytes": 900000,
+    "sha256": "neri"
+   },
+   "verificato": false
+  },
+  {
+   "id": "d05",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "certificazione",
+   "titolo": "DoP vetri DDT 4650",
+   "numero": "4650",
+   "data": "2026-11-14T09:00:00",
+   "fornitoreId": "f01",
+   "lavoroId": "l07",
+   "file": {
+    "path": "demo/dop-4650.pdf",
+    "mime": "application/pdf",
+    "bytes": 200000,
+    "sha256": "dop-4650.pdf"
+   },
+   "verificato": true
+  },
+  {
+   "id": "d06",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "altro",
+   "titolo": "Documento senza nome",
+   "file": {
+    "path": "demo/scan-001.pdf",
+    "mime": "application/pdf",
+    "bytes": 200000,
+    "sha256": "scan-001.pdf"
+   },
+   "verificato": false
+  }
+ ],
+ "certificazioni": [
+  {
+   "id": "z01",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "ddtNumero": "4821",
+   "lavoroId": "l04",
+   "stato": "da_richiedere",
+   "log": []
+  },
+  {
+   "id": "z02",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "ddtNumero": "4790",
+   "lavoroId": "l03",
+   "stato": "richiesta",
+   "log": [
+    {
+     "quando": "2026-12-11T10:15:00",
+     "cosa": "Richiesta via email a Cristal Sud",
+     "esito": "inviata"
+    }
+   ]
+  },
+  {
+   "id": "z03",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "ddtNumero": "4650",
+   "lavoroId": "l07",
+   "stato": "verificata",
+   "documentoId": "d05",
+   "log": [
+    {
+     "quando": "2026-11-16T16:40:00",
+     "cosa": "Certificato ricevuto e controllato",
+     "esito": "ok"
+    }
+   ]
+  },
+  {
+   "id": "z04",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "ddtNumero": "4602",
+   "lavoroId": "l06",
+   "stato": "non_trovata",
+   "log": [
+    {
+     "quando": "2026-12-03T09:05:00",
+     "cosa": "Cercato nel portale",
+     "esito": "non trovato"
+    }
+   ]
+  },
+  {
+   "id": "z05",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "ddtNumero": "4577",
+   "lavoroId": "l07",
+   "stato": "discordante",
+   "log": [
+    {
+     "quando": "2026-11-26T11:20:00",
+     "cosa": "Le misure non coincidono con il DDT",
+     "esito": "da controllare"
+    }
+   ]
+  }
+ ],
+ "daSistemare": [
+  {
+   "id": "x01",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "testo": "chiama il vetraio domani mattina per i fumé",
+   "quando": "2026-12-14T07:50:00",
+   "motivo": "offline"
+  },
+  {
+   "id": "x02",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "testo": "misure rossi cucina uno e venti per uno e quarantacinque",
+   "quando": "2026-12-13T17:20:00",
+   "motivo": "non_capito"
+  }
+ ],
+ "fornitori": [
+  {
+   "id": "f01",
+   "nome": "Cristal Sud",
+   "categoria": "Vetri",
+   "telefono": "+39 0836 000000",
+   "email": "ordini@example.it",
+   "portale": {
+    "url": "https://cristalsud.lisec-sw.com",
+    "tipo": "lisec"
+   }
+  },
+  {
+   "id": "f02",
+   "nome": "Profili Emilia",
+   "categoria": "Profili PVC",
+   "telefono": "+39 059 000000",
+   "whatsapp": "+39 333 0000000"
+  }
+ ]
+}

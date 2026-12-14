@@ -1,1 +1,92 @@
-html, body { margin: 0; font-family: system-ui, sans-serif; }
+@import './tokens.css';
+
+/* Native feel on a phone (mobile-native skill). Each rule has its reason in .claude/skills/mobile-native. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 112.5%; /* 18px, scales with the Android font size */
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent; /* we draw our own press state */
+  overscroll-behavior: none;                /* no pull-to-refresh hijacking */
+  color-scheme: light dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+html, body, #app { height: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--t-body);
+  line-height: var(--lh);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+#app {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding-top: env(safe-area-inset-top);
+}
+
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: var(--t-title); font-weight: 600; text-wrap: balance; }
+h2 { font-size: var(--t-body); font-weight: 600; }
+p { text-wrap: pretty; }
+
+button, input, textarea, select { font: inherit; color: inherit; }
+button {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+button:disabled { cursor: default; }
+
+/* 16px minimum so Android never zooms into a field. Our fields are 18px anyway. */
+input, textarea, select { font-size: max(1rem, 16px); }
+
+a { color: inherit; }
+
+/* Selection and caret in the palette, not browser defaults. */
+::selection { background: var(--primary); color: var(--on-primary); }
+input, textarea { caret-color: var(--primary); }
+
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--ink-2); }
+.small { font-size: var(--t-small); }
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.page {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: var(--s4) var(--pad) calc(var(--mic) + var(--s7));
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+.section { display: flex; flex-direction: column; gap: var(--s2); }
+.section > h2 { color: var(--ink-2); padding-inline: var(--s1); }

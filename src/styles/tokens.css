@@ -1,0 +1,59 @@
+/* Tokens come from DESIGN.md §2. Change them there first. Components read tokens only. */
+:root {
+  --bg: #F5F2EB;
+  --surface: #FFFFFF;
+  --ink: #16140F;
+  --ink-2: #3F3B33;
+  --line: #8C8576;
+  --line-soft: #E3DED3;
+  --primary: #123A8C;   --on-primary: #FFFFFF;
+  --accent: #F5913F;    --on-accent: #16140F;
+  --ok: #135C33;        --on-ok: #FFFFFF;
+  --warn-text: #7A4500;
+  --danger: #A3201A;    --on-danger: #FFFFFF;
+  --scrim: rgb(22 20 15 / 0.45);
+
+  --font: system-ui, Roboto, "Segoe UI", sans-serif;
+  --t-body: 1rem;
+  --t-small: 0.889rem;
+  --t-title: 1.333rem;
+  --t-display: 1.778rem;
+  --lh: 1.4;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --r-sm: 10px; --r-md: 16px; --r-lg: 24px; --r-full: 999px;
+  --tap: 56px; --tap-primary: 64px; --mic: 76px; --tabbar: 72px; --topbar: 64px;
+
+  --d-fast: 120ms; --d-mid: 200ms; --d-slow: 280ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in: cubic-bezier(0.3, 0, 1, 1);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.08), 0 2px 8px rgb(0 0 0 / 0.06);
+  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.14), 0 12px 32px rgb(0 0 0 / 0.12);
+
+  --content-max: 560px;
+  --pad: 16px;
+}
+
+:root[data-theme="dark"] {
+  --bg: #121110; --surface: #1D1B18; --ink: #F3EFE6; --ink-2: #CFC8BA; --line: #6E675A; --line-soft: #2C2924;
+  --primary: #9DBBFF; --on-primary: #0B1A3A; --accent: #FF8B3D; --on-accent: #16140F;
+  --ok: #6FD39A; --on-ok: #0B2414; --warn-text: #FFC76B; --danger: #FF8A80; --on-danger: #2A0806;
+  --scrim: rgb(0 0 0 / 0.6);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-2: 0 4px 12px rgb(0 0 0 / 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121110; --surface: #1D1B18; --ink: #F3EFE6; --ink-2: #CFC8BA; --line: #6E675A; --line-soft: #2C2924;
+    --primary: #9DBBFF; --on-primary: #0B1A3A; --accent: #FF8B3D; --on-accent: #16140F;
+    --ok: #6FD39A; --on-ok: #0B2414; --warn-text: #FFC76B; --danger: #FF8A80; --on-danger: #2A0806;
+    --scrim: rgb(0 0 0 / 0.6);
+    --shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-2: 0 4px 12px rgb(0 0 0 / 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --d-fast: 0ms; --d-mid: 0ms; --d-slow: 0ms; }
+}

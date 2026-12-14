@@ -1,6 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-test('the app opens', async ({ page }) => {
+test('the app opens on Oggi with the tab bar and the mic', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveText('GI4NNY');
+  await expect(page.getByRole('navigation')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Oggi' })).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByRole('button', { name: /Parla con GI4NNY/ })).toBeVisible();
 });

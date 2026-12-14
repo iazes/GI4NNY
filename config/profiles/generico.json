@@ -1,0 +1,35 @@
+{
+  "profileVersion": 1,
+  "id": "generico",
+  "label": "Artigiano (generico)",
+  "_note": "Base per un altro mestiere: copia questo file, rinominalo (es. elettricista.json) e riempi le liste con le parole del mestiere.",
+
+  "products": [],
+  "openings": [],
+  "materials": [],
+  "glass": [],
+  "accessories": [],
+  "jobTypes": ["nuovo lavoro", "riparazione", "manutenzione"],
+  "eventTypes": {
+    "sopralluogo": "Sopralluogo",
+    "appuntamento": "Appuntamento",
+    "posa": "Intervento",
+    "consegna": "Consegna",
+    "richiamo": "Richiamare",
+    "scadenza": "Scadenza",
+    "da_fare": "Da fare"
+  },
+  "documentTypes": {
+    "preventivo": "Preventivo",
+    "fattura": "Fattura",
+    "ddt": "DDT",
+    "ordine": "Ordine",
+    "scheda_tecnica": "Scheda tecnica",
+    "certificazione": "Certificazione",
+    "doc_cliente": "Documento cliente",
+    "foto": "Foto",
+    "altro": "Altro"
+  },
+  "measureRowFields": ["prodotto", "quantita", "larghezza", "altezza", "note"],
+  "spokenNumberHints": []
+}

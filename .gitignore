@@ -1,0 +1,39 @@
+# deps / build
+node_modules/
+dist/
+.vite/
+coverage/
+.artifacts/
+playwright-report/
+test-results/
+
+# Android
+android/app/build/
+android/build/
+android/.gradle/
+android/local.properties
+android/app/release/
+*.apk
+*.aab
+*.jks
+*.keystore
+*.p12
+
+# secrets and real user data (never commit)
+.env
+.env.*
+config/local/
+*.g4b
+
+# graphify: commit graph.json, GRAPH_REPORT.md, graph.html, manifest.json, cache/ (lets `graphify update` stay incremental)
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+graphify-out/cost.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.log

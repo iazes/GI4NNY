@@ -1,0 +1,161 @@
+# GI4NNY — Specifica di prodotto
+
+> Principio guida: **la tecnologia deve lavorare al posto suo, non creargli altro lavoro.**
+> Il successo si misura in passaggi e minuti tolti, non in numero di funzioni.
+
+Fonte: brief di progetto di Nicola (2026-12-14) + risposte già raccolte in chat. Ogni fatto è
+marcato **[V]** verificato (detto da Nicola) o **[I]** ipotesi/decisione di progetto da validare.
+Le domande ancora aperte sono in `docs/OPEN-QUESTIONS.md`. Il codice non deve dare per certe le [I]:
+le rende configurabili.
+
+---
+
+## 1. L'utente
+
+- [V] Artigiano che lavora da solo: finestre, porte, portoncini, verande, vetrate e strutture su misura, dalla costruzione alla posa.
+- [V] Usa uno smartphone **Android**. Non ha un computer.
+- [V] Sa usare WhatsApp, vocali, foto, email, Google Maps, calendario.
+- [V] **Usa molto la dettatura vocale** per scrivere. Prende appunti sull'agenda di carta, con vocali a sé stesso o a memoria.
+- [V] Preventivi oggi: scheda tecnica con misure e richieste del cliente → chiede il prezzo del materiale alla ditta fornitrice → aggiunge la manodopera "a modo suo" → scrive il preventivo a mano su carta prestampata. Circa 10–15 al mese (stima non sicura).
+- [V] Le fatture le emette il commercialista; lui gli passa i dati a voce, su carta o WhatsApp.
+- [V] Recupera le certificazioni dei vetri (DoP) del fornitore Cristal Sud da un portale web complicato.
+- [V] Nicola vuole disegnare lui la grafica dei preventivi.
+- [I] Età e dimestichezza: trattarlo come un utente esperto del suo mestiere ma non di app gestionali. Nessuna formazione: deve capire tutto al primo uso.
+- [I] Ambiente: laboratorio rumoroso, mani sporche, sole, furgone, casa del cliente.
+
+## 2. Il flusso di lavoro e dove interviene l'app
+
+| Fase | Oggi (problema) | Cosa fa GI4NNY | Livello |
+|---|---|---|---|
+| Contatto cliente | Numero e richiesta su agenda o memoria, rischio di perderli | "Segna Rossi Mario, 333…, vuole due finestre in cucina" → cliente + nota + promemoria richiamo | L1 |
+| Sopralluogo | Appuntamento da ricordare, indirizzo da cercare | Evento in agenda, notifica, "Portami da Rossi" apre Maps | L1 |
+| Misure | Scritte a mano, poi ricopiate due volte | **Scheda misure** dettata una volta sola, con conferma visiva dei numeri | L1 |
+| Richiesta prezzi al fornitore | Riscrive le misure per il fornitore, attende | Dalla scheda genera il messaggio/PDF per il fornitore, lo manda con WhatsApp o email; promemoria se non risponde | L1 |
+| Preventivo | Scritto a mano su carta prestampata | Voci da scheda + prezzi fornitore + manodopera (regola sua, configurabile) + IVA → **PDF con la grafica di Nicola** → WhatsApp | L1 |
+| Attesa risposta | Si dimentica chi deve rispondere | Stato del preventivo + promemoria dopo N giorni | L1 |
+| Conferma → lavoro | Nessuna scheda di lavoro | "Rossi ha accettato" → diventa **lavoro** con misure, materiali, date | L1 |
+| Ordine materiali, lavorazione | Su carta | Stato del lavoro: da iniziare / in lavorazione / pronto per la posa / completato | L1 |
+| Posa | Indirizzo, misure, accessori da ricordare | Scheda del giorno con tutto, foto prima/dopo | L1 |
+| Documenti (DDT, fatture fornitori, ordini) | Carta sparsa | Foto o PDF condiviso → l'AI legge numero, data, fornitore → collegato al lavoro | L2 |
+| Certificazioni vetri | Portale lento e complicato | Richiesta guidata da DDT/fattura, archiviazione nel lavoro giusto, controllo corrispondenze (`docs/CERTIFICATES.md`) | L1 base, L2 automatica |
+| Chiusura e commercialista | Dati dettati al telefono | Riepilogo del lavoro/mese pronto da girare su WhatsApp | L2 |
+
+## 3. Livelli e priorità
+
+Valutazione: **Impatto** (tempo o errori tolti) × **Fattibilità** (difficoltà + manutenzione). A = alto.
+
+### Livello 1 — Essenziale (prima versione installata sul telefono)
+| Funzione | Problema risolto | Frequenza | Impatto | Fattibilità | Priorità |
+|---|---|---|---|---|---|
+| Assistente vocale (push-to-talk) con scheda di conferma | Digitare è lento; la voce è già il suo modo | Più volte al giorno | A | A | 1 |
+| Oggi (dashboard essenziale) | Non sapere cosa fare/cosa manca | Ogni mattina | A | A | 1 |
+| Note e promemoria a voce | Appunti dispersi, dimenticanze | Ogni giorno | A | A | 1 |
+| Clienti (scheda unica) | Dati sparsi tra agenda e telefono | Ogni giorno | A | A | 1 |
+| Agenda (sopralluoghi, pose, richiami, scadenze) + notifiche | Appuntamenti persi | Ogni giorno | A | A | 2 |
+| Scheda misure → richiesta fornitore | Misure scritte 2–3 volte | 10–15/mese | A | A | 2 |
+| Preventivo PDF con grafica di Nicola, stati, duplica | Scrittura a mano, nessuno storico | 10–15/mese | A | M | 2 |
+| Lavori con 4 stati e foto | Non sapere a che punto è ogni lavoro | Ogni giorno | A | A | 3 |
+| Certificazioni: archivio + richiesta via email/portale manuale assistito + controllo corrispondenze | Ricerca lunga, documenti persi | Alcune volte al mese | A | M | 3 |
+| Blocco con impronta, dati cifrati, backup cifrato | Telefono perso = dati clienti esposti o persi | Sempre | A | A | 1 |
+
+### Livello 2 — Automazioni
+- Lettura automatica di DDT/fatture/ordini da foto o PDF (AI), collegamento al lavoro.
+- Recupero certificazioni guidato nel portale dentro l'app (solo se il portale le contiene: vedi BLOCKER in OPEN-QUESTIONS).
+- Briefing del mattino (notifica + lettura a voce), avvisi su preventivi senza risposta e lavori senza data di posa.
+- Riepilogo per il commercialista.
+- GI4NNY come assistente predefinito di Android (pressione lunga), scorciatoie e widget "Parla".
+- Messaggi pronti per clienti e fornitori (WhatsApp).
+- Modelli di lavorazioni ricorrenti.
+
+### Livello 3 — Evoluzione
+- Scheda di presentazione "wow" durante il sopralluogo (grafica di Nicola, senza prezzi).
+- Stima indicativa del prezzo dallo storico dei prezzi fornitore.
+- Compilazione automatica delle credenziali del portale con conferma biometrica.
+- Aggiornamento dell'app senza passare dal computer di Nicola.
+- Profili per altri mestieri (l'architettura lo permette già: `config/profiles/`).
+
+## 4. Moduli
+
+### 4.1 Oggi (schermata iniziale)
+Una colonna, niente grafici. In ordine: appuntamenti di oggi (ora, cliente, indirizzo, tasto Maps) ·
+cose da fare oggi e in ritardo · preventivi in attesa da più di N giorni · lavori pronti per la posa senza data ·
+documenti/certificazioni da recuperare. Ogni riga ha una sola azione evidente. Se non c'è niente: "Oggi
+niente in agenda." e il microfono.
+
+### 4.2 Assistente
+- Tasto microfono grande, sempre raggiungibile (in basso a destra, pollice). Tieni premuto o tocca-e-parla (configurabile).
+- Trascrizione in diretta visibile, poi risposta scritta + letta ad alta voce (disattivabile).
+- **Leggere/cercare**: risponde subito. **Scrivere/modificare/mandare**: mostra la scheda di conferma.
+- Misure, quantità e prezzi: sempre mostrati in cifre con unità prima di salvare; la trascrizione originale resta visibile sotto.
+- Se non capisce: una sola domanda breve. Se manca la rete: salva la frase in "Da sistemare" e la elabora appena torna la rete (note e promemoria semplici funzionano anche offline con il parser locale).
+- Ogni azione dell'assistente è anche raggiungibile con i tasti.
+
+Esempi che devono funzionare (set di test in `tests/assistant/utterances.it.json`, ≥ 40 frasi):
+- "Segna che domani alle nove vado da Esposito per le misure del portoncino." → evento sopralluogo + cliente cercato/creato.
+- "Ricordami venerdì di richiamare la signora Russo per il preventivo." → promemoria.
+- "Misure cucina Rossi: finestra due ante, larghezza milleduecento, altezza millequattrocentocinquanta, vetro basso emissivo." → voce di scheda misure con 1.200 × 1.450 mm.
+- "Quanto avevo chiesto a Bianchi per la veranda?" → lettura preventivo.
+- "Manda a Cristal Sud la richiesta prezzi per il lavoro Rossi." → anteprima messaggio + conferma + WhatsApp/email.
+- "Il preventivo De Luca è accettato." → cambio stato + proposta di creare il lavoro.
+- "Cosa ho domani?" → elenco letto ad alta voce.
+- "Portami dal cliente delle tre." → Maps.
+- "Fai il preventivo per Rossi con quello che mi ha detto Cristal Sud più la manodopera." → bozza preventivo da confermare.
+- "Mi serve la certificazione dei vetri del DDT 3776." → flusso certificazioni.
+
+### 4.3 Clienti
+Nome, telefono (uno o più), indirizzo dei lavori (anche diverso da quello di residenza), note, storico
+(preventivi, lavori, documenti, appuntamenti). Azioni: Chiama · WhatsApp · Naviga · Nuovo preventivo.
+Creazione anche importando un contatto della rubrica (L2, solo se non aggiunge peso nativo rilevante).
+
+### 4.4 Preventivi
+1. **Scheda misure**: righe con tipo prodotto (dal vocabolario del profilo), quantità, larghezza × altezza (mm interi), apertura, materiale/colore, vetro, accessori, note; foto opzionali.
+2. **Richiesta fornitore**: testo + PDF semplice dalla scheda, scelta del fornitore (lista in config), invio con WhatsApp/email, stato "in attesa prezzi" + promemoria.
+3. **Preventivo**: voci con prezzo materiale (dal fornitore), manodopera secondo la modalità configurata (`a corpo`, `a pezzo`, `a ora`, `percentuale sul materiale`, oppure manuale: default **manuale** finché non è chiaro come fa), sconto, IVA dalla lista configurata, totale. Importi in centesimi interi.
+4. Stati: **da preparare → inviato → accettato / rifiutato**. Duplica. Accettato → "Creo il lavoro?".
+5. PDF: modello grafico di Nicola (`templates/preventivo/`), compilato in automatico, condiviso con WhatsApp. Numerazione configurabile (`AAAA-NNN` di default).
+L'app non decide le aliquote né le agevolazioni fiscali: offre la lista che ha impostato chi la configura.
+
+### 4.5 Lavori (commesse)
+Cliente, tipo di intervento, indirizzo di posa, misure (dalla scheda), materiali, preventivo collegato,
+stato (**da iniziare / in lavorazione / pronto per la posa / completato**), data lavorazione, data posa,
+note, foto, documenti, certificazioni. Vista a 4 gruppi, una lista per gruppo (niente kanban trascinabile:
+troppo fine per le dita). Cambio stato con un tasto o a voce.
+
+### 4.6 Agenda
+Tipi: sopralluogo, appuntamento, posa, consegna, richiamo cliente, scadenza, cosa da fare. Vista "lista
+per giorno" (non griglia mensile). Notifiche locali. "Aggiungi al calendario Google" apre il calendario
+di sistema con i dati precompilati (nessun accesso all'account Google).
+
+### 4.7 Archivio
+Tipi: preventivo, fattura, DDT, ordine, scheda tecnica, certificazione, documento cliente, foto. Ingresso:
+fotocamera, galleria, **"Condividi con GI4NNY"** da WhatsApp/email/Drive. L2: l'AI legge numero, data,
+fornitore, importi e propone a quale lavoro collegarlo (conferma sempre). Ricerca per numero DDT/fattura,
+cliente, fornitore, testo.
+
+### 4.8 Certificazioni vetri
+Vedi `docs/CERTIFICATES.md`. Regole fisse: mai aggirare login o CAPTCHA, credenziali mai in chiaro,
+nessun download doppio, controllo di corrispondenza DDT ↔ certificato ↔ lavoro, segnalazione chiara
+quando non si trova o i dati non tornano, verifica umana prima dell'archiviazione definitiva.
+
+### 4.9 Riepilogo commercialista (L2)
+Per lavoro o per mese: cliente, dati fiscali del cliente se presenti, descrizione lavori, importi, acconti,
+date. Testo pronto per WhatsApp + PDF. Formato da concordare con il commercialista (OPEN-QUESTIONS).
+
+### 4.10 Personalizzazione (per ogni utente)
+Tutto ciò che cambia da persona a persona sta in `config/`: nome utente, nome e voce dell'assistente,
+mestiere e vocabolario, fornitori, tipi di intervento, stati, unità, IVA, modalità manodopera, regole dei
+promemoria, moduli attivi, colori, dimensione testo, modello PDF, provider e modello AI. Prima apertura:
+procedura guidata in 5 passi (nome · mestiere · chiave AI · blocco impronta · prova voce). Esporta/importa
+la configurazione come file.
+
+## 5. Non obiettivi
+- Non è un gestionale aziendale, né un software di fatturazione elettronica (le fatture restano al commercialista).
+- Nessun server, nessun account, nessuna sincronizzazione multi-dispositivo nella prima versione.
+- Nessun grafico o statistica nella home.
+- Niente iOS per ora (il codice non deve impedirlo, ma non si testa).
+
+## 6. Come capiamo se funziona
+- Una nota o un promemoria a voce: ≤ 10 secondi dal tocco del microfono al salvataggio confermato.
+- Un preventivo da scheda misure a PDF inviato: ≤ 5 minuti (oggi: misurato con Nicola alla prima prova).
+- Dopo 2 settimane d'uso il padre lo apre senza che glielo si ricordi (chiedere a Nicola).
+- Zero dati persi tra un aggiornamento e l'altro dell'app.

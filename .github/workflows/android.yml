@@ -1,0 +1,127 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    outputs:
+      app: ${{ steps.check.outputs.app }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: check
+        run: |
+          if [ -f package.json ]; then echo "app=true" >> "$GITHUB_OUTPUT"; else echo "app=false" >> "$GITHUB_OUTPUT"; echo "::notice::No package.json yet (docs-only commit). Skipping app jobs."; fi
+
+  secrets-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  web:
+    needs: guard
+    if: needs.guard.outputs.app == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npm run size
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screens
+          path: .artifacts/screens
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+
+  android:
+    needs: web
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+      - uses: android-actions/setup-android@v4
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync android
+
+      - name: Decode release keystore
+        if: env.HAS_KEYSTORE == 'true'
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/gi4nny-release.jks"
+          echo "GI4NNY_KEYSTORE_PATH=$RUNNER_TEMP/gi4nny-release.jks" >> "$GITHUB_ENV"
+
+      - name: Build signed release
+        if: env.HAS_KEYSTORE == 'true'
+        working-directory: android
+        env:
+          GI4NNY_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          GI4NNY_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          GI4NNY_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Build debug (no signing secrets yet)
+        if: env.HAS_KEYSTORE != 'true'
+        working-directory: android
+        run: |
+          echo "::warning::Signing secrets missing: debug APK only. Do NOT install it on the father's phone (a different key later forces an uninstall and data loss)."
+          ./gradlew --no-daemon assembleDebug
+
+      - name: APK size budget
+        run: |
+          APK=$(ls android/app/build/outputs/apk/*/*arm64-v8a*.apk 2>/dev/null | head -1 || true)
+          [ -z "$APK" ] && APK=$(ls android/app/build/outputs/apk/*/*.apk | head -1)
+          node scripts/check-size.mjs --apk "$APK"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: gi4nny-apk-${{ github.sha }}
+          path: android/app/build/outputs/apk/**/*.apk
+
+      - name: Release on tag
+        if: startsWith(github.ref, 'refs/tags/v') && env.HAS_KEYSTORE == 'true'
+        uses: softprops/action-gh-release@v3
+        with:
+          files: android/app/build/outputs/apk/release/*.apk

@@ -1,0 +1,17 @@
+{
+  "portalVersion": 1,
+  "type": "lisec",
+  "_status": "BOZZA. Selettori non rilevati. Da compilare in M9 Livello 2 solo dopo le risposte a OPEN-QUESTIONS Q1-Q3. Fonte: docs/CERTIFICATES.md §1.",
+  "loginDetect": { "urlContains": "login", "selector": null },
+  "captchaDetect": { "selector": null, "action": "handToUser" },
+  "steps": [
+    { "id": "openDop", "label": "Stampa DoP", "navigate": "/it/admin/jecom_prints/dop/info", "waitFor": null },
+    { "id": "fromDocument", "label": "Richiama da documento", "click": null, "waitFor": null },
+    { "id": "chooseTab", "label": "Scheda DDT / Ordine / Fattura", "clickByKind": { "ddt": null, "ordine": null, "fattura": null }, "waitFor": null },
+    { "id": "fill", "label": "Numero (solo cifre)", "fill": null, "digitsOnly": true },
+    { "id": "search", "label": "Cerca", "click": null, "waitFor": null, "timeoutMs": 60000 },
+    { "id": "results", "label": "Risultati", "list": null, "emptySelector": null },
+    { "id": "download", "label": "Scarica PDF", "click": null, "expectDownload": true }
+  ],
+  "politeness": { "oneAtATime": true, "minDelayMsBetweenSearches": 5000 }
+}

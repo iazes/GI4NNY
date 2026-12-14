@@ -1,0 +1,53 @@
+{
+  "profileVersion": 1,
+  "id": "infissi",
+  "label": "Infissi, porte e vetrate",
+  "_note": "Lista iniziale da far correggere al papà: tenere solo le parole che usa davvero, aggiungere le sue.",
+
+  "products": [
+    "finestra", "portafinestra", "porta", "porta interna", "portoncino", "portoncino blindato",
+    "veranda", "vetrata", "scorrevole", "alzante scorrevole", "persiana", "scuretto", "tapparella",
+    "zanzariera", "cassonetto", "controtelaio", "inferriata", "box doccia", "specchio", "vetro singolo"
+  ],
+  "openings": [
+    "anta singola", "due ante", "anta ribalta", "vasistas", "scorrevole", "alzante scorrevole",
+    "a libro", "fissa", "bilico", "a battente"
+  ],
+  "materials": ["alluminio", "alluminio taglio termico", "PVC", "legno", "legno alluminio", "ferro", "acciaio"],
+  "glass": [
+    "vetrocamera", "basso emissivo", "triplo vetro", "stratificato", "antisfondamento",
+    "satinato", "temperato", "vetro singolo"
+  ],
+  "accessories": [
+    "maniglia", "maniglia con chiave", "cerniere a scomparsa", "serratura", "cilindro europeo",
+    "soglia ribassata", "coprifili", "gocciolatoio", "motore tapparella"
+  ],
+  "jobTypes": ["nuova installazione", "sostituzione", "riparazione", "manutenzione", "solo fornitura"],
+  "eventTypes": {
+    "sopralluogo": "Sopralluogo",
+    "appuntamento": "Appuntamento",
+    "posa": "Posa",
+    "consegna": "Consegna",
+    "richiamo": "Richiamare",
+    "scadenza": "Scadenza",
+    "da_fare": "Da fare"
+  },
+  "documentTypes": {
+    "preventivo": "Preventivo",
+    "fattura": "Fattura",
+    "ddt": "DDT",
+    "ordine": "Ordine",
+    "scheda_tecnica": "Scheda tecnica",
+    "certificazione": "Certificazione",
+    "doc_cliente": "Documento cliente",
+    "foto": "Foto",
+    "altro": "Altro"
+  },
+  "measureRowFields": ["prodotto", "quantita", "larghezza", "altezza", "apertura", "materiale", "colore", "vetro", "accessori", "note"],
+  "spokenNumberHints": [
+    "milleduecento = 1200 mm",
+    "un metro e venti = 1200 mm",
+    "centoventi (se l'unità è cm) = 1200 mm",
+    "settantotto e mezzo cm = 785 mm"
+  ]
+}

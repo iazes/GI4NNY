@@ -1,0 +1,127 @@
+{
+  "configVersion": 1,
+  "profile": "infissi",
+
+  "user": {
+    "name": "",
+    "callMe": "",
+    "locale": "it-IT",
+    "timezone": "Europe/Rome"
+  },
+
+  "assistant": {
+    "displayName": "GI4NNY",
+    "spokenName": "Gianny",
+    "speakReplies": true,
+    "speechRate": 1.0,
+    "micMode": "hold",
+    "silenceTimeoutMs": 1800,
+    "promptFile": "prompts/assistant.it.md",
+    "maxToolRounds": 6,
+    "memoryTurns": 10
+  },
+
+  "ai": {
+    "enabled": true,
+    "provider": "anthropic",
+    "model": "claude-haiku-5-5",
+    "visionModel": "claude-sonnet-5-5",
+    "maxTokens": 800,
+    "timeoutMs": 25000,
+    "monthlyTokenSoftLimit": 2000000
+  },
+
+  "security": {
+    "lockOnOpen": true,
+    "relockAfterMinutes": 2,
+    "flagSecure": true,
+    "allowAppPinFallback": true
+  },
+
+  "ui": {
+    "theme": "system",
+    "textScale": 1.0,
+    "tabs": ["oggi", "clienti", "lavori", "agenda", "archivio"],
+    "labels": {
+      "lavoro": "Lavoro",
+      "lavori": "Lavori",
+      "preventivo": "Preventivo",
+      "preventivi": "Preventivi"
+    }
+  },
+
+  "modules": {
+    "preventivi": true,
+    "lavori": true,
+    "archivio": true,
+    "certificazioni": true,
+    "commercialista": false,
+    "briefing": true,
+    "aiDocumentReading": true
+  },
+
+  "units": {
+    "lengthInput": ["mm", "cm"],
+    "lengthDisplay": "mm"
+  },
+
+  "money": {
+    "currency": "EUR",
+    "vatRatesBp": [2200, 1000],
+    "defaultVatBp": 2200,
+    "laborMode": "manuale",
+    "laborValue": 0,
+    "rounding": "half-up"
+  },
+
+  "quotes": {
+    "numberFormat": "{YYYY}-{NNN}",
+    "validityDays": 30,
+    "template": "templates/preventivo",
+    "footerNote": ""
+  },
+
+  "reminders": {
+    "quoteSentAfterDays": 7,
+    "supplierReplyAfterDays": 3,
+    "readyWithoutPosaAfterDays": 2,
+    "briefingTime": "07:00",
+    "backupEveryDays": 30
+  },
+
+  "business": {
+    "_note": "Dati reali solo in config/local/business.json (non committato).",
+    "ragioneSociale": "",
+    "partitaIva": "",
+    "indirizzo": "",
+    "telefono": "",
+    "email": "",
+    "iban": ""
+  },
+
+  "suppliers": [
+    {
+      "id": "cristalsud",
+      "nome": "Cristal Sud",
+      "categoria": "vetri",
+      "telefono": "080 5054338",
+      "email": "cristalsud@cristalsud.it",
+      "whatsapp": "",
+      "preferredChannel": "email",
+      "portal": {
+        "type": "lisec",
+        "url": "http://cristalsud.lisec-sw.com",
+        "httpsVerified": false,
+        "automation": false,
+        "configFile": "portals/lisec.json"
+      },
+      "priceRequest": {
+        "body": "Buongiorno, vi chiedo un prezzo per il materiale qui sotto (cliente {cliente}).\n{righe}\nGrazie, {firma}"
+      },
+      "certificateRequest": {
+        "subject": "Richiesta DoP vetri DDT n. {ddt}",
+        "body": "Buongiorno, vi chiedo le dichiarazioni di prestazione (DoP) dei vetri del DDT n. {ddt} del {data}{ordine}. Grazie, {firma}"
+      }
+    }
+  ]
+}

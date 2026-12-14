@@ -1,0 +1,29 @@
+# Keep the graph small: project docs, config, skill entry points and the app-relevant references.
+# Code (src/, android/) is added automatically by `graphify update .` (AST, free).
+
+.claude/skills/_vendor/
+.claude/skills/impeccable/scripts/
+.claude/skills/design-taste-frontend/library/
+
+.claude/skills/impeccable/reference/*
+!.claude/skills/impeccable/reference/android.md
+!.claude/skills/impeccable/reference/operate.md
+!.claude/skills/impeccable/reference/mode-operate.md
+!.claude/skills/impeccable/reference/craft-floor.md
+!.claude/skills/impeccable/reference/adapt.native.md
+!.claude/skills/impeccable/reference/audit.native.md
+!.claude/skills/impeccable/reference/harden.md
+!.claude/skills/impeccable/reference/clarify.md
+!.claude/skills/impeccable/reference/polish.md
+!.claude/skills/impeccable/reference/shape.md
+!.claude/skills/impeccable/reference/onboard.md
+
+.claude/skills/design-taste-frontend/references/copy-moves.md
+.claude/skills/design-taste-frontend/references/copy-registers.md
+.claude/skills/design-taste-frontend/references/copy-voice.md
+.claude/skills/design-taste-frontend/references/icons.md
+
+.claude/skills/*/RECIPES.md
+.claude/skills/*/CATALOG.md
+.claude/skills/*/AUDIT.md
+.claude/skills/*/PLAN-TEMPLATE.md

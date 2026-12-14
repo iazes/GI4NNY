@@ -16,18 +16,18 @@ glass declarations of performance) are published on a portal built on Lisec soft
 |---|---|
 | Official API / export from the supplier | Unknown. Ask Cristal Sud (Q1). Best if it exists. |
 | Browser automation of the portal | Possible only inside the user's own logged-in session, real clicks, no CAPTCHA bypass, terms permitting (Q2). Fragile: selectors change. Useless while the portal returns nothing. |
-| Document intelligence (OCR/AI on DDT and certificates) | Yes: needed anyway to read DDT/fattura numbers and to match certificates to lavori. Uses AI vision on demand (no on-device OCR weight). |
+| Document intelligence (OCR/AI on DDT and certificates) | No (D19, D21): no cloud AI. The user types the few fields that matter (DDT number, date, composition) while looking at the PDF; the app matches them. On-device OCR can be reconsidered later if typing proves too slow. |
 | Hybrid | **Chosen.** Assisted manual first, automation later behind a switch. |
 
 ## 3. Flow in the app
 
 **Livello 1 (M9, always available)**
-1. In a lavoro or in Certificazioni: *Richiedi certificazione* → the number comes from the archived DDT/fattura (extracted by AI), dictation, or typing.
+1. In a lavoro or in Certificazioni: *Richiedi certificazione* → the number comes from the archived DDT/fattura (typed when it was archived), dictation, or typing.
 2. Choose the method:
    - **Email al fornitore**: prefilled from `config.suppliers[].certificateRequest` template, e.g. *"Buongiorno, vi chiedo le dichiarazioni di prestazione (DoP) dei vetri del DDT n. {ddt} del {data}{, ordine n. {ordine}}. Grazie, {firma}"* → opens the mail app (user sends).
    - **Portale (assistito)**: opens `PortalActivity` on the configured URL. The user logs in himself. A top bar shows the numbers to search with copy buttons and a short guide ("Stampa DoP → Richiama da documento → scheda DDT"). When a PDF is downloaded, `DownloadListener` hands it to the app.
    - **Ho già il PDF**: from WhatsApp/email via "Condividi con GI4NNY", or from files.
-3. The PDF is read by AI → fields: DDT/order/invoice number, date, product code, glass composition (e.g. 4/16/4 BE), dimensions, quantity.
+3. The user opens the PDF and types the fields (with big fields and the PDF above): DDT/order/invoice number, date, product code, glass composition (e.g. 4/16/4 BE), dimensions, quantity. Until he does, it waits in "Da sistemare".
 4. **Match check** against the DDT and the lavoro's scheda misure:
    - all match → state *verificata* after the user taps *Archivia*;
    - some differ → *discordante*, differences listed side by side, user decides (archive anyway / request again);

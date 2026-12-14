@@ -19,11 +19,11 @@ Why: smallest runtime, built-in transitions/springs cover the motion rules of th
 **D5 · On-device Android speech recognition, not a cloud STT.**
 Why: no extra cost, works offline once Italian is downloaded, no audio leaves the phone. Accuracy on numbers is handled by the confirm card.
 
-**D6 · Claude API called directly from the phone, no backend.**
-Why: one user, personal use; a server would add cost, maintenance and another place where data lives. Each user brings an API key with a spend limit. Provider behind an interface so another provider can be plugged in per user.
+**D6 · (Superseded by D19 and D20.) A cloud language model called directly from the phone, no backend.**
+Why at the time: one user, personal use; a server would add cost and maintenance. It required a personal API key per user.
 
-**D7 · AI vision for reading documents, no on-device OCR.**
-Why: zero APK weight, better structured extraction (numbers, dates, line items) for ≈ tens of documents a month. Offline: documents wait in "Da sistemare".
+**D7 · (Superseded by D21.) Cloud vision for reading documents, no on-device OCR.**
+Why at the time: zero APK weight, structured extraction for ≈ tens of documents a month.
 
 **D8 · Glass certificates: assisted-manual first, automation behind config.**
 Why: the portal returned no documents for the account in the December 2026 test; automation would be fragile and maybe not allowed. See CERTIFICATES.md.
@@ -46,8 +46,8 @@ Why: that is what the Capacitor template ships; it avoids adding the Kotlin Grad
 **D14 · The Content-Security-Policy is injected at build time only.**
 Why: the dev server needs inline scripts for hot reload. `vite.config.ts` adds the strict policy to the built `index.html`, and the e2e test runs against that build.
 
-**D15 · Anthropic API version header is `2026-10-21`.**
-Why: it is the version the docs recommended on 2026-12-14; `2023-06-01` is still accepted. Check again at M5 before building the assistant.
+**D15 · (Obsolete since D19.) Version header of the cloud AI API.**
+No longer relevant: the app calls no API.
 
 **D16 · Svelte components imported from `.ts` files need `<script lang="ts">`.**
 Why: without it svelte-check reports TS7016 for the import.
@@ -57,3 +57,32 @@ Why: the Playwright browser download is blocked in this workspace. CI installs C
 
 **D18 · `@capacitor/share` is used for exporting the configuration.**
 Why: it lets the user send the JSON file to WhatsApp or mail without a storage permission.
+
+**D19 · No cloud AI, no API keys, no network calls (2026-12-14, Nicola).**
+Why: Nicola asked for it: no keys to buy, store or lose, no running cost, nothing leaves the phone. CSP `connect-src 'self'`, `CapacitorHttp` off, no `ai` config section, no key in onboarding or settings. An e2e test fails on any request outside the app. Supersedes D6, D7, D15.
+Rejected: keeping an optional key (Nicola said no); an on-device language model (hundreds of MB, slow on a mid-range phone, against the weight budget).
+
+**D20 · The assistant is a local, rule-based Italian bot ("Gianny").**
+Why: the father's requests are a small, known set (agenda, clients, call, maps, reminders, appointments, measures, open quotes, things to fix). A deterministic parser is instant, offline, testable phrase by phrase, and its trigger words live in config (`assistant.vocabulary` + `profile.vocabulary`, `productAliases`, `eventAliases`) so each user can add the way he talks. Writes always go through the confirm card. Code in `src/lib/assistant/`.
+Trade-off: free-form sentences outside the vocabulary are not understood; the bot says so and offers three phrases. New phrasings are added to config, not code.
+
+**D21 · Documents are entered by hand, not read by AI.**
+Why: follows from D19. The photo or PDF is attached and the user types number and date on the `Documento` screen; until then the document waits in "Da sistemare". On-device OCR can be reconsidered if typing proves too slow (it would add native weight).
+
+**D22 · Apple-style design language; glass only on the floating layer.**
+Why: Nicola's reference (iOS-style dashboard). Soft cool background with static radial glows, white 28 px content cards, ink-filled selection, big regular-weight numbers, pill chips, round icon buttons, floating capsule tab bar. Following the HIG (`materials.md`, `liquid-glass.md`), glass (backdrop blur + saturate, translucent fill, hairline highlight) is used only on the tab bar, the mic and sheets, never on cards; opaque fallbacks for reduced transparency and increased contrast. Light font weights avoided (HIG typography). The project's hard rules still win (56/64 px targets, 18 px body, 7:1 text contrast).
+
+**D23 · How the bot reads numbers, times and measures.**
+An hour from 1 to 6 without "mattina" is afternoon ("alle tre" = 15:00); a weekday said on that same weekday means next week; a time already past today means tomorrow. Measures: explicit unit wins; a decimal under 10 is metres ("uno e venti" = 1.200 mm); a bare number under 400 is cm when `cm` is in `units.lengthInput`; otherwise mm. A reminder with no day is for today, all day. An appointment with no day makes the bot ask "Per quando?".
+
+**D24 · Speech only on the device.**
+Why: D19. `src/lib/native/speech.ts` uses the Web Speech API only where it runs locally (`processLocally`) and `speechSynthesis` only with a `localService` voice. Android WebView has neither, so until M4 the phone offers the keyboard; M4 wires the native on-device recognizer and TTS.
+
+**D25 · Tab bar keeps labels; the mic floats above it as the accent circle.**
+Why: five labels at 16 px need the full width of the capsule at 412 px; putting the mic inside would have forced icon-only tabs or smaller text, both bad for this user. Tab labels are a fixed 16 px (like system tab bars, which do not scale with text size) so the bar never breaks at large font scales; everything else scales.
+
+**D26 · One scroll container with large titles that collapse.**
+Why: the `main` element scrolls, so the large title scrolls away and a small title fades into a sticky bar via CSS scroll-driven animations (no JS listener). Without support the large title simply scrolls away. The bar uses a scroll-edge fade, not a blur, to keep backdrop-filter to the few floating elements.
+
+**D27 · Assistant writes are in memory until M3.**
+Why: the data layer (encrypted store) is M3. Confirmed writes update the reactive store now and will persist once M3 lands; nothing else changes in the bot.

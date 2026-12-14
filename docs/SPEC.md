@@ -36,7 +36,7 @@ le rende configurabili.
 | Conferma → lavoro | Nessuna scheda di lavoro | "Rossi ha accettato" → diventa **lavoro** con misure, materiali, date | L1 |
 | Ordine materiali, lavorazione | Su carta | Stato del lavoro: da iniziare / in lavorazione / pronto per la posa / completato | L1 |
 | Posa | Indirizzo, misure, accessori da ricordare | Scheda del giorno con tutto, foto prima/dopo | L1 |
-| Documenti (DDT, fatture fornitori, ordini) | Carta sparsa | Foto o PDF condiviso → l'AI legge numero, data, fornitore → collegato al lavoro | L2 |
+| Documenti (DDT, fatture fornitori, ordini) | Carta sparsa | Foto o PDF condiviso → scrive lui numero e data (finché non lo fa il documento aspetta in "Da sistemare") → collegato al lavoro | L1 |
 | Certificazioni vetri | Portale lento e complicato | Richiesta guidata da DDT/fattura, archiviazione nel lavoro giusto, controllo corrispondenze (`docs/CERTIFICATES.md`) | L1 base, L2 automatica |
 | Chiusura e commercialista | Dati dettati al telefono | Riepilogo del lavoro/mese pronto da girare su WhatsApp | L2 |
 
@@ -59,7 +59,7 @@ Valutazione: **Impatto** (tempo o errori tolti) × **Fattibilità** (difficoltà
 | Blocco con impronta, dati cifrati, backup cifrato | Telefono perso = dati clienti esposti o persi | Sempre | A | A | 1 |
 
 ### Livello 2 — Automazioni
-- Lettura automatica di DDT/fatture/ordini da foto o PDF (AI), collegamento al lavoro.
+- Proposta automatica del lavoro a cui collegare un documento, dai dati scritti a mano (numero DDT, cliente).
 - Recupero certificazioni guidato nel portale dentro l'app (solo se il portale le contiene: vedi BLOCKER in OPEN-QUESTIONS).
 - Briefing del mattino (notifica + lettura a voce), avvisi su preventivi senza risposta e lavori senza data di posa.
 - Riepilogo per il commercialista.
@@ -87,10 +87,14 @@ niente in agenda." e il microfono.
 - Trascrizione in diretta visibile, poi risposta scritta + letta ad alta voce (disattivabile).
 - **Leggere/cercare**: risponde subito. **Scrivere/modificare/mandare**: mostra la scheda di conferma.
 - Misure, quantità e prezzi: sempre mostrati in cifre con unità prima di salvare; la trascrizione originale resta visibile sotto.
-- Se non capisce: una sola domanda breve. Se manca la rete: salva la frase in "Da sistemare" e la elabora appena torna la rete (note e promemoria semplici funzionano anche offline con il parser locale).
+- L'assistente ("Gianny", nome in config) gira tutto sul telefono: nessuna chiave, nessun servizio in rete, funziona uguale senza campo. È un riconoscitore di frasi italiane a regole: le parole che lo attivano sono in `config` e si possono cambiare per ogni utente.
+- Se non capisce: lo dice in breve e propone 3 frasi da toccare. Mai un errore. Se manca un dato (per quando?), fa una sola domanda.
+- Le frasi lasciate in "Da sistemare" si passano all'assistente con un tocco.
 - Ogni azione dell'assistente è anche raggiungibile con i tasti.
 
-Esempi che devono funzionare (set di test in `tests/assistant/utterances.it.json`, ≥ 40 frasi):
+Frasi che capisce oggi (test in `tests/unit/assistant-bot.test.ts`): "cosa ho oggi / domani / giovedì", "cerca/apri cliente Rossi", "chiama Rossi", "portami da Esposito", "preventivi in attesa", "lavori pronti senza data", "cosa c'è da sistemare", "certificati da chiedere", "nuovo cliente Mario Rossi 333…", "ricordami di … domani alle 9", "fissa un sopralluogo da Rossi giovedì alle 9", "aggiungi misura finestra 120 per 145 al cliente Rossi", "cosa sai fare".
+
+Esempi da coprire nelle milestone successive (alcuni già funzionano):
 - "Segna che domani alle nove vado da Esposito per le misure del portoncino." → evento sopralluogo + cliente cercato/creato.
 - "Ricordami venerdì di richiamare la signora Russo per il preventivo." → promemoria.
 - "Misure cucina Rossi: finestra due ante, larghezza milleduecento, altezza millequattrocentocinquanta, vetro basso emissivo." → voce di scheda misure con 1.200 × 1.450 mm.
@@ -128,8 +132,8 @@ di sistema con i dati precompilati (nessun accesso all'account Google).
 
 ### 4.7 Archivio
 Tipi: preventivo, fattura, DDT, ordine, scheda tecnica, certificazione, documento cliente, foto. Ingresso:
-fotocamera, galleria, **"Condividi con GI4NNY"** da WhatsApp/email/Drive. L2: l'AI legge numero, data,
-fornitore, importi e propone a quale lavoro collegarlo (conferma sempre). Ricerca per numero DDT/fattura,
+fotocamera, galleria, **"Condividi con GI4NNY"** da WhatsApp/email/Drive. Numero, data,
+fornitore, importi li scrive lui guardando la foto (nessuna lettura automatica in rete); l'app propone a quale lavoro collegarlo (conferma sempre). Ricerca per numero DDT/fattura,
 cliente, fornitore, testo.
 
 ### 4.8 Certificazioni vetri
@@ -144,8 +148,8 @@ date. Testo pronto per WhatsApp + PDF. Formato da concordare con il commercialis
 ### 4.10 Personalizzazione (per ogni utente)
 Tutto ciò che cambia da persona a persona sta in `config/`: nome utente, nome e voce dell'assistente,
 mestiere e vocabolario, fornitori, tipi di intervento, stati, unità, IVA, modalità manodopera, regole dei
-promemoria, moduli attivi, colori, dimensione testo, modello PDF, provider e modello AI. Prima apertura:
-procedura guidata in 5 passi (nome · mestiere · chiave AI · blocco impronta · prova voce). Esporta/importa
+promemoria, moduli attivi, colori, dimensione testo, modello PDF, parole che l'assistente capisce. Prima apertura:
+procedura guidata in 4 passi (nome · mestiere · blocco impronta · presentazione dell'assistente). Nessuna chiave. Esporta/importa
 la configurazione come file.
 
 ## 5. Non obiettivi

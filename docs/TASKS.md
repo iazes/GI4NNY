@@ -6,7 +6,7 @@ the gate in `CLAUDE.md` passes + `docs/PROGRESS.md` updated.
 
 Session plan (the kickoff prompt says which range to run):
 - **Session A**: M0 → M2 (scaffold, CI, design system, security). Result: an APK that opens, locks, onboards.
-- **Session B**: M3 → M5 (data, voice, assistant). Result: notes, reminders, search by voice.
+- **Session B**: M3 → M5 (data, voice, local bot). Result: notes, reminders, search by voice, all offline.
 - **Session C**: M6 → M7 (clients, agenda, measures, quotes, PDF). Result: first version for the father (Livello 1 core).
 - **Session D**: M8 → M9 (lavori, archive, certificates base).
 - **Session E**: M10 → M11 (Android assistant integration, commercialista, backup, polish, release).
@@ -38,11 +38,11 @@ Session plan (the kickoff prompt says which range to run):
 - [ ] Config loader/validator (`src/lib/config/*`) + `config/profiles/infissi.json` + `generico.json`; unit tests for validation errors (Italian messages).
 - [ ] `native/secure.ts` (secure storage wrapper + web fallback for dev), `native/lock.ts` (biometric + device credential, re-lock after `config.security.relockAfterMinutes` in background, `Lock` screen with big "Sblocca").
 - [ ] `FLAG_SECURE` toggle in `MainActivity.kt` driven by config (default on).
-- [ ] CSP meta in `index.html`: `default-src 'self'; connect-src 'self' https://api.anthropic.com; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'`. Verify the built app has no inline scripts that break it.
+- [ ] CSP meta in `index.html`: `default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'`. Verify the built app has no inline scripts that break it.
 - [ ] Manifest hardening from ARCHITECTURE §8 (allowBackup false, cleartext off, network security config).
-- [ ] Onboarding 5 steps (SPEC §4.10): nome · mestiere (profile) · chiave AI (optional, can skip; test call button) · blocco (enable biometric; if the device has no lock, explain and allow a 6-digit app PIN stored as PBKDF2 hash) · prova voce (only after M4; until then the step shows "Disponibile presto").
-- [ ] Impostazioni screen: common fields + "Avanzate" (export/import config JSON, model, limits) + "Uso AI".
-**Accept**: fresh install → onboarding → lock works on device (manual check list in PROGRESS.md); key never appears in Preferences, logs or the JSON store (unit test greps the serialized store); CI green.
+- [ ] Onboarding 4 steps (SPEC §4.10, changed 2026-12-14: no AI key step): nome · mestiere (profile) · blocco (enable biometric; if the device has no lock, explain and allow a 6-digit app PIN stored as PBKDF2 hash) · prova voce (the last step now presents the assistant; the voice test joins it at M4).
+- [ ] Impostazioni screen: common fields + "Avanzate" (export/import config JSON). (AI usage and model removed 2026-12-14.)
+**Accept**: fresh install → onboarding → lock works on device (manual check list in PROGRESS.md); PIN hash never appears in Preferences, logs or the JSON store (unit test greps the serialized config); CI green.
 
 ## M3 — Data layer  ·  read: ARCHITECTURE §4
 - [ ] `models.ts`, `store.svelte.ts` (runes; typed CRUD; soft delete; `searchText`), `queries.ts` (oggi, in attesa, senza posa, agenda range, search), `migrations.ts`.
@@ -51,25 +51,30 @@ Session plan (the kickoff prompt says which range to run):
 - [ ] Replace demo memory data with the real store (demo data only via Settings → "Carica dati di prova" in dev builds).
 **Accept**: tests cover round-trip encrypt/decrypt, corrupted file recovery, migration v1→v2 fixture, 5 000-record load < 300 ms in Node; app restarts keep data on device (manual).
 
-## M4 — Voice  ·  read: ARCHITECTURE §7, DESIGN.md §5 Assistente
-- [ ] `voice/stt.ts`, `voice/tts.ts`, permission rationale screen, MicButton states (idle/listening/thinking/speaking/error), live transcript, haptics, keyboard fallback field.
-- [ ] Web dev fallback with Web Speech API + a `?mockstt=` query for Playwright.
-- [ ] Onboarding "prova voce" step enabled.
-**Accept**: e2e with mock STT; on device: "prova uno due tre" transcribed and read back (manual, logged); mic tap → listening ≤ 300 ms (log timing).
+## M4 — Voice (on-device only)  ·  read: ARCHITECTURE §7, DESIGN.md §5 Assistente
+- [ ] Wire `src/lib/native/speech.ts` to `@capgo/capacitor-speech-recognition` on Android (it-IT, partial results, **offline recognizer only**: check the `.d.ts`; if offline cannot be forced, record it in DECISIONS and keep the keyboard as the default).
+- [ ] Native TTS (`@capacitor-community/text-to-speech`, it-IT, rate from config); stop on mic press.
+- [ ] Permission rationale screen, MicButton states (idle/listening/thinking/speaking/error), live transcript in the assistant sheet, haptics, keyboard always available.
+- [ ] `?mockstt=` query for Playwright (feeds a phrase into `speechInput`).
+- [ ] Onboarding last step: "prova a dire: cosa ho oggi" with the answer read aloud.
+- [ ] Mic tap opens the sheet already listening (`assistantUi.show()` starts `listen()` on native).
+**Accept**: e2e with mock STT (phrase → bubble → confirm card); on device: "cosa ho domani" transcribed offline (airplane mode) and read back (manual, logged); mic tap → listening ≤ 300 ms (log timing).
 
-## M5 — Assistant  ·  read: ARCHITECTURE §6, SPEC §4.2, `config/prompts/assistant.it.md`, DESIGN.md §4 ConfirmCard
-- [ ] Provider interface + Anthropic implementation (check current API docs first), prompt caching, timeout/retry, usage counter.
-- [ ] Tool registry + read tools + write tools for notes, clients, events (others arrive with their modules), `ConfirmCard` protocol, external tools `chiama`/`whatsapp`/`naviga`/`apri_calendario` via `native/intents.ts`.
-- [ ] Offline parser + `DaSistemare` queue processed when back online (with confirmation, never silently).
-- [ ] `tests/assistant/utterances.it.json` ≥ 40 cases (SPEC §4.2 + variations: dialect-ish phrasing, numbers in words, wrong names, no date), fixtures, `scripts/eval-assistant.mjs`.
-- [ ] Polish `config/prompts/assistant.it.md` with `humanizer` + `no-ai-slop` (Detect job), Italian.
-**Accept**: fixture tests pass; live eval ≥ 90% (when a key is available; else say so); no write without confirm (test); airplane mode → note saved offline, processed later.
+## M5 — Local bot, complete  ·  read: ARCHITECTURE §6, SPEC §4.2, DESIGN.md §4 ConfirmCard
+Already done on 2026-12-14 (before M3): normalization, numbers, dates, vocabulary in config, 13 intents, confirm card in the conversation, fallback chips, in-memory writes. Left for M5:
+- [ ] Writes go through the real store (M3) and survive a restart.
+- [ ] Phrase set ≥ 60 cases in `tests/unit/assistant-bot.test.ts`: SPEC §4.2 examples, dialect-ish phrasing, numbers in words, misheard names, missing day/time.
+- [ ] New intents as their modules arrive: segna fatto, sposta appuntamento, nota libera, stato preventivo ("Bianchi ha accettato"), cambia stato lavoro, leggi preventivo ("quanto avevo chiesto a Bianchi").
+- [ ] Unknown phrases are offered to "Da sistemare" (one tap, never silently).
+- [ ] Polish `phrases.it.ts` with `humanizer` + `no-ai-slop` (Detect job), Italian.
+- [ ] Settings → "Parole dell'assistente": show the vocabulary per intent and let the user add a phrase (writes `assistant.vocabulary`).
+**Accept**: phrase tests pass; no write without Conferma (test); airplane mode → every intent works the same.
 
 ## M6 — Clienti, Agenda, Oggi, promemoria  ·  read: SPEC §4.1 §4.3 §4.6, ARCHITECTURE §10
 - [ ] Cliente list/detail with actions (Chiama, WhatsApp, Naviga, Nuovo preventivo), history.
 - [ ] Agenda day-list, event editor, local notifications, "Aggiungi al calendario" intent.
 - [ ] Oggi composed from queries; rules engine + scheduling; morning briefing (notification + read aloud on tap if enabled).
-- [ ] Assistant tools for these modules complete.
+- [ ] Assistant intents for these modules complete.
 **Accept**: e2e for create client → event → appears in Oggi; rules unit tests; notification fires on device (manual).
 
 ## M7 — Scheda misure, richiesta fornitore, preventivo, PDF  ·  read: SPEC §4.4, ARCHITECTURE §9, `templates/preventivo/README.md`
@@ -77,19 +82,19 @@ Session plan (the kickoff prompt says which range to run):
 - [ ] Richiesta fornitore: text + simple PDF, send via WhatsApp/email intent, state + reminder.
 - [ ] Preventivo: voci, manodopera modes (config), sconto, IVA list, totals (cents), stati, duplica, numero progressivo, "Crea lavoro" on accept.
 - [ ] PDF engine lazy chunk + placeholder template + `#/dev/pdf` tuning page; share PDF.
-- [ ] Assistant tools for the module; utterance set extended (+10).
+- [ ] Assistant intents for the module ("misure" already exists); phrase set extended (+10).
 **Accept**: unit tests for totals/rounding (VAT on discounted total, cents rounding half-up), PDF generated in e2e (non-empty, correct number of pages for 30 rows); initial JS budget unchanged (PDF is lazy); first APK handed to Nicola for the father → write "Livello 1 consegnato" in PROGRESS.md.
 
 ## M8 — Lavori and Archivio  ·  read: SPEC §4.5 §4.7, ARCHITECTURE §8 (ShareIn) §4
 - [ ] Lavori grouped by the 4 states, detail with photos/docs/measures/quote, state change by tap or voice.
 - [ ] Archivio: camera, gallery, `ShareInPlugin` ("Condividi con GI4NNY" for PDF/images), search by number/client/supplier/text.
-- [ ] `docs/extract.ts`: AI vision extraction (image downscaled to ≤ 1568 px JPEG q0.8; PDFs: first page rendered or sent as document per API docs) → `DocMeta {tipo, numero, data, fornitore, righe?, importi?}` → `match.ts` proposes lavoro/cliente → confirm.
-**Accept**: share a PDF from Files/WhatsApp into the app on device (manual); extraction fixture tests; nothing linked without confirmation.
+- [ ] Manual document entry (D21): photo/PDF attached, tipo/numero/data/fornitore typed (the `Documento` screen already has number and date) → `match.ts` proposes lavoro/cliente from the typed numbers → confirm. Unfinished documents stay in "Da sistemare".
+**Accept**: share a PDF from Files/WhatsApp into the app on device (manual); match unit tests; nothing linked without confirmation.
 
 ## M9 — Certificazioni vetri (Livello 1 base)  ·  read: `docs/CERTIFICATES.md` (all), SECURITY §Portali
 - [ ] Certificazioni screen per lavoro and global list with states and log.
-- [ ] "Richiedi" flow: from DDT/fattura/ordine number (typed, dictated or extracted) → choose method: **email to supplier** (prefilled from config template) or **portale** (opens the portal in `PortalActivity`, user logs in, app shows the numbers to search with copy buttons; captures downloaded PDF via `DownloadListener`). No JS automation yet.
-- [ ] On PDF received/shared: extract, match against DDT/lavoro, show mismatches, user verifies, archive. Duplicate check by sha256 + numero.
+- [ ] "Richiedi" flow: from DDT/fattura/ordine number (typed or dictated) → choose method: **email to supplier** (prefilled from config template) or **portale** (opens the portal in `PortalActivity`, user logs in, app shows the numbers to search with copy buttons; captures downloaded PDF via `DownloadListener`). No JS automation yet.
+- [ ] On PDF received/shared: user types the numbers, match against DDT/lavoro, show mismatches, user verifies, archive. Duplicate check by sha256 + numero.
 - [ ] L2 automation (JS fill/click in the portal) only if OPEN-QUESTIONS Q1–Q3 are answered "yes": then follow CERTIFICATES §Automazione.
 **Accept**: full manual-assisted flow works on device with a sample PDF; mismatch and not-found states covered by tests; log entries written.
 

@@ -29,6 +29,9 @@ lo stesso e poi si corregge la config.
 | Q17 | Quali messaggi manda sempre uguali a clienti e fornitori? | nessun modello finché non li dice |
 | Q18 | Quali lavori fa più spesso (per i modelli di lavorazioni ricorrenti)? | nessun modello |
 | Q19 | Cosa non deve assolutamente cambiare nel suo modo di lavorare? | — (da tenere presente in ogni schermata) |
+| Q20 | Come chiede le cose a voce? Farsi dire 10 frasi tipiche ("che ho domani", "segnami Rossi"…) e aggiungere quelle che l'assistente non capisce a `assistant.vocabulary`. | vocabolario di base in config |
+| Q21 | Le misure "secche" (120, 145) sono centimetri? "Uno e venti" vuol dire 1,20 m? | sì: numero < 400 = cm, decimale < 10 = metri (D23) |
+| Q22 | "Alle tre" vuol dire sempre le 15? | sì, da 1 a 6 senza "mattina" è pomeriggio (D23) |
 
 Le 20 domande dirette preparate per l'intervista al padre sono nella chat "App gestionale per artigiano
 infissi" (14/12/2026): le risposte aggiornano questa tabella.

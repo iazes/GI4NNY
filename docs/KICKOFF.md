@@ -35,7 +35,7 @@ Fine sessione: riepilogo in 5 righe (fatto / non fatto / link run CI con APK / c
 
 ## Prompt per le sessioni successive
 Uguale al master, cambia solo la riga delle milestone:
-- **Sessione B**: `Esegui le milestone M3, M4, M5 in ordine.` (serve una chiave API Anthropic in `config/local/dev.json` per l'eval dal vivo, facoltativa)
+- **Sessione B**: `Esegui le milestone M3, M4, M5 in ordine.` (l'assistente è già offline e a regole: M5 lo completa; nessuna chiave serve)
 - **Sessione C**: `Esegui le milestone M6, M7 in ordine.` → prima versione da installare al papà.
 - **Sessione D**: `Esegui le milestone M8, M9 in ordine.`
 - **Sessione E**: `Esegui le milestone M10, M11 in ordine.`
@@ -65,8 +65,9 @@ Il brief (ruoli, fasi 1–8, output 1–7) chiedeva di fare ricerca e progettazi
 quella parte è già condensata in decisioni, così Sonnet costruisce invece di riaprire l'analisi:
 - **Ricerca e flusso di lavoro (fasi 1–2)** → `docs/SPEC.md` §1–2, con fatti verificati [V] separati dalle ipotesi [I].
 - **Certificazioni (fase 3)** → `docs/CERTIFICATES.md`: quello che sappiamo già del portale, opzioni valutate, flusso ibrido.
+- **Assistente**: offline, a regole, in italiano (DECISIONS D19–D20); niente AI in rete né chiavi.
 - **Automazioni (fase 4)** e **priorità/MVP (fase 7)** → `docs/SPEC.md` §3 con livelli 1–3 e matrice impatto/fattibilità.
-- **UX (fase 5)** → `DESIGN.md` + skill `gi4nny-design` (regole per tuo padre: target 56 px, testo 18 px, contrasto 7:1, conferma su ogni scrittura).
+- **UX (fase 5)** → `DESIGN.md` + skill `gi4nny-design` (stile Apple dal 14/12/2026, D22; regole per tuo padre: target 56 px, testo 18 px, contrasto 7:1, conferma su ogni scrittura).
 - **Architettura e stack (fase 6, output 7)** → `docs/ARCHITECTURE.md` con versioni verificate oggi.
 - **Sicurezza** → `docs/SECURITY.md`.
 - **Domande da fare a tuo padre / al fornitore** → `docs/OPEN-QUESTIONS.md`: solo 4 bloccano qualcosa, il resto ha un default.

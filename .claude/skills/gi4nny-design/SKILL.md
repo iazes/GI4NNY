@@ -10,7 +10,8 @@ windows and doors. He uses the phone with dirty hands, in sun or a dark workshop
 off for a few seconds, and he talks to it more than he types. Every design decision is judged by one
 question: **does this save him a step or a mistake?**
 
-Read `DESIGN.md` first (tokens, components, screen rules). Then load only the skill the task
+Read `DESIGN.md` first (tokens, components, screen rules). The visual language is Apple-style (D22): for
+glass, tab bars, materials and HIG reviews also use the `apple-design` skill; glass only on the floating layer. Then load only the skill the task
 needs. Never load all of them.
 
 ## Which skill for which job
@@ -46,7 +47,7 @@ photos-per-screen, hover micro-animations, Sonner/Vaul/React libraries, React Na
 6. **Write = confirm.** Anything the assistant writes shows a confirm card first: what it understood, in big type, numbers in digits with units (`1.200 × 1.450 mm`), buttons *Conferma* / *Correggi* / *Annulla*. Reading and searching never ask.
 7. **No jargon, no English** in the UI. "Lavori", not "Commesse" if Nicola's profile says so (labels come from `config`/`src/lib/i18n/it.ts`, never hard-coded in components).
 8. **Feedback after every action**: snackbar with plain words + haptic tick. Errors say what happened and what to do, never codes.
-9. **Offline is normal**: the workshop has bad signal. Every screen works offline; only the AI and portal need network, and they say so plainly.
+9. **Offline is normal**: the workshop has bad signal. Everything works offline, the assistant included (it runs on the phone). Only the supplier portal (L2) needs network, and it says so plainly.
 10. **Weight budget**: no UI library, no icon font, no web font by default (system Roboto). Each new dependency needs a line in `docs/DECISIONS.md`.
 
 ## Copy rules (Italian)
@@ -59,4 +60,4 @@ photos-per-screen, hover micro-animations, Sonner/Vaul/React libraries, React Na
   real things (cliente, misure, DDT), the date as he says it ("giovedì 18").
 - Spoken replies (TTS) ≤ 2 short sentences. Say the result, then at most one question.
 - Before shipping a batch of strings: run the `no-ai-slop` **Detect** job on `src/lib/i18n/it.ts`
-  and on `config/prompts/assistant.it.md`, fix what it flags.
+  and on `src/lib/assistant/phrases.it.ts`, fix what it flags.

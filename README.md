@@ -3,12 +3,13 @@
 Assistente vocale e gestionale leggero per un artigiano degli infissi, su telefono Android.
 Progetto personale, non commerciale. Repository privato.
 
-**Stato**: progetto pronto, app ancora da costruire. Vedi `docs/PROGRESS.md`.
+**Stato**: M0–M2 fatte, assistente offline e nuova grafica pronti (14/12/2026). Vedi `docs/PROGRESS.md`.
 
 ## Cosa fa (in breve)
 Parli, lui segna: clienti, appuntamenti, promemoria, misure, richieste ai fornitori, preventivi in PDF con
 la tua grafica, stato dei lavori, documenti e certificazioni dei vetri. Ogni volta che deve scrivere
-qualcosa ti mostra cosa ha capito e aspetta il tuo "Conferma". Funziona anche senza rete (l'AI no).
+qualcosa ti mostra cosa ha capito e aspetta il tuo "Conferma". L'assistente, Gianny, lavora tutto sul
+telefono: niente chiavi, niente internet, funziona uguale senza campo.
 Dettagli: `docs/SPEC.md`.
 
 ## Come si costruisce
@@ -32,9 +33,9 @@ Cosa trova l'agente nel repo:
 
 ## Personalizzare per un altro utente
 Tutto quello che cambia da persona a persona è in `config/`:
-- `config/gi4nny.config.example.json` — impostazioni (nome, voce, AI, sicurezza, IVA, promemoria, fornitori…).
-- `config/profiles/*.json` — parole del mestiere. Per un altro mestiere copia `generico.json`.
-- `config/prompts/assistant.it.md` — come parla l'assistente.
+- `config/gi4nny.config.example.json` — impostazioni (nome, voce, parole che l'assistente capisce in `assistant.vocabulary`, sicurezza, IVA, promemoria, fornitori…).
+- `config/profiles/*.json` — parole del mestiere (prodotti, sinonimi, frasi in più per l'assistente). Per un altro mestiere copia `generico.json`.
+- `src/lib/assistant/phrases.it.ts` — come risponde l'assistente.
 - `templates/preventivo/` — la grafica del preventivo.
 - Dati reali (intestazione della ditta, codici cliente dei fornitori): in `config/local/`, che **non** finisce su GitHub.
 Gran parte si cambia anche dall'app, in Impostazioni (con esporta/importa della configurazione).
@@ -47,4 +48,4 @@ Gran parte si cambia anche dall'app, in Impostazioni (con esporta/importa della 
 
 ## Costi
 - GitHub Actions su repo privato: un build Android richiede circa 10 minuti; con i minuti gratuiti mensili del piano Free di solito basta, controlla in Settings → Billing se fai molti push.
-- AI: chiave API Anthropic personale con limite di spesa impostato nella Console. L'app mostra i consumi del mese in Impostazioni.
+- Assistente: nessun costo. Gira sul telefono, senza abbonamenti né chiavi.

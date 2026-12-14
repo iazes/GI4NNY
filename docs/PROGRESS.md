@@ -7,10 +7,10 @@ Updated by the agent at the end of every milestone. Newest log entry on top.
 |---|---|---|
 | M0 Scaffold, CI | done | CI green, debug APK only until signing secrets exist |
 | M1 Design system, shell | done | 20 screens on demo data, light and dark, screenshots checked by hand |
-| M2 Security, config, onboarding | done | Native parts (biometric, FLAG_SECURE, font scale) built in CI, not yet tried on a phone | | |
+| M2 Security, config, onboarding | done | Native parts (biometric, FLAG_SECURE, font scale) built in CI, not yet tried on a phone |
 | M3 Data layer | todo | |
-| M4 Voice | todo | |
-| M5 Assistant | todo | |
+| M4 Voice (on-device) | todo | `speech.ts` interface ready, native recognizer is the TODO |
+| M5 Local bot | partly done | Offline Italian bot with 13 intents, confirm card, fallback; writes in memory until M3 |
 | M6 Clienti, Agenda, Oggi | todo | |
 | M7 Misure, fornitore, preventivo, PDF | todo | |
 | M8 Lavori, Archivio | todo | |
@@ -19,7 +19,8 @@ Updated by the agent at the end of every milestone. Newest log entry on top.
 | M11 Commercialista, backup, polish, release | todo | |
 
 ## Waiting on Nicola
-- Anthropic API key with a monthly spend limit (needed from M5; onboarding already accepts it).
+- Ask the father for 10 phrases he would really say (OPEN-QUESTIONS Q20–Q22) and check them in the assistant: anything not understood goes into `assistant.vocabulary`.
+- Look at the new design on the screenshots (CI artifact `screens`) and say what to change (rules go to DESIGN.md §10).
 - OPEN-QUESTIONS Q1–Q3 for Cristal Sud (needed at M9).
 - Install the M2 debug APK on a test phone (not the father's) and tick the device checklist below.
 - OPEN-QUESTIONS Q4 (signing key custody) before the first install on the father's phone.
@@ -40,11 +41,19 @@ Updated by the agent at the end of every milestone. Newest log entry on top.
 - ✓ Initial JS 53.9 KB gz (limit 90), CSS 4.6 KB gz (limit 15), dist 202 KB (limit 350).
 - ✓ All UI strings in `src/lib/i18n/it.ts`; `npm run check` enforces it.
 - ✓ Tap targets, text size, dark theme, one primary action per screen, checked on screenshots at 412×915.
-- ✓ CSP in the built page only allows `self` and `https://api.anthropic.com`; no console errors in the onboarding e2e.
-- ✓ allowBackup off, cleartext off, API key and PIN hash only in secure storage.
+- ✓ CSP in the built page allows `connect-src 'self'` only; no console errors and no outside request in the onboarding e2e (updated 2026-12-14).
+- ✓ allowBackup off, cleartext off, PIN hash only in secure storage; no API keys anywhere.
 - Not done: the formal impeccable `critique` and `audit` passes were not run as tools; the review was done by hand from screenshots. Run them at M11.
 - Not verifiable here: native build (CI only), biometric prompt, FLAG_SECURE, font scale inside the WebView.
 
+## Hard-rule check after the 2026-12-14 change (offline bot + Apple-style design)
+- ✓ Initial JS 67.5 KB gz (limit 90), CSS 6.9 KB gz (limit 15), dist 257 KB (limit 350).
+- ✓ No network: CSP `connect-src 'self'`, `CapacitorHttp` off, e2e fails on any outside request; no AI vendor, model name or key left in code, config or docs.
+- ✓ Text contrast ≥ 7:1 light and dark (ratios in DESIGN.md §2); targets 56/64 px; body 18 px; glass only on tab bar, mic, sheets, with opaque fallbacks.
+- ✓ 130 unit tests (109 for the assistant), 52 e2e (5 assistant flows, screenshots light/dark incl. the conversation).
+- Not verifiable here: glass and scroll-driven titles inside the Android WebView, speech on the phone (M4).
+
 ## Log
+- 2026-12-14 · Change of direction from Nicola: no API keys, a local bot, Apple-style design, all in Italian. Removed every cloud AI piece (key step, settings, config, CSP host, tests). Built "Gianny", an on-device rule-based Italian assistant (numbers and dates in words, 13 intents, vocabulary in config, confirm card for every write, fallback chips) wired into the assistant sheet. Redesigned tokens, components and every screen (glass only on the floating layer). Documents are now entered by hand. Docs and decisions D19–D27 updated. Next: Session B (M3 data layer, M4 on-device voice, M5 bot completion).
 - 2026-12-14 · Session A done: M0 scaffold and CI, M1 design system and demo shell, M2 lock, config, onboarding, settings. 23 unit tests, 45 e2e tests. A fresh install now shows onboarding first and locks only after it. Next: Session B (M3 data layer, M4 voice) on request.
 - 2026-12-14 · Project prepared (docs, vendored skills, CI skeleton, config, graph). No app code yet. Next: Session A (M0–M2).

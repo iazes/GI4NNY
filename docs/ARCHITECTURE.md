@@ -9,19 +9,19 @@ milestones in `docs/TASKS.md`.
 ┌──────────────── Android APK (Capacitor 8 shell, minSdk 24, target = Capacitor 8 default) ───────────────┐
 │ WebView: Svelte 5 app (src/)                                                                             │
 │   screens ── ui components ── i18n/it.ts                                                                 │
-│   assistant (LLM tools, confirm protocol, offline parser) ── voice (STT/TTS)                             │
+│   assistant (on-device Italian bot, confirm protocol) ── voice (on-device STT/TTS)                     │
 │   store (runes, in memory) ── persist (AES-GCM JSON file) ── config (profile + user overrides)           │
 │   pdf (lazy chunk) ── rules (reminders, briefing)                                                        │
 │ Native: official/community plugins + small local Kotlin plugins (ShareIn, LaunchIntent, Portal)          │
 └──────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-        │ HTTPS only, CSP-enforced                         │ intents
+        │ no network calls (CSP connect-src 'self')       │ intents
         ▼                                                  ▼
-  api.anthropic.com (AI)          WhatsApp · Maps · Phone · Calendar · Email · Share sheet
-  (+ supplier portal only inside the isolated Portal WebView, L2)
+  (supplier portal only inside the isolated Portal WebView, L2)   WhatsApp · Maps · Phone · Calendar · Email · Share sheet
 ```
 
-No backend. All data on the phone. The only data that leaves the phone: the text/images of an AI
-request (minimum needed) and what the user explicitly shares.
+No backend, no cloud AI, no API keys. All data on the phone. Nothing leaves the phone except what the
+user explicitly shares (a call, a Maps search, a WhatsApp message, a PDF) and, at L2, what he types into
+the supplier portal himself.
 
 ## 2. Stack and versions (checked 2026-12-14 with `npm view`)
 
@@ -39,7 +39,7 @@ request (minimum needed) and what the user explicitly shares.
 | `@capgo/capacitor-speech-recognition` | ^8.6 | on-device STT, partial results; major follows Capacitor |
 | `@capacitor-community/text-to-speech` | ^8.0 | native TTS |
 | `@aparajita/capacitor-biometric-auth` | ^10.0 | fingerprint/face + device credential fallback |
-| `@aparajita/capacitor-secure-storage` | ^8.0 | Android Keystore-backed key/value (AES key, API key) |
+| `@aparajita/capacitor-secure-storage` | ^8.0 | Android Keystore-backed key/value (AES key, app PIN hash) |
 | `pdf-lib` | ^1.17 | quote PDF, **lazy-loaded** chunk only |
 | `@pdf-lib/fontkit` | ^1.1 | only if the template embeds a custom font; lazy |
 | `fflate` | ^0.8 | backup zip, **lazy-loaded** chunk only |
@@ -63,21 +63,21 @@ src/
     config/      types.ts · defaults.ts · load.ts (profile + overrides + validate) · validate.ts
     store/       models.ts · store.svelte.ts (runes) · queries.ts · migrations.ts · ids.ts
     persist/     adapter.ts (interface) · encrypted-file.ts (native) · indexeddb.ts (web dev) · memory.ts (tests) · crypto.ts · backup.ts
-    assistant/   provider.ts (interface) · anthropic.ts · tools/*.ts · registry.ts · session.svelte.ts · confirm.ts · offline-parser.ts · prompt.ts · usage.ts
+    assistant/   text.ts (normalize, numbers) · when.ts (dates, times) · vocabulary.ts · clients.ts · bot.ts (intents → reply) · actions.ts (writes on Conferma) · phrases.it.ts · context.ts
     voice/       stt.ts · tts.ts (web fallback: Web Speech API for dev only)
     native/      lock.ts · secure.ts · intents.ts (tel/wa/maps/calendar/mailto) · notify.ts · share.ts · share-in.ts · launch.ts · portal.ts · haptics.ts
     rules/       reminders.ts (preventivi in attesa, lavori senza posa, richiami) · briefing.ts
     pdf/         engine.ts (dynamic import) · layout.ts (types) · supplier-request.ts · quote.ts · summary.ts
-    docs/        extract.ts (AI vision → DocMeta) · match.ts (DDT/fattura ↔ lavoro ↔ certificato)
+    docs/        match.ts (DDT/fattura ↔ lavoro ↔ certificato, from fields typed by hand)
   ui/            BigButton · IconButton · MicButton · Card · Row · Sheet · ConfirmCard · Snackbar · Field · NumberField · MeasureField · StatusChip · EmptyState · TopBar · TabBar · Icon (inlined SVG map)
   screens/       Lock · Onboarding · Oggi · Assistente · Clienti · Cliente · Lavori · Lavoro · Preventivo · SchedaMisure · Agenda · Archivio · Documento · Certificazioni · Impostazioni · DaSistemare
 config/
-  gi4nny.config.example.json   profiles/infissi.json   profiles/generico.json   prompts/assistant.it.md
+  gi4nny.config.example.json   profiles/infissi.json   profiles/generico.json
   local/ (gitignored: the real config of a user, never committed)
 templates/preventivo/  template.pdf · layout.json · README.md
 android/   (committed; custom Kotlin in app/src/main/java/app/gi4nny/)
-tests/     unit/ · assistant/utterances.it.json · e2e/
-scripts/   check-size.mjs · eval-assistant.mjs · make-demo-data.mjs · gen-template-placeholder.mjs
+tests/     unit/ (assistant-*.test.ts = the phrase set) · e2e/
+scripts/   check-size.mjs · check-strings.mjs · gen-icons.mjs · make-demo-data.mjs · gen-template-placeholder.mjs
 ```
 
 App id: `app.gi4nny` (change in `capacitor.config.ts` per user if needed). App name from config.
@@ -98,7 +98,7 @@ RichiestaFornitore { schedaId, fornitoreId, inviataIl?, canale: 'whatsapp'|'emai
 Preventivo   { numero, clienteId, schedaId?, voci: Voce[], manodopera: {modalita, valore}, scontoCents, ivaBp, stato: 'da_preparare'|'inviato'|'accettato'|'rifiutato', inviatoIl?, validoFinoA?, note?, pdf?: FileRef }
 Voce         { descrizione, quantita, prezzoUnitarioCents, rigaMisuraId? }
 Lavoro       { titolo, clienteId, preventivoId?, tipo, indirizzoPosa?, stato: 'da_iniziare'|'in_lavorazione'|'pronto_posa'|'completato', dataLavorazione?, dataPosa?, materiali: string[], note?, foto: FileRef[] }
-Documento    { tipo: 'preventivo'|'fattura'|'ddt'|'ordine'|'scheda_tecnica'|'certificazione'|'doc_cliente'|'foto'|'altro', file: FileRef, numero?, data?, fornitoreId?, clienteId?, lavoroId?, estratto?: DocMeta, verificato: boolean }
+Documento    { tipo: 'preventivo'|'fattura'|'ddt'|'ordine'|'scheda_tecnica'|'certificazione'|'doc_cliente'|'foto'|'altro', file: FileRef, numero?, data?, fornitoreId?, clienteId?, lavoroId?, verificato: boolean }  // numero/data typed by hand
 Certificazione { ddtNumero?, fatturaNumero?, ordineNumero?, documentoId?, lavoroId?, stato: 'da_richiedere'|'richiesta'|'ricevuta'|'verificata'|'non_trovata'|'discordante', dettagli?: {misure?, composizione?, codiceProdotto?}, log: {quando, cosa, esito}[] }
 DaSistemare  { testo, quando, motivo: 'offline'|'non_capito'|'errore' }
 Fornitore    (from config, may be edited in app)  { id, nome, categoria, telefono?, whatsapp?, email?, portale?: {url, tipo:'lisec'|'altro'} }
@@ -120,64 +120,53 @@ Indexes are plain `Map`s rebuilt on load (data volume: thousands of records at m
 ## 5. Config (`src/lib/config/`)
 
 Load order (later wins): `defaults.ts` → `config/profiles/<profile>.json` (bundled) → user overrides
-saved in Preferences (non-secret) → secrets from secure storage (API key). `validate.ts` returns readable
+saved in Preferences (non-secret). The only secret (app PIN hash) lives in secure storage, outside the config. `validate.ts` returns readable
 Italian errors; invalid file = keep previous config + snackbar. Settings screen edits the common fields;
 "Avanzate" imports/exports the whole JSON. Schema documented in `config/gi4nny.config.example.json`.
 
-## 6. Assistant (`src/lib/assistant/`)
+## 6. Assistant (`src/lib/assistant/`) — on the phone, rule-based, Italian
 
-### Provider
-```ts
-interface LlmProvider {
-  send(req: { system: SystemBlock[]; messages: Msg[]; tools: ToolDef[]; maxTokens: number; signal: AbortSignal }): Promise<LlmTurn>
-}
-```
-`anthropic.ts`: `POST https://api.anthropic.com/v1/messages`, headers `x-api-key`, `anthropic-version: 2023-06-01`,
-`content-type: application/json`. On device, enable `CapacitorHttp` in `capacitor.config.ts` (native HTTP,
-no CORS). In browser dev only: Vite proxy `/anthropic → https://api.anthropic.com` (key from `config/local/dev.json`,
-never bundled). Prompt caching: `cache_control: {type: 'ephemeral'}` on the last system block and on the tools.
-Timeout 25 s, 1 retry on 429/5xx with backoff, then `DaSistemare`. Model, max tokens, temperature from config.
-Check the current API docs (docs.claude.com) for request/response shapes before coding; do not guess fields.
+No model, no API, no network. A deterministic parser turns an Italian phrase into one intent with slots,
+answers from the store, and never writes without the confirm card. Pure TypeScript, unit-tested.
 
-### Turn loop
-1. STT final text → `session.send(text)` with: system prompt (`config/prompts/assistant.it.md` + a compact
-   context block: today's date/time Europe/Rome, user name, vocabulary, next 5 events, open quotes count).
-   **Never send the whole database**: tools fetch what is needed.
-2. Model calls tools. Read tools run immediately and return compact JSON (≤ 2 KB, ids + key fields).
-3. A **write tool never writes**: it returns `{"status":"needs_confirmation","previewId":…}` and the UI shows
-   `ConfirmCard` with the normalized payload. User taps *Conferma* → `confirm.ts` applies it → result goes
-   back to the model only if the conversation continues. *Correggi* → re-dictate the field. *Annulla* → nothing.
-4. External tools (WhatsApp, call, maps, email, share) also confirm, then fire the intent.
-5. Final assistant text → screen + TTS (≤ 2 sentences).
-Max 6 tool rounds per user turn. Conversation memory: last 10 turns in RAM, cleared after 10 min idle.
+### Pipeline
+1. `text.ts` — tokens keep the words as said (`raw`) and a folded form (`norm`: lowercase, no accents).
+   Number words become numbers: "milleduecento" 1200, "mille duecento" 1200, "uno e venti" 1,20,
+   "un metro e venti" 1,20 m, "settantotto e mezzo" 78,5. Digits keep Italian separators ("1.200", "1,2").
+2. `when.ts` — "oggi", "domani", "dopodomani", weekdays (next occurrence; the same weekday means next week),
+   "il 18", "5 gennaio", "tra 3 giorni", "alle nove", "alle 15 e 30", "nove e mezza", "del pomeriggio",
+   "stasera", "domattina". Hours 1–6 without "mattina" are afternoon (D23).
+3. `vocabulary.ts` — trigger phrases per intent from `assistant.vocabulary` (config) plus `profile.vocabulary`;
+   products and `productAliases`, event types and `eventAliases` from the profile. Fixed priority order:
+   aiuto, nuovoCliente, promemoria, misura, appuntamento, chiama, naviga, preventiviInAttesa,
+   lavoriSenzaData, certificazioni, daSistemare, agenda, cercaCliente. Without a trigger: two numbers with
+   "per" and a product = misura; an event word with a date = appuntamento; a client name alone = cercaCliente.
+4. `clients.ts` — client lookup with the store's `matches`, then edit distance (1 for 4–6 letters, 2 above)
+   for dictation mistakes; several matches → "Quale?" with ready-made phrase chips.
+5. `bot.ts` — `respond(text, ctx, session)` returns a `Reply`: text (also spoken), optional items with routes,
+   an "Apri" button, an external button (tel:, Maps) or a `confirm` draft. The only memory is a pending
+   question ("Per quando?") for an appointment said without a day.
+6. `actions.ts` — `apply(draft, dati, now)` creates the client, reminder, event or measure row and returns new
+   data; the UI swaps it into the store. Called only from the Conferma button.
 
-### Tools (`tools/*.ts`, each = JSON schema + handler + `kind`)
-| kind | tools |
-|---|---|
-| read | `oggi`, `cerca` (query, tipo?), `leggi_cliente`, `leggi_preventivo`, `leggi_lavoro`, `agenda` (da, a), `preventivi_in_attesa`, `lavori_senza_posa`, `documenti_lavoro`, `stato_certificazioni` |
-| write (confirm) | `crea_nota`, `crea_cliente`, `aggiorna_cliente`, `crea_evento`, `sposta_evento`, `segna_fatto`, `crea_scheda_misure`, `aggiungi_riga_misura`, `crea_preventivo`, `aggiungi_voce`, `cambia_stato_preventivo`, `crea_lavoro_da_preventivo`, `cambia_stato_lavoro`, `collega_documento`, `crea_richiesta_certificazione` |
-| external (confirm) | `chiama`, `whatsapp` (numero, testo), `naviga` (indirizzo), `email` (a, oggetto, testo, allegati), `condividi_pdf`, `manda_richiesta_fornitore`, `apri_calendario` |
-| generate | `genera_pdf_preventivo`, `riepilogo_commercialista` (L2) |
-Tool descriptions in Italian, short, with one example each. Argument names in Italian snake_case.
-Numbers in tool args: integers in mm / cents; the model is told to convert ("milleduecento" → 1200, "un metro e venti" → 1200, "78 e mezzo cm" → 785).
-
-### Offline parser (`offline-parser.ts`)
-Regex/keyword parser for: *nota*, *ricordami/promemoria + data/ora relativa*, *cerca/trova X*, *cosa ho oggi/domani*.
-Italian relative dates ("domani", "dopodomani", "venerdì", "tra due ore", "il 18"). Anything else → `DaSistemare`.
-Unit-tested with the utterance set.
-
-### Usage
-`usage.ts` counts input/output tokens per month from API responses; Settings shows "Uso AI di questo mese"
-and a soft monthly limit from config (warn at 80%, stop AI at 100% unless the user says to continue).
-
-### Eval
-`tests/assistant/utterances.it.json`: ≥ 40 utterances with expected tool name + key args. Unit tests run them
-against recorded fixtures (no network). `scripts/eval-assistant.mjs` runs them live against the API when
-`config/local/dev.json` has a key; prints pass rate. Target ≥ 90% before closing M5.
+### Rules
+- Read intents answer at once. Write intents always return a confirm card. Calls and Maps are a button the
+  user taps (the tap is the confirmation).
+- Unknown phrase: "Questa non l'ho capita" + three suggestion chips. Never an error.
+- Replies: spoken Italian, informal "tu", result first, at most one question (`phrases.it.ts`). Every example
+  chip must be understood (unit test).
+- Measures: explicit unit wins; a decimal under 10 is metres; a bare number under 400 is cm when `cm` is in
+  `units.lengthInput`; otherwise mm. Always shown big on the card (`1.200 × 1.450 mm`) before saving.
+- Documents are not read by any AI: the photo or PDF is attached and number/date are typed by hand
+  (`Documento` screen); until then the document waits in "Da sistemare".
+- "Da sistemare" items can be handed to the assistant in one tap.
 
 ## 7. Voice (`src/lib/voice/`)
-- STT: `@capgo/capacitor-speech-recognition`, language `it-IT`, partial results on, prefer offline when the
-  API offers it (check the `.d.ts`). Push-to-talk default; "tocca e parla" with silence timeout as option.
+- Entry point: `src/lib/native/speech.ts` (`speechInput`, `speak`). Today: the Web Speech API in a desktop
+  browser only when it runs on the device (`processLocally`), and `speechSynthesis` only with a local voice.
+  No network speech service, ever.
+- STT (M4): `@capgo/capacitor-speech-recognition`, language `it-IT`, partial results on, offline recognizer
+  only (check the `.d.ts`; if it cannot be forced offline, say so in DECISIONS and keep the keyboard). Push-to-talk default; "tocca e parla" with silence timeout as option.
   Permission rationale screen in Italian before the system prompt.
 - TTS: `@capacitor-community/text-to-speech`, `it-IT`, rate from config (default 1.0), stop on mic press.
 - Haptic tick on start/stop listening. Big visible "Sto ascoltando…" state with live text.
@@ -227,8 +216,8 @@ briefing at 07:00 (tap opens Oggi and reads it aloud if enabled); monthly backup
 
 ## 11. Security
 See `docs/SECURITY.md`. Summary: biometric/device-credential lock on open and after N min in background,
-encrypted store, secrets in Keystore, `FLAG_SECURE`, CSP `connect-src 'self' https://api.anthropic.com`,
-no analytics, no third-party network calls, no backup to Google, encrypted manual backup.
+encrypted store, PIN hash in Keystore, `FLAG_SECURE`, CSP `connect-src 'self'`, no network calls at all,
+no analytics, no backup to Google, encrypted manual backup.
 
 ## 12. Budgets (enforced by `scripts/check-size.mjs` in CI)
 | Item | Budget |
@@ -242,9 +231,8 @@ no analytics, no third-party network calls, no backup to Google, encrypted manua
 | Idle RAM (`adb shell dumpsys meminfo app.gi4nny`) | ≤ 150 MB PSS, manual |
 
 ## 13. Tests
-- Unit (vitest): format/*, config validate, store queries, migrations, crypto round-trip (WebCrypto in Node), offline parser, tools (with memory adapter), rules, pdf layout math.
-- Assistant fixtures: utterance set (§6).
-- E2E (Playwright, Chromium, viewport 412×915, DPR 2.625, `hasTouch`, `isMobile`, locale it-IT, timezone Europe/Rome): onboarding (web mocks), Oggi with demo data, create client, dictate (mock STT) → confirm card → saved, quote → PDF generated (blob size > 0). Screenshots of every screen in light + dark → `.artifacts/screens/`.
+- Unit (vitest): format/*, config validate, store queries, migrations, crypto round-trip (WebCrypto in Node), assistant (numbers, dates, every intent, fallback, confirm-only writes), rules, pdf layout math.
+- E2E (Playwright, Chromium, viewport 412×915, DPR 2.625, `hasTouch`, `isMobile`, locale it-IT, timezone Europe/Rome): onboarding (web mocks), Oggi with demo data, create client, type or dictate (mock STT) → confirm card → saved, quote → PDF generated (blob size > 0). Screenshots of every screen in light + dark → `.artifacts/screens/`.
 - Native: built in CI only. Manual checklist on a real phone per milestone (PROGRESS.md).
 
 ## 14. CI and delivery

@@ -19,7 +19,7 @@ const screens: { name: string; hash: string; heading?: RegExp }[] = [
   { name: 'documento', hash: '#/documenti/d01' },
   { name: 'certificazioni', hash: '#/certificazioni' },
   { name: 'da-sistemare', hash: '#/da-sistemare' },
-  { name: 'impostazioni', hash: '#/impostazioni' },
+  { name: 'impostazioni', hash: '#/impostazioni', heading: /Impostazioni/ },
   { name: 'oggi-vuoto', hash: '#/oggi?state=empty' },
   { name: 'clienti-vuoto', hash: '#/clienti?state=empty' },
   { name: 'oggi-errore', hash: '#/oggi?state=error' },
@@ -34,6 +34,7 @@ for (const scheme of ['light', 'dark'] as const) {
     test.use({ colorScheme: scheme });
     for (const s of screens) {
       test(`${s.name}`, async ({ page }) => {
+        await page.addInitScript(() => localStorage.setItem('gi4nny.onboarded', '1'));
         await page.clock.setFixedTime(NOW);
         await page.goto(`/${s.hash}`);
         if (s.name === 'oggi-conferma') await page.getByRole('button', { name: /Parla con GI4NNY/ }).click();

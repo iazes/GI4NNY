@@ -1,7 +1,11 @@
 <script lang="ts">
+  import { App as CapApp } from '@capacitor/app';
   import { onMount, type Component } from 'svelte';
   import { it } from './lib/i18n/it';
   import { assistantUi } from './lib/assistant-ui.svelte';
+  import { config } from './lib/config/config.svelte';
+  import { lock } from './lib/native/lock.svelte';
+  import { isNative } from './lib/native/platform';
   import { router, isTabRoot } from './lib/router.svelte';
   import { store } from './lib/store/store.svelte';
   import Agenda from './screens/Agenda.svelte';
@@ -13,6 +17,8 @@
   import DaSistemare from './screens/DaSistemare.svelte';
   import Documento from './screens/Documento.svelte';
   import Impostazioni from './screens/Impostazioni.svelte';
+  import Lock from './screens/Lock.svelte';
+  import Onboarding from './screens/Onboarding.svelte';
   import Lavori from './screens/Lavori.svelte';
   import Lavoro from './screens/Lavoro.svelte';
   import Oggi from './screens/Oggi.svelte';
@@ -24,6 +30,7 @@
   import TabBar from './ui/TabBar.svelte';
 
   onMount(() => {
+    void config.load().then(() => lock.start());
     store.load();
     const online = () => (store.offline = false);
     const offline = () => (store.offline = true);
@@ -32,17 +39,14 @@
 
     // Android Back: close the sheet, then go back, then on a root screen send the app to the background.
     let removeBack: (() => void) | undefined;
-    import('@capacitor/core').then(async ({ Capacitor }) => {
-      if (!Capacitor.isNativePlatform()) return;
-      const { App } = await import('@capacitor/app');
-      const handle = await App.addListener('backButton', () => {
+    if (isNative()) {
+      void CapApp.addListener('backButton', () => {
         if (assistantUi.open) return assistantUi.close();
         if (router.back()) return;
         if (!isTabRoot(router.route)) return router.replace('/oggi');
-        App.minimizeApp();
-      });
-      removeBack = () => void handle.remove();
-    });
+        void CapApp.minimizeApp();
+      }).then((handle) => (removeBack = () => void handle.remove()));
+    }
     return () => {
       window.removeEventListener('online', online);
       window.removeEventListener('offline', offline);
@@ -63,6 +67,11 @@
   });
 </script>
 
+{#if lock.locked}
+  <Lock />
+{:else if config.loaded && !config.onboarded && router.route.query.get('onboarding') !== 'skip'}
+  <Onboarding />
+{:else}
 <div class="shell">
   {#if store.offline}
     <div class="offline" role="status"><Icon name="wifi-off" size={20} /><span>{it.states.offline}</span></div>
@@ -77,6 +86,7 @@
   <Assistente />
   <Snackbar />
 </div>
+{/if}
 
 <style>
   .shell { display: flex; flex-direction: column; flex: 1; min-height: 0; }

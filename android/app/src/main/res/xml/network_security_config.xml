@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No cleartext traffic anywhere. If a supplier portal turns out to be HTTP-only, add a domain exception
+     here for that single host and document it in docs/SECURITY.md (see docs/CERTIFICATES.md). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

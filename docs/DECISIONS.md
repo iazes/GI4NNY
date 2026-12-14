@@ -39,3 +39,21 @@ Why: available in every Claude Code session without installs; website-only parts
 
 **D12 · Product assumptions kept configurable.**
 Labor cost method (default manual), units (input cm or mm, stored mm), VAT list (default 22% and 10%, the accountant decides), reminder delays (7 days), briefing time (07:00), spoken replies (on). Source: OPEN-QUESTIONS.
+
+**D13 · MainActivity and the security plugin are Java, not Kotlin.**
+Why: that is what the Capacitor template ships; it avoids adding the Kotlin Gradle plugin for about 40 lines.
+
+**D14 · The Content-Security-Policy is injected at build time only.**
+Why: the dev server needs inline scripts for hot reload. `vite.config.ts` adds the strict policy to the built `index.html`, and the e2e test runs against that build.
+
+**D15 · Anthropic API version header is `2026-10-21`.**
+Why: it is the version the docs recommended on 2026-12-14; `2023-06-01` is still accepted. Check again at M5 before building the assistant.
+
+**D16 · Svelte components imported from `.ts` files need `<script lang="ts">`.**
+Why: without it svelte-check reports TS7016 for the import.
+
+**D17 · Locally the e2e tests use the system Chrome (`PW_CHANNEL=chrome`).**
+Why: the Playwright browser download is blocked in this workspace. CI installs Chromium and does not set the variable.
+
+**D18 · `@capacitor/share` is used for exporting the configuration.**
+Why: it lets the user send the JSON file to WhatsApp or mail without a storage permission.

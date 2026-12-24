@@ -1,6 +1,7 @@
 // Running totals of income and expenses (SPEC §4.12): today, this week, this month, this year,
 // split by category, plus purchases still waiting for their invoice. Pure; amounts in cents.
-import type { Id, Movimento } from '../store/models';
+import type { Dati, Id, Movimento } from '../store/models';
+import { totali as totaliPreventivo } from '../store/queries';
 
 export type Periodo = 'oggi' | 'settimana' | 'mese' | 'anno';
 export const PERIODI: Periodo[] = ['oggi', 'settimana', 'mese', 'anno'];
@@ -110,4 +111,52 @@ export function voceDa(words: string[], alias: Record<string, string>, voci: str
     if (v) return v;
   }
   return fallback;
+}
+
+// ── money still to collect, export ───────────────────────────────────────────────────────────
+
+export interface DaIncassare {
+  preventivoId: Id;
+  numero: string;
+  clienteId: Id;
+  totaleCents: number;
+  incassatoCents: number;
+  restaCents: number;
+}
+
+/**
+ * Accepted quotes not fully paid: quote total (VAT included) minus the income linked to the job
+ * that came from it. Quotes without a job count the income linked to the client only if it says so.
+ */
+export function daIncassare(d: Dati): DaIncassare[] {
+  const out: DaIncassare[] = [];
+  for (const p of d.preventivi) {
+    if (p.deletedAt || p.stato !== 'accettato') continue;
+    const jobs = new Set(d.lavori.filter((l) => !l.deletedAt && l.preventivoId === p.id).map((l) => l.id));
+    const incassato = live(d.movimenti)
+      .filter((m) => m.tipo === 'entrata' && m.lavoroId && jobs.has(m.lavoroId))
+      .reduce((s, m) => s + (m.importoCents ?? 0), 0);
+    const totale = totaliPreventivo(p).totale;
+    if (totale - incassato > 0) {
+      out.push({ preventivoId: p.id, numero: p.numero, clienteId: p.clienteId, totaleCents: totale, incassatoCents: incassato, restaCents: totale - incassato });
+    }
+  }
+  return out.sort((a, b) => b.restaCents - a.restaCents);
+}
+
+const csvCell = (v: string) => (/[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v);
+const csvMoney = (cents: number | undefined) => (cents === undefined ? '' : (cents / 100).toFixed(2).replace('.', ','));
+
+/**
+ * The movements of a period as a CSV the commercialista opens in Excel: semicolons, decimal comma,
+ * UTF-8 with BOM. Expenses are negative so a sum gives the balance.
+ */
+export function csv(d: Dati, p: Periodo, now: Date, head: string[]): string {
+  const rows = elenco(d.movimenti, p, now).reverse().map((m) => {
+    const cliente = d.clienti.find((c) => c.id === m.clienteId)?.nome ?? '';
+    const doc = m.documento ? [m.documento.tipo.toUpperCase(), m.documento.numero].filter(Boolean).join(' ') : '';
+    const signed = m.importoCents === undefined ? undefined : m.tipo === 'uscita' ? -m.importoCents : m.importoCents;
+    return [m.data.slice(0, 10), m.tipo, m.voce, m.descrizione ?? '', cliente, m.fornitore ?? '', doc, m.metodo ?? '', csvMoney(signed)].map(csvCell).join(';');
+  });
+  return `\uFEFF${[head.map(csvCell).join(';'), ...rows].join('\r\n')}\r\n`;
 }

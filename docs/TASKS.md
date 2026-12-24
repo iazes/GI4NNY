@@ -130,11 +130,11 @@ Done on 2026-12-24: engine with steps, config `glassCalc`, bot intent, screen `#
 
 ## M13 — Conti, live from January 2027  ·  read: SPEC §4.12, `src/lib/calc/conti.ts`
 Done on 2026-12-24: model `Movimento` (schema v2), voice intents (spesa, incasso, DDT then fattura, totals), screen `#/conti`, row in Oggi, money per job.
-- [ ] Edit and delete a movement on screen (delete = soft delete with "Annulla" in the snackbar).
-- [ ] Write a movement by hand too (amount, voce from the list, date), for when he cannot talk.
+- [x] Edit and delete a movement on screen (delete = soft delete with "Annulla" in the snackbar).
+- [x] Write a movement by hand too (amount, voce from the list, date), for when he cannot talk.
 - [ ] Answers to Q27–Q29 (VAT shown apart or not, categories, payment methods, money still to collect from accepted quotes).
-- [ ] "Da incassare": accepted quotes minus income linked to their job.
-- [ ] Month export for the commercialista (CSV + PDF, lazy) shared on WhatsApp/email.
+- [x] "Da incassare": accepted quotes minus income linked to their job.
+- [x] Month export for the commercialista: CSV (semicolons, decimal comma) through the share sheet. PDF later if he asks shared on WhatsApp/email.
 - [ ] Optional reminder at 19:00 "Hai spese da segnare?" (config, off by default).
 **Accept**: a week of real use by the father with no lost movement (log); export opens in Excel/Sheets.
 

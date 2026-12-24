@@ -3,7 +3,10 @@
   // categories, and the list. Entries are made by voice; this screen reads.
   import { it } from '../lib/i18n/it';
   import { assistantUi } from '../lib/assistant-ui.svelte';
-  import { elenco, inAttesaFattura, riepilogo, type Periodo } from '../lib/calc/conti';
+  import { csv, daIncassare, elenco, inAttesaFattura, riepilogo, type Periodo } from '../lib/calc/conti';
+  import { shareTextFile } from '../lib/native/share-file';
+  import { snack } from '../ui/snack.svelte';
+  import MovimentoSheet from './parts/MovimentoSheet.svelte';
   import { config } from '../lib/config/config.svelte';
   import { formatDayShort } from '../lib/format/date';
   import { formatCents } from '../lib/format/money';
@@ -32,6 +35,20 @@
   const title = (m: Movimento) => m.descrizione || clienteById(d, m.clienteId)?.nome || m.fornitore || m.voce;
   const sub = (m: Movimento) =>
     [m.voce, formatDayShort(new Date(m.data)), m.tipo === 'uscita' ? m.fornitore : clienteById(d, m.clienteId)?.nome].filter(Boolean).join(' · ');
+  const collect = $derived(daIncassare(d));
+  let editing = $state<Movimento | undefined>(undefined);
+  let sheetOpen = $state(false);
+  const edit = (m?: Movimento) => {
+    editing = m;
+    sheetOpen = true;
+  };
+
+  async function exportMonth() {
+    const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+    const month = now.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+    await shareTextFile(it.conti.exportFile(ym), csv(d, 'mese', now, [...it.conti.exportHead]), 'text/csv', it.conti.exportTitle(month));
+    snack.show(it.conti.exported);
+  }
   const doc = (m: Movimento) => (m.documento?.numero ? `${it.conti.docLabel[m.documento.tipo]} ${m.documento.numero}` : '');
 </script>
 
@@ -69,7 +86,26 @@
             <h2>{it.conti.waiting}</h2>
             <Card flush>
               {#each waiting as m (m.id)}
-                <Row title={title(m)} subtitle={it.conti.waitingRow(m.fornitore ?? '', doc(m))} icon="hourglass" tone="amber" />
+                <Row title={title(m)} subtitle={it.conti.waitingRow(m.fornitore ?? '', doc(m))} icon="hourglass" tone="amber" onclick={() => edit(m)} chevron />
+              {/each}
+            </Card>
+          </section>
+        {/if}
+
+        {#if collect.length}
+          <section class="section">
+            <h2>{it.conti.toCollect}</h2>
+            <Card flush>
+              {#each collect as c (c.preventivoId)}
+                <Row
+                  title={clienteById(d, c.clienteId)?.nome ?? c.numero}
+                  subtitle={it.conti.toCollectRow(c.numero, formatCents(c.incassatoCents))}
+                  icon="receipt-euro"
+                  tone="lilac"
+                  href="#/preventivi/{c.preventivoId}"
+                >
+                  {#snippet trailing()}<span class="amount num">{formatCents(c.restaCents)}</span>{/snippet}
+                </Row>
               {/each}
             </Card>
           </section>
@@ -98,7 +134,7 @@
             <h2>{it.conti.list}</h2>
             <Card flush>
               {#each list as m (m.id)}
-                <Row title={title(m)} subtitle={sub(m)} icon={m.tipo === 'entrata' ? 'arrow-down-left' : 'arrow-up-right'} tone={m.tipo === 'entrata' ? 'green' : 'peach'}>
+                <Row title={title(m)} subtitle={sub(m)} icon={m.tipo === 'entrata' ? 'arrow-down-left' : 'arrow-up-right'} tone={m.tipo === 'entrata' ? 'green' : 'peach'} onclick={() => edit(m)}>
                   {#snippet trailing()}
                     <span class="amount num" class:pos={m.tipo === 'entrata'}>
                       {m.importoCents === undefined ? it.conti.noAmount : `${m.tipo === 'entrata' ? '+' : '−'} ${formatCents(m.importoCents)}`}
@@ -112,10 +148,13 @@
       {/if}
 
       <BigButton icon="mic" onclick={() => assistantUi.show()}>{it.conti.add}</BigButton>
+      <BigButton variant="secondary" icon="pencil" onclick={() => edit()}>{it.conti.byHand}</BigButton>
+      {#if !empty}<BigButton variant="text" icon="share-2" onclick={() => void exportMonth()}>{it.conti.export}</BigButton>{/if}
       <p class="note">{it.conti.note}</p>
     </StateGate>
   </div>
 </div>
+<MovimentoSheet open={sheetOpen} movimento={editing} onclose={() => (sheetOpen = false)} />
 
 <style>
   .periods { display: flex; flex-wrap: wrap; gap: var(--s2); }

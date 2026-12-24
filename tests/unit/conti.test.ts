@@ -53,3 +53,26 @@ describe('ledger', () => {
     expect(voceDa(['pizza'], alias, vociUscita, 'Varie')).toBe('Varie');
   });
 });
+
+import { csv, daIncassare } from '../../src/lib/calc/conti';
+import { buildDemoData } from '../../src/lib/demo/demo';
+
+describe('money to collect and export', () => {
+  const demo = buildDemoData(new Date(2026, 11, 14));
+
+  it('accepted quote minus what the job brought in', () => {
+    // p04 (Gallo, accepted): 4 × 610,00 + 900,00 labour = 3.340,00 + 10% VAT = 3.674,00; acconto 1.200,00 on l03
+    expect(daIncassare(demo)).toEqual([
+      { preventivoId: 'p04', numero: '2026/039', clienteId: 'c07', totaleCents: 367400, incassatoCents: 120000, restaCents: 247400 },
+    ]);
+  });
+
+  it('CSV for the commercialista: semicolons, decimal comma, expenses negative', () => {
+    const text = csv(demo, 'mese', new Date(2026, 11, 14, 10), ['Data', 'Tipo', 'Voce', 'Descrizione', 'Cliente', 'Fornitore', 'Documento', 'Metodo', 'Importo']);
+    const lines = text.replace('\uFEFF', '').trim().split('\r\n');
+    expect(lines[0]).toBe('Data;Tipo;Voce;Descrizione;Cliente;Fornitore;Documento;Metodo;Importo');
+    expect(lines).toContain('2026-12-14;uscita;Carburante;Gasolio;;;;Carta;-85,00');
+    expect(lines).toContain('2026-12-12;uscita;Materiali;Pannelli;;Profili Emilia;DDT 7731;;');
+    expect(text.startsWith('\uFEFF')).toBe(true);
+  });
+});

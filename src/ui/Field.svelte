@@ -4,7 +4,7 @@
   type Props = {
     label: string;
     value: string;
-    type?: 'text' | 'search' | 'tel' | 'email' | 'password';
+    type?: 'text' | 'search' | 'tel' | 'email' | 'password' | 'date';
     placeholder?: string;
     multiline?: boolean;
     error?: string;

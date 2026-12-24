@@ -93,3 +93,50 @@ export function rigaOrdine(r: GlassResult, pezzi = 1): string {
   const k = r.ante * pezzi;
   return `${k} ${k === 1 ? 'vetro' : 'vetri'} ${fmt(r.vetro.larghezzaMm)} × ${fmt(r.vetro.altezzaMm)} mm`;
 }
+
+/** Sashes read from the opening written on a measure row: "2 ante", "due ante", "scorrevole" → 2. */
+export function anteDaApertura(apertura: string | undefined, prodotto: string): number {
+  const t = `${apertura ?? ''} ${prodotto}`.toLowerCase();
+  const words: Record<string, number> = { una: 1, un: 1, due: 2, tre: 3, quattro: 4 };
+  const m = /(\d|una|un|due|tre|quattro)\s*['’]?\s*ant[ae]/.exec(t);
+  if (m) return Number(m[1]) || words[m[1]!] || 1;
+  if (/scorrevol|alzante/.test(t)) return 2;
+  return 1;
+}
+
+export interface OrderLine {
+  pezzi: number;
+  larghezzaMm: number;
+  altezzaMm: number;
+}
+
+/**
+ * One glass order from a measure sheet: every row worked out, equal sizes summed.
+ * Rows the calculation refuses are returned apart, never guessed.
+ */
+export function ordineVetri(
+  righe: { id: string; prodotto: string; quantita: number; larghezzaMm: number; altezzaMm: number; apertura?: string }[],
+  rules: GlassCalcConfig,
+  profilo: GlassProfile,
+): { righe: OrderLine[]; scartate: string[] } {
+  const map = new Map<string, OrderLine>();
+  const scartate: string[] = [];
+  for (const r of righe) {
+    const ante = anteDaApertura(r.apertura, r.prodotto);
+    const res = calcolaVetri({ larghezzaMm: r.larghezzaMm, altezzaMm: r.altezzaMm, ante, profilo }, rules);
+    if ('error' in res) {
+      scartate.push(r.id);
+      continue;
+    }
+    const key = `${res.vetro.larghezzaMm}x${res.vetro.altezzaMm}`;
+    const line = map.get(key) ?? { pezzi: 0, larghezzaMm: res.vetro.larghezzaMm, altezzaMm: res.vetro.altezzaMm };
+    line.pezzi += ante * r.quantita;
+    map.set(key, line);
+  }
+  return { righe: [...map.values()].sort((a, b) => b.larghezzaMm * b.altezzaMm - a.larghezzaMm * a.altezzaMm), scartate };
+}
+
+/** The order as text for WhatsApp: one line per size. */
+export function testoOrdine(lines: OrderLine[], intro: string): string {
+  return [intro, ...lines.map((l) => `${l.pezzi} × ${group(l.larghezzaMm)} × ${group(l.altezzaMm)} mm`)].join('\n');
+}

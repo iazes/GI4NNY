@@ -54,3 +54,34 @@ describe('glass sizes (father’s method)', () => {
     expect(rules.profili[0]!.daVerificare).toBe(true);
   });
 });
+
+import { anteDaApertura, ordineVetri, testoOrdine } from '../../src/lib/calc/vetri';
+
+describe('glass order from a measure sheet', () => {
+  it('reads the sashes from the opening', () => {
+    expect(anteDaApertura('2 ante', 'finestra')).toBe(2);
+    expect(anteDaApertura('due ante, anta-ribalta', 'finestra')).toBe(2);
+    expect(anteDaApertura('anta-ribalta', 'finestra')).toBe(1);
+    expect(anteDaApertura(undefined, 'alzante scorrevole')).toBe(2);
+    expect(anteDaApertura(undefined, 'vasistas')).toBe(1);
+  });
+
+  it('sums equal sizes and keeps refused rows apart', () => {
+    const o = ordineVetri(
+      [
+        { id: 'a', prodotto: 'finestra', quantita: 2, larghezzaMm: 1200, altezzaMm: 1450, apertura: '2 ante' },
+        { id: 'b', prodotto: 'finestra', quantita: 1, larghezzaMm: 1200, altezzaMm: 1450, apertura: 'due ante' },
+        { id: 'c', prodotto: 'finestra', quantita: 1, larghezzaMm: 1200, altezzaMm: 1450 },
+        { id: 'd', prodotto: 'finestra', quantita: 1, larghezzaMm: 200, altezzaMm: 200 },
+      ],
+      rules,
+      profilo,
+    );
+    expect(o.righe).toEqual([
+      { pezzi: 1, larghezzaMm: 982, altezzaMm: 1252 },
+      { pezzi: 6, larghezzaMm: 422, altezzaMm: 1252 },
+    ]);
+    expect(o.scartate).toEqual(['d']);
+    expect(testoOrdine(o.righe, 'Vetri:')).toBe('Vetri:\n1 × 982 × 1.252 mm\n6 × 422 × 1.252 mm');
+  });
+});

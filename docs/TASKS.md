@@ -123,8 +123,8 @@ Already done on 2026-12-14 (before M3): normalization, numbers, dates, vocabular
 ## M12 — Calcolo vetri, with the real profiles  ·  read: SPEC §4.11, `src/lib/calc/vetri.ts`
 Done on 2026-12-24: engine with steps, config `glassCalc`, bot intent, screen `#/vetri`, warning for placeholder profiles.
 - [ ] Answers to OPEN-QUESTIONS Q23–Q26 written in config and tests (division by sashes, glass gap total or per side, same rules for every profile, real thicknesses of his profiles).
-- [ ] Settings → "Profili": add/edit a profile's thicknesses on screen (writes `glassCalc.profili`), remove the example one.
-- [ ] From a measure sheet row: "Calcola vetri" for every row → one order text for the glazier (WhatsApp), quantities summed by size.
+- [x] Settings → "Profili e regole vetri" (`#/profili-vetri`): rules and profile thicknesses edited on screen (writes `glassCalc`), validated.
+- [x] Measure sheet → "Ordine vetri": every row worked out (sashes read from the opening), equal sizes summed, text copied for WhatsApp; rows that do not work are reported.
 - [ ] Sliding and fixed windows if he uses different rules for them (ask first).
 **Accept**: the father checks 3 real windows against his calculator and the numbers match (log in PROGRESS); tests carry those 3 cases.
 

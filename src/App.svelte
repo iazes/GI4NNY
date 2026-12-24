@@ -63,6 +63,7 @@
     'da-sistemare': () => import('./screens/DaSistemare.svelte'),
     vetri: () => import('./screens/Vetri.svelte'),
     conti: () => import('./screens/Conti.svelte'),
+    'profili-vetri': () => import('./screens/ProfiliVetri.svelte'),
   };
   const loaded = new Map<string, Component>([['oggi', Oggi]]);
   const keyOf = (r: typeof router.route) =>

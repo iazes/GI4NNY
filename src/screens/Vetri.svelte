@@ -83,6 +83,7 @@
         <div>
           <p class="warn-title">{it.vetri.checkTitle}</p>
           <p>{it.vetri.checkBody}</p>
+          <a class="warn-link" href="#/profili-vetri">{it.vetri.checkAction}</a>
         </div>
       </div>
     {/if}
@@ -143,6 +144,7 @@
     background: var(--tint-amber); color: var(--ink);
   }
   .warn-title { font-weight: 700; }
+  .warn-link { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; color: var(--ink); text-underline-offset: 4px; }
   .err { color: var(--danger); font-weight: 600; padding: var(--s3) var(--s1); }
   .result { display: flex; flex-direction: column; gap: var(--s3); }
   .tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }

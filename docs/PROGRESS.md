@@ -17,13 +17,13 @@ Updated by the agent at the end of every milestone. Newest log entry on top.
 | M9 Certificazioni (L1) | todo | |
 | M10 Android assistant integration | todo | |
 | M11 Commercialista, backup, polish, release | todo | |
-| M12 Calcolo vetri | partly done | Engine, bot, screen; waiting for Q23–Q26 and the real profiles |
+| M12 Calcolo vetri | nearly done | Engine, bot, screen, profile and rule editor, order from the measure sheet; the father enters his real profiles and checks 3 windows |
 | M13 Conti | nearly done | Voice and hand entries, edit/delete with undo, DDT then invoice, totals, to collect, CSV export; waiting for Q28–Q29; live from Jan 2027 |
 | M14 Listini fornitori | todo | Waiting for Q30 |
 
 ## Waiting on Nicola
 - On the test phone: Settings › System › Languages › Speech (Google): download Italian for offline use, then try the mic in airplane mode. If the father's phone has no on-device Italian, decide whether the online recognizer is acceptable (D41).
-- Ask the father OPEN-QUESTIONS Q23–Q32 (glass rules and the real profile thicknesses, surcharges and fixed prices, VAT in the ledger, categories, suppliers and price lists, invoice software). Best at home with a profile catalogue and the calculator: check 3 real windows against `#/vetri`.
+- With the father, open Impostazioni › Profili e regole vetri and enter his real profiles and rules (Q23–Q26), then check 3 windows against his calculator. Ask the rest of OPEN-QUESTIONS Q27–Q32 (glass rules and the real profile thicknesses, surcharges and fixed prices, VAT in the ledger, categories, suppliers and price lists, invoice software). Best at home with a profile catalogue and the calculator: check 3 real windows against `#/vetri`.
 - Tell the father: supplier prices will come from price list files, the app stays offline (SPEC §4.13).
 - Ask the father for 10 phrases he would really say (OPEN-QUESTIONS Q20–Q22) and check them in the assistant: anything not understood goes into `assistant.vocabulary`.
 - Look at the new design on the screenshots (CI artifact `screens`) and say what to change (rules go to DESIGN.md §10).
@@ -60,6 +60,7 @@ Updated by the agent at the end of every milestone. Newest log entry on top.
 - Not verifiable here: glass and scroll-driven titles inside the Android WebView, speech on the phone (M4).
 
 ## Log
+- 2026-12-24 · M12: `#/profili-vetri` edits the rules (battuta, aria centrale, aria vetro, per lato, dividi per ante) and the profiles; the yellow warning on `#/vetri` links there. Measure sheet "Ordine vetri" makes one order text from all rows (`ordineVetri`, `anteDaApertura`). Q23–Q26 can now be answered directly in the app.
 - 2026-12-24 · M13: write a movement by hand, edit or delete it (undo in the snackbar), "Da incassare" from accepted quotes minus income on their job, month CSV for the commercialista through the share sheet (`calc/conti.ts` `daIncassare`, `csv`; e2e `conti.spec.ts`).
 - 2026-12-24 · M4 voice: on-device Android recognizer (it-IT, partial results, `useOnDeviceRecognition`), keyboard when the phone has none (D41); TTS with the installed Italian voice (D42); microphone explanation before Android asks; mic states listening/thinking/speaking; haptic tick; `?mockstt=` for e2e; onboarding last step lets him try "cosa ho oggi". Screens, bot and demo data load as chunks: initial JS 56.6 KB (D40). Device checks left: airplane mode, timing ≤ 300 ms.
 - 2026-12-24 · Interview needs (SPEC §1, §4.11–§4.13): glass sizes from the frame with every step (`calc/vetri.ts`, screen `#/vetri`), quote price per m² with surcharges and fixed items (`calc/prezzo.ts`), income and expenses by voice with DDT-then-invoice (`calc/conti.ts`, schema v2, screen `#/conti`), to-bring list per job (bot + job screen + Oggi), money per job. 7 new bot intents, 183 unit tests, 63 e2e. Initial JS 81.2 KB of 90 (D40). New milestones M12–M14; TASKS re-planned. Next: M4 voice, then M12 with the real profiles.

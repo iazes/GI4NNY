@@ -10,6 +10,7 @@
   import Card from '../ui/Card.svelte';
   import Chip from '../ui/Chip.svelte';
   import Field from '../ui/Field.svelte';
+  import Row from '../ui/Row.svelte';
   import Segmented from '../ui/Segmented.svelte';
   import { snack } from '../ui/snack.svelte';
   import Toggle from '../ui/Toggle.svelte';
@@ -101,6 +102,13 @@
       </Card>
       <Card flush>
         <Toggle label={it.settings.speakReplies} checked={config.value.assistant.speakReplies} onchange={(v) => change('assistant.speakReplies', v)} />
+      </Card>
+    </section>
+
+    <section class="section">
+      <h2>{it.vetri.title}</h2>
+      <Card flush>
+        <Row title={it.vetriProfili.open} icon="calculator" tone="blue" href="#/profili-vetri" chevron />
       </Card>
     </section>
 

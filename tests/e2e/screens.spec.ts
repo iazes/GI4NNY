@@ -24,6 +24,7 @@ const screens: { name: string; hash: string; heading?: RegExp }[] = [
   { name: 'vetri', hash: '#/vetri?l=1200&h=1450&ante=2', heading: /Calcolo vetri/ },
   { name: 'vetri-vuoto', hash: '#/vetri' },
   { name: 'conti', hash: '#/conti', heading: /Conti/ },
+  { name: 'profili-vetri', hash: '#/profili-vetri', heading: /Profili e regole vetri/ },
   { name: 'conti-vuoto', hash: '#/conti?state=empty' },
   { name: 'oggi-vuoto', hash: '#/oggi?state=empty' },
   { name: 'clienti-vuoto', hash: '#/clienti?state=empty' },

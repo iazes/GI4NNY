@@ -2,6 +2,9 @@
   import { it } from '../lib/i18n/it';
   import { assistantUi } from '../lib/assistant-ui.svelte';
   import { formatSize } from '../lib/format/measure';
+  import { ordineVetri, testoOrdine } from '../lib/calc/vetri';
+  import { config } from '../lib/config/config.svelte';
+  import { snack } from '../ui/snack.svelte';
   import { clienteById, live } from '../lib/store/queries';
   import { router } from '../lib/router.svelte';
   import { store } from '../lib/store/store.svelte';
@@ -14,6 +17,23 @@
   const d = $derived(store.dati);
   const s = $derived(live(d.schede).find((x) => x.id === router.route.params[0]));
   const cliente = $derived(clienteById(d, s?.clienteId));
+
+  // One glass order for the whole sheet, with the first profile (TASKS M12).
+  async function glassOrder() {
+    if (!s) return;
+    const g = config.value.glassCalc;
+    const profilo = g.profili[0]!;
+    const o = ordineVetri(s.righe, g, profilo);
+    const text = testoOrdine(o.righe, it.misure.glassOrderIntro(cliente?.nome ?? s.titolo, profilo.nome));
+    try {
+      await navigator.clipboard?.writeText(text);
+    } catch {
+      /* shown below anyway */
+    }
+    order = text;
+    snack.show(o.scartate.length ? it.misure.glassOrderSkipped(o.scartate.length) : it.misure.glassOrderDone);
+  }
+  let order = $state('');
 </script>
 
 <TopBar title={it.misure.title} onback={() => router.back() || router.replace('/clienti')} />
@@ -45,8 +65,10 @@
 
         <div class="actions">
           <BigButton icon="mic" onclick={() => assistantUi.start(it.misure.startPhrase(cliente?.nome ?? ''))}>{it.misure.addByVoice}</BigButton>
+          <BigButton variant="secondary" icon="calculator" onclick={() => void glassOrder()}>{it.misure.glassOrder}</BigButton>
           <BigButton variant="secondary" icon="send">{it.misure.sendSupplier}</BigButton>
         </div>
+        {#if order}<pre class="order num" aria-live="polite">{order}</pre>{/if}
       {/if}
     </StateGate>
   </div>
@@ -56,4 +78,5 @@
   .prod { font-weight: 600; overflow-wrap: anywhere; }
   .size { font-size: var(--t-display); font-weight: 700; line-height: 1.15; }
   .actions { display: flex; flex-direction: column; gap: var(--s2); }
+  .order { white-space: pre-wrap; font: inherit; padding: var(--s4); border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--hairline); }
 </style>

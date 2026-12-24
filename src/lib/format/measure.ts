@@ -1,6 +1,6 @@
 // Lengths are integer millimetres. Output: "1.200 × 1.450 mm".
 
-function group(n: number): string {
+export function group(n: number): string {
   return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 }
 

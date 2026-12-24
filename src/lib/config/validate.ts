@@ -45,6 +45,15 @@ const SCHEMA = obj({
   }),
   business: obj(),
   suppliers: arr(),
+  glassCalc: obj({
+    battutaMm: n({ min: 0, max: 100 }), ariaCentraleMm: n({ min: 0, max: 100 }), ariaVetroMm: n({ min: 0, max: 100 }),
+    ariaVetroPerLato: b, dividiPerAnte: b, arrotonda: s({ oneOf: ['giu', 'vicino'] }), profili: arr({ min: 1 }),
+  }),
+  pricing: obj({ prezziMq: arr(), minimoMq: n({ min: 0, max: 20 }), sovrapprezzi: arr(), vociFisse: arr() }),
+  ledger: obj({
+    startDate: s({ nonEmpty: true }), importiConIva: b, vociUscita: arr({ of: 'string', min: 1 }), vociEntrata: arr({ of: 'string', min: 1 }),
+    metodi: arr({ of: 'string' }), alias: obj(),
+  }),
 });
 
 const TYPE_IT: Record<string, string> = {
@@ -101,6 +110,18 @@ export function validateConfig(value: unknown): Validation {
       if (k.startsWith('_')) continue;
       if (!Array.isArray(v) || v.some((x) => typeof x !== 'string')) errors.push(`Il campo "assistant.vocabulary.${k}" deve essere una lista di frasi.`);
     }
+  }
+  if (!errors.length && c.glassCalc) {
+    c.glassCalc.profili.forEach((p, i) => {
+      const where = `glassCalc.profili.${i + 1}`;
+      if (typeof p?.id !== 'string' || typeof p?.nome !== 'string') errors.push(`Il profilo ${where} deve avere "id" e "nome".`);
+      for (const part of ['telaio', 'anta'] as const) {
+        for (const k of ['latoMm', 'sopraMm', 'sottoMm'] as const) {
+          const v = p?.[part]?.[k];
+          if (typeof v !== 'number' || !(v >= 0 && v < 500)) errors.push(`Il campo "${where}.${part}.${k}" deve essere uno spessore in mm.`);
+        }
+      }
+    });
   }
   if (!errors.length && c.money && !c.money.vatRatesBp.includes(c.money.defaultVatBp)) {
     errors.push('Il campo "money.defaultVatBp" deve essere una delle aliquote in "money.vatRatesBp".');

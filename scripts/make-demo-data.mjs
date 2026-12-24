@@ -75,7 +75,8 @@ const lavoro = (id, titolo, clienteId, stato, extra = {}) => ({ ...base(id), tit
 const lavori = [
   lavoro('l01', 'Veranda Hotel Belvedere', 'c05', 'da_iniziare', { tipo: 'Veranda' }),
   lavoro('l02', 'Portone Esposito', 'c04', 'da_iniziare', { tipo: 'Portone', dataLavorazione: at(5) }),
-  lavoro('l03', 'Finestre Gallo', 'c07', 'pronto_posa', { dataPosa: at(1, '08:00'), preventivoId: 'p04', indirizzoPosa: 'Via Mazzini 31, Sassuolo' }),
+  lavoro('l03', 'Finestre Gallo', 'c07', 'pronto_posa', { dataPosa: at(1, '08:00'), preventivoId: 'p04', indirizzoPosa: 'Via Mazzini 31, Sassuolo',
+    daPortare: [{ id: 'dp1', testo: 'Piede di porco', fatto: false }, { id: 'dp2', testo: 'Silicone trasparente', fatto: false }] }),
   lavoro('l04', 'Finestre Fontana', 'c10', 'in_lavorazione', { dataLavorazione: at(-2) }),
   lavoro('l05', 'Persiane De Santis', 'c08', 'pronto_posa', { tipo: 'Persiane' }),
   lavoro('l06', 'Vetrina Dolce Sosta', 'c09', 'completato', { tipo: 'Vetrina', dataPosa: at(-12) }),
@@ -110,7 +111,21 @@ const fornitori = [
   { id: 'f02', nome: 'Profili Emilia', categoria: 'Profili PVC', telefono: '+39 059 000000', whatsapp: '+39 333 0000000' },
 ];
 
-const out = { anchor: ANCHOR, clienti, note: [], eventi, schede, preventivi, lavori, documenti, certificazioni, daSistemare, fornitori };
+// Income and expenses of the last weeks (SPEC §4.12). One purchase still waits for its invoice.
+const mov = (id, tipo, giorni, cents, voce, extra = {}) => ({ ...base(id), tipo, data: at(giorni, '12:00'), importoCents: cents, voce, ...extra });
+const movimenti = [
+  mov('m01', 'entrata', 0, 185000, 'Lavori', { clienteId: 'c09', lavoroId: 'l06', metodo: 'Bonifico', descrizione: 'Saldo vetrina' }),
+  mov('m02', 'uscita', 0, 8500, 'Carburante', { descrizione: 'Gasolio', metodo: 'Carta' }),
+  mov('m03', 'uscita', -1, 34000, 'Vetri', { fornitore: 'Cristal Sud', lavoroId: 'l04', documento: { tipo: 'fattura', numero: '2026/1188' } }),
+  { ...base('m04'), tipo: 'uscita', data: at(-2, '09:30'), voce: 'Materiali', fornitore: 'Profili Emilia', lavoroId: 'l04', descrizione: 'Pannelli', documento: { tipo: 'ddt', numero: '7731' }, inAttesaFattura: true },
+  mov('m05', 'entrata', -3, 120000, 'Acconti', { clienteId: 'c07', lavoroId: 'l03', metodo: 'Contanti', descrizione: 'Acconto finestre' }),
+  mov('m06', 'uscita', -4, 4200, 'Ferramenta', { descrizione: 'Viti e silicone', metodo: 'Contanti' }),
+  mov('m07', 'uscita', -9, 2500, 'Smaltimento', { descrizione: 'Discarica porta vecchia' }),
+  mov('m08', 'entrata', -18, 98000, 'Lavori', { clienteId: 'c03', lavoroId: 'l07', metodo: 'Bonifico' }),
+  mov('m09', 'uscita', -20, 26000, 'Mezzo', { descrizione: 'Gomme' }),
+];
+
+const out = { anchor: ANCHOR, clienti, note: [], eventi, schede, preventivi, lavori, documenti, certificazioni, daSistemare, fornitori, movimenti };
 mkdirSync('src/lib/demo', { recursive: true });
 writeFileSync('src/lib/demo/demo-data.json', JSON.stringify(out, null, 1) + '\n');
-console.log(`Demo data: ${clienti.length} clienti, ${eventi.length} eventi, ${preventivi.length} preventivi, ${lavori.length} lavori`);
+console.log(`Demo data: ${clienti.length} clienti, ${eventi.length} eventi, ${preventivi.length} preventivi, ${lavori.length} lavori, ${movimenti.length} movimenti`);

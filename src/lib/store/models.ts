@@ -126,6 +126,38 @@ export interface Lavoro extends Base {
   materiali: string[];
   note?: string;
   foto: FileRef[];
+  /** Tools and parts to bring next time ("piede di porco"). Shown before leaving for the job. */
+  daPortare?: DaPortare[];
+}
+
+export interface DaPortare {
+  id: Id;
+  testo: string;
+  fatto: boolean;
+}
+
+export type TipoMovimento = 'entrata' | 'uscita';
+export type TipoDocMovimento = 'ddt' | 'fattura' | 'scontrino' | 'ricevuta';
+
+/** One payment received or made for the business (SPEC §4.12). Not accounting: a running control. */
+export interface Movimento extends Base {
+  tipo: TipoMovimento;
+  /** Local date-time of the payment (or of the DDT while the invoice is missing). */
+  data: string;
+  /** Integer cents. Missing while a purchase waits for its invoice. */
+  importoCents?: number;
+  /** Category from config.ledger ("Carburante", "Materiali", "Lavori"). */
+  voce: string;
+  descrizione?: string;
+  clienteId?: Id;
+  lavoroId?: Id;
+  fornitore?: string;
+  metodo?: string;
+  documento?: { tipo: TipoDocMovimento; numero?: string; data?: string };
+  /** Bought with a DDT only: the amount comes with the invoice. */
+  inAttesaFattura?: boolean;
+  /** What was said, kept under the record. */
+  trascrizione?: string;
 }
 
 export type TipoDocumento =
@@ -196,4 +228,5 @@ export interface Dati {
   certificazioni: Certificazione[];
   daSistemare: DaSistemare[];
   fornitori: Fornitore[];
+  movimenti: Movimento[];
 }

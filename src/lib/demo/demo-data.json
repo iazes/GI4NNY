@@ -513,7 +513,19 @@
    "foto": [],
    "dataPosa": "2026-12-15T08:00:00",
    "preventivoId": "p04",
-   "indirizzoPosa": "Via Mazzini 31, Sassuolo"
+   "indirizzoPosa": "Via Mazzini 31, Sassuolo",
+   "daPortare": [
+    {
+     "id": "dp1",
+     "testo": "Piede di porco",
+     "fatto": false
+    },
+    {
+     "id": "dp2",
+     "testo": "Silicone trasparente",
+     "fatto": false
+    }
+   ]
   },
   {
    "id": "l04",
@@ -774,6 +786,119 @@
    "categoria": "Profili PVC",
    "telefono": "+39 059 000000",
    "whatsapp": "+39 333 0000000"
+  }
+ ],
+ "movimenti": [
+  {
+   "id": "m01",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "entrata",
+   "data": "2026-12-14T12:00:00",
+   "importoCents": 185000,
+   "voce": "Lavori",
+   "clienteId": "c09",
+   "lavoroId": "l06",
+   "metodo": "Bonifico",
+   "descrizione": "Saldo vetrina"
+  },
+  {
+   "id": "m02",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "uscita",
+   "data": "2026-12-14T12:00:00",
+   "importoCents": 8500,
+   "voce": "Carburante",
+   "descrizione": "Gasolio",
+   "metodo": "Carta"
+  },
+  {
+   "id": "m03",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "uscita",
+   "data": "2026-12-13T12:00:00",
+   "importoCents": 34000,
+   "voce": "Vetri",
+   "fornitore": "Cristal Sud",
+   "lavoroId": "l04",
+   "documento": {
+    "tipo": "fattura",
+    "numero": "2026/1188"
+   }
+  },
+  {
+   "id": "m04",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "uscita",
+   "data": "2026-12-12T09:30:00",
+   "voce": "Materiali",
+   "fornitore": "Profili Emilia",
+   "lavoroId": "l04",
+   "descrizione": "Pannelli",
+   "documento": {
+    "tipo": "ddt",
+    "numero": "7731"
+   },
+   "inAttesaFattura": true
+  },
+  {
+   "id": "m05",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "entrata",
+   "data": "2026-12-11T12:00:00",
+   "importoCents": 120000,
+   "voce": "Acconti",
+   "clienteId": "c07",
+   "lavoroId": "l03",
+   "metodo": "Contanti",
+   "descrizione": "Acconto finestre"
+  },
+  {
+   "id": "m06",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "uscita",
+   "data": "2026-12-10T12:00:00",
+   "importoCents": 4200,
+   "voce": "Ferramenta",
+   "descrizione": "Viti e silicone",
+   "metodo": "Contanti"
+  },
+  {
+   "id": "m07",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "uscita",
+   "data": "2026-12-05T12:00:00",
+   "importoCents": 2500,
+   "voce": "Smaltimento",
+   "descrizione": "Discarica porta vecchia"
+  },
+  {
+   "id": "m08",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "entrata",
+   "data": "2026-11-26T12:00:00",
+   "importoCents": 98000,
+   "voce": "Lavori",
+   "clienteId": "c03",
+   "lavoroId": "l07",
+   "metodo": "Bonifico"
+  },
+  {
+   "id": "m09",
+   "createdAt": "2026-11-14T09:00:00",
+   "updatedAt": "2026-11-14T09:00:00",
+   "tipo": "uscita",
+   "data": "2026-11-24T12:00:00",
+   "importoCents": 26000,
+   "voce": "Mezzo",
+   "descrizione": "Gomme"
   }
  ]
 }

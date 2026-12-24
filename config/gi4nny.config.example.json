@@ -1,14 +1,12 @@
 {
   "configVersion": 1,
   "profile": "infissi",
-
   "user": {
     "name": "",
     "callMe": "",
     "locale": "it-IT",
     "timezone": "Europe/Rome"
   },
-
   "assistant": {
     "displayName": "GI4NNY",
     "spokenName": "Gianny",
@@ -19,34 +17,331 @@
     "memoryTurns": 10,
     "vocabulary": {
       "_note": "Frasi che fanno scattare ogni azione dell'assistente. Aggiungi le parole che usi tu: maiuscole e accenti non contano. Le azioni sono in ordine di priorità nel codice (src/lib/assistant/vocabulary.ts).",
-      "aiuto": ["aiuto", "cosa sai fare", "che sai fare", "cosa puoi fare", "che puoi fare", "come funzioni", "come funziona", "cosa posso dire", "che posso dire"],
-      "nuovoCliente": ["nuovo cliente", "nuova cliente", "aggiungi cliente", "aggiungi il cliente", "aggiungi un cliente", "aggiungi la cliente", "crea cliente", "crea il cliente", "segna cliente", "segna il cliente", "salva cliente", "salva il cliente", "nuovo contatto"],
-      "misura": ["aggiungi misura", "aggiungi la misura", "aggiungi una misura", "nuova misura", "segna misura", "segna la misura", "misura", "misure"],
-      "appuntamento": ["fissa", "fissami", "segna", "segnami", "metti in agenda", "mettimi", "prenota", "nuovo appuntamento", "nuovo sopralluogo", "aggiungi in agenda", "aggiungi appuntamento"],
-      "promemoria": ["ricordami", "ricordami di", "ricordati di", "ricorda di", "promemoria", "segnami di", "non farmi dimenticare di", "non farmi scordare di", "devo ricordarmi di"],
-      "chiama": ["chiama", "chiamami", "telefona", "telefona a", "fai il numero di", "fammi parlare con"],
-      "naviga": ["naviga verso", "naviga fino a", "naviga da", "naviga", "portami da", "portami dal", "portami dalla", "portami a", "portami in", "portami", "strada per", "come arrivo da", "come arrivo a", "indicazioni per"],
-      "preventiviInAttesa": ["preventivi in attesa", "preventivo in attesa", "preventivi aperti", "preventivi senza risposta", "chi deve rispondere", "chi non ha risposto", "chi non mi ha risposto", "preventivi mandati", "preventivi inviati"],
-      "lavoriSenzaData": ["lavori pronti", "lavori pronti senza data", "pronti senza data", "senza data di posa", "pronti per la posa", "da posare", "senza posa"],
-      "certificazioni": ["certificazioni", "certificazione", "certificati", "certificato", "dop", "certificati da chiedere"],
-      "daSistemare": ["da sistemare", "cose in sospeso", "in sospeso", "cosa non hai capito", "cose rimaste"],
-      "agenda": ["cosa ho", "che ho", "che cosa ho", "cosa devo fare", "che devo fare", "impegni", "che appuntamenti", "quali appuntamenti", "appuntamenti di", "agenda", "programma di", "cosa c'è oggi", "cosa c'è domani", "com'è la giornata", "giornata di"],
-      "cercaCliente": ["cerca il cliente", "cerca cliente", "cerca la cliente", "apri il cliente", "apri cliente", "apri la scheda di", "scheda di", "cerca", "trova", "apri", "fammi vedere", "mostrami", "dov'è"],
-      "stopWords": ["il", "lo", "la", "l", "i", "gli", "le", "un", "uno", "una", "di", "del", "dello", "della", "dei", "degli", "delle", "d", "da", "dal", "dallo", "dalla", "dai", "dagli", "dalle", "a", "al", "allo", "alla", "ai", "agli", "alle", "in", "nel", "nella", "per", "con", "su", "sul", "sulla", "verso", "e", "che", "mi", "me", "ti", "signor", "signore", "signora", "sig", "dottor", "dottore", "geometra", "cliente", "clienti", "casa", "numero", "scheda", "favore", "grazie", "gianny", "ok", "allora", "poi", "anche", "senti", "vado", "andare", "devo", "c", "è", "sono"]
+      "aiuto": [
+        "aiuto",
+        "cosa sai fare",
+        "che sai fare",
+        "cosa puoi fare",
+        "che puoi fare",
+        "come funzioni",
+        "come funziona",
+        "cosa posso dire",
+        "che posso dire"
+      ],
+      "nuovoCliente": [
+        "nuovo cliente",
+        "nuova cliente",
+        "aggiungi cliente",
+        "aggiungi il cliente",
+        "aggiungi un cliente",
+        "aggiungi la cliente",
+        "crea cliente",
+        "crea il cliente",
+        "segna cliente",
+        "segna il cliente",
+        "salva cliente",
+        "salva il cliente",
+        "nuovo contatto"
+      ],
+      "misura": [
+        "aggiungi misura",
+        "aggiungi la misura",
+        "aggiungi una misura",
+        "nuova misura",
+        "segna misura",
+        "segna la misura",
+        "misura",
+        "misure"
+      ],
+      "appuntamento": [
+        "fissa",
+        "fissami",
+        "segna",
+        "segnami",
+        "metti in agenda",
+        "mettimi",
+        "prenota",
+        "nuovo appuntamento",
+        "nuovo sopralluogo",
+        "aggiungi in agenda",
+        "aggiungi appuntamento"
+      ],
+      "promemoria": [
+        "ricordami",
+        "ricordami di",
+        "ricordati di",
+        "ricorda di",
+        "promemoria",
+        "segnami di",
+        "non farmi dimenticare di",
+        "non farmi scordare di",
+        "devo ricordarmi di"
+      ],
+      "chiama": [
+        "chiama",
+        "chiamami",
+        "telefona",
+        "telefona a",
+        "fai il numero di",
+        "fammi parlare con"
+      ],
+      "naviga": [
+        "naviga verso",
+        "naviga fino a",
+        "naviga da",
+        "naviga",
+        "portami da",
+        "portami dal",
+        "portami dalla",
+        "portami a",
+        "portami in",
+        "portami",
+        "strada per",
+        "come arrivo da",
+        "come arrivo a",
+        "indicazioni per"
+      ],
+      "preventiviInAttesa": [
+        "preventivi in attesa",
+        "preventivo in attesa",
+        "preventivi aperti",
+        "preventivi senza risposta",
+        "chi deve rispondere",
+        "chi non ha risposto",
+        "chi non mi ha risposto",
+        "preventivi mandati",
+        "preventivi inviati"
+      ],
+      "lavoriSenzaData": [
+        "lavori pronti",
+        "lavori pronti senza data",
+        "pronti senza data",
+        "senza data di posa",
+        "pronti per la posa",
+        "da posare",
+        "senza posa"
+      ],
+      "certificazioni": [
+        "certificazioni",
+        "certificazione",
+        "certificati",
+        "certificato",
+        "dop",
+        "certificati da chiedere"
+      ],
+      "daSistemare": [
+        "da sistemare",
+        "cose in sospeso",
+        "in sospeso",
+        "cosa non hai capito",
+        "cose rimaste"
+      ],
+      "agenda": [
+        "cosa ho",
+        "che ho",
+        "che cosa ho",
+        "cosa devo fare",
+        "che devo fare",
+        "impegni",
+        "che appuntamenti",
+        "quali appuntamenti",
+        "appuntamenti di",
+        "agenda",
+        "programma di",
+        "cosa c'è oggi",
+        "cosa c'è domani",
+        "com'è la giornata",
+        "giornata di"
+      ],
+      "cercaCliente": [
+        "cerca il cliente",
+        "cerca cliente",
+        "cerca la cliente",
+        "apri il cliente",
+        "apri cliente",
+        "apri la scheda di",
+        "scheda di",
+        "cerca",
+        "trova",
+        "apri",
+        "fammi vedere",
+        "mostrami",
+        "dov'è"
+      ],
+      "stopWords": [
+        "il",
+        "lo",
+        "la",
+        "l",
+        "i",
+        "gli",
+        "le",
+        "un",
+        "uno",
+        "una",
+        "di",
+        "del",
+        "dello",
+        "della",
+        "dei",
+        "degli",
+        "delle",
+        "d",
+        "da",
+        "dal",
+        "dallo",
+        "dalla",
+        "dai",
+        "dagli",
+        "dalle",
+        "a",
+        "al",
+        "allo",
+        "alla",
+        "ai",
+        "agli",
+        "alle",
+        "in",
+        "nel",
+        "nella",
+        "per",
+        "con",
+        "su",
+        "sul",
+        "sulla",
+        "verso",
+        "e",
+        "che",
+        "mi",
+        "me",
+        "ti",
+        "signor",
+        "signore",
+        "signora",
+        "sig",
+        "dottor",
+        "dottore",
+        "geometra",
+        "cliente",
+        "clienti",
+        "casa",
+        "numero",
+        "scheda",
+        "favore",
+        "grazie",
+        "gianny",
+        "ok",
+        "allora",
+        "poi",
+        "anche",
+        "senti",
+        "vado",
+        "andare",
+        "devo",
+        "c",
+        "è",
+        "sono"
+      ],
+      "vetri": [
+        "calcola vetri",
+        "calcola i vetri",
+        "calcola il vetro",
+        "calcolami i vetri",
+        "sviluppo vetri",
+        "sviluppo dei vetri",
+        "fai lo sviluppo",
+        "misura vetri",
+        "misura dei vetri",
+        "misure vetri",
+        "misure dei vetri",
+        "vetri per",
+        "vetro per",
+        "quanto viene il vetro",
+        "quanto vengono i vetri"
+      ],
+      "spesa": [
+        "ho pagato",
+        "ho speso",
+        "ho comprato",
+        "ho preso",
+        "ho fatto benzina",
+        "ho fatto gasolio",
+        "ho fatto il pieno",
+        "spesa di",
+        "uscita di",
+        "segna una spesa",
+        "segna spesa",
+        "nuova spesa"
+      ],
+      "incasso": [
+        "mi ha pagato",
+        "mi ha dato",
+        "mi hanno pagato",
+        "mi ha fatto il bonifico",
+        "ho incassato",
+        "ho preso i soldi",
+        "incasso di",
+        "entrata di",
+        "segna un incasso",
+        "segna incasso",
+        "acconto da",
+        "saldo da"
+      ],
+      "fatturaArrivata": [
+        "e arrivata la fattura",
+        "arrivata la fattura",
+        "fattura di",
+        "fattura del",
+        "fattura da",
+        "la fattura di"
+      ],
+      "conti": [
+        "quanto ho speso",
+        "quanto ho incassato",
+        "quanto ho guadagnato",
+        "come sto messo",
+        "come siamo messi",
+        "come vanno i conti",
+        "i conti",
+        "conti del mese",
+        "conti della settimana",
+        "entrate e uscite",
+        "fatture da arrivare",
+        "cosa aspetta la fattura"
+      ],
+      "daPortare": [
+        "cosa devo portare",
+        "che devo portare",
+        "cosa porto",
+        "da portare",
+        "devo portare",
+        "portare il",
+        "portare la",
+        "porta il",
+        "porta la",
+        "porta lo",
+        "portati il",
+        "portati la",
+        "ricordati di portare"
+      ]
     }
   },
-
   "security": {
     "lockOnOpen": true,
     "relockAfterMinutes": 2,
     "flagSecure": true,
     "allowAppPinFallback": true
   },
-
   "ui": {
     "theme": "system",
     "textScale": 1.0,
-    "tabs": ["oggi", "clienti", "lavori", "agenda", "archivio"],
+    "tabs": [
+      "oggi",
+      "clienti",
+      "lavori",
+      "agenda",
+      "archivio"
+    ],
     "labels": {
       "lavoro": "Lavoro",
       "lavori": "Lavori",
@@ -54,7 +349,6 @@
       "preventivi": "Preventivi"
     }
   },
-
   "modules": {
     "preventivi": true,
     "lavori": true,
@@ -63,28 +357,30 @@
     "commercialista": false,
     "briefing": true
   },
-
   "units": {
-    "lengthInput": ["mm", "cm"],
+    "lengthInput": [
+      "mm",
+      "cm"
+    ],
     "lengthDisplay": "mm"
   },
-
   "money": {
     "currency": "EUR",
-    "vatRatesBp": [2200, 1000],
+    "vatRatesBp": [
+      2200,
+      1000
+    ],
     "defaultVatBp": 2200,
     "laborMode": "manuale",
     "laborValue": 0,
     "rounding": "half-up"
   },
-
   "quotes": {
     "numberFormat": "{YYYY}-{NNN}",
     "validityDays": 30,
     "template": "templates/preventivo",
     "footerNote": ""
   },
-
   "reminders": {
     "quoteSentAfterDays": 7,
     "supplierReplyAfterDays": 3,
@@ -92,7 +388,6 @@
     "briefingTime": "07:00",
     "backupEveryDays": 30
   },
-
   "business": {
     "_note": "Dati reali solo in config/local/business.json (non committato).",
     "ragioneSociale": "",
@@ -102,7 +397,6 @@
     "email": "",
     "iban": ""
   },
-
   "suppliers": [
     {
       "id": "cristalsud",
@@ -127,5 +421,141 @@
         "body": "Buongiorno, vi chiedo le dichiarazioni di prestazione (DoP) dei vetri del DDT n. {ddt} del {data}{ordine}. Grazie, {firma}"
       }
     }
-  ]
+  ],
+  "glassCalc": {
+    "_note": "Sviluppo vetri come lo fa il papà (intervista 19/12/2026). Tutte le misure in mm. I valori con DA VERIFICARE vanno confermati (OPEN-QUESTIONS Q23-Q26) e gli spessori dei profili veri sostituiscono il profilo di esempio.",
+    "battutaMm": 12,
+    "ariaCentraleMm": 7,
+    "ariaVetroMm": 10,
+    "ariaVetroPerLato": false,
+    "dividiPerAnte": true,
+    "arrotonda": "giu",
+    "profili": [
+      {
+        "id": "esempio",
+        "nome": "Profilo di esempio",
+        "daVerificare": true,
+        "telaio": {
+          "latoMm": 50,
+          "sopraMm": 50,
+          "sottoMm": 30
+        },
+        "anta": {
+          "latoMm": 60,
+          "sopraMm": 60,
+          "sottoMm": 60
+        }
+      }
+    ]
+  },
+  "pricing": {
+    "_note": "Prezzi come li calcola il papà (intervista 19/12/2026): al metro quadro, materiale e posa compresi, IVA esclusa. null = prezzo da chiedere: l'app lo fa scrivere a mano.",
+    "prezziMq": [
+      {
+        "id": "taglio_termico",
+        "nome": "Taglio termico",
+        "centsMq": 40000
+      }
+    ],
+    "minimoMq": 0,
+    "sovrapprezzi": [
+      {
+        "id": "color_legno",
+        "nome": "Color legno",
+        "tipo": "mq",
+        "cents": null
+      }
+    ],
+    "vociFisse": [
+      {
+        "id": "cassonetto",
+        "nome": "Cassonetto",
+        "cents": null
+      },
+      {
+        "id": "motore",
+        "nome": "Motore tapparella",
+        "cents": null
+      },
+      {
+        "id": "tapparella",
+        "nome": "Tapparella",
+        "cents": null
+      },
+      {
+        "id": "serratura",
+        "nome": "Serratura porta blindata",
+        "cents": null
+      },
+      {
+        "id": "cancellata",
+        "nome": "Cancellata",
+        "cents": null
+      },
+      {
+        "id": "smaltimento",
+        "nome": "Smaltimento vecchi infissi",
+        "cents": null
+      }
+    ]
+  },
+  "ledger": {
+    "_note": "Entrate e uscite del lavoro, segnate a voce. Gli importi si salvano come li dice (IVA compresa) finché non si decide diversamente (Q28). Non è contabilità: le fatture ufficiali restano al commercialista.",
+    "startDate": "2027-01-01",
+    "importiConIva": true,
+    "vociUscita": [
+      "Materiali",
+      "Vetri",
+      "Ferramenta",
+      "Carburante",
+      "Mezzo",
+      "Attrezzi",
+      "Smaltimento",
+      "Varie"
+    ],
+    "vociEntrata": [
+      "Lavori",
+      "Acconti",
+      "Varie"
+    ],
+    "metodi": [
+      "Contanti",
+      "Bonifico",
+      "Assegno",
+      "Carta"
+    ],
+    "alias": {
+      "gasolio": "Carburante",
+      "benzina": "Carburante",
+      "diesel": "Carburante",
+      "pieno": "Carburante",
+      "carburante": "Carburante",
+      "gomme": "Mezzo",
+      "olio": "Mezzo",
+      "filtro": "Mezzo",
+      "tagliando": "Mezzo",
+      "meccanico": "Mezzo",
+      "assicurazione": "Mezzo",
+      "bollo": "Mezzo",
+      "autostrada": "Mezzo",
+      "viti": "Ferramenta",
+      "silicone": "Ferramenta",
+      "schiuma": "Ferramenta",
+      "maniglie": "Ferramenta",
+      "cerniere": "Ferramenta",
+      "ferramenta": "Ferramenta",
+      "vetri": "Vetri",
+      "vetro": "Vetri",
+      "pannelli": "Materiali",
+      "profili": "Materiali",
+      "lamiera": "Materiali",
+      "materiale": "Materiali",
+      "cassonetti": "Materiali",
+      "discarica": "Smaltimento",
+      "trapano": "Attrezzi",
+      "punte": "Attrezzi",
+      "dischi": "Attrezzi",
+      "attrezzi": "Attrezzi"
+    }
+  }
 }

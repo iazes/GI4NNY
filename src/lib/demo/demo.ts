@@ -24,5 +24,5 @@ export function buildDemoData(today: Date = new Date()): Dati {
 
 export const emptyData = (): Dati => ({
   clienti: [], note: [], eventi: [], schede: [], preventivi: [], lavori: [],
-  documenti: [], certificazioni: [], daSistemare: [], fornitori: [],
+  documenti: [], certificazioni: [], daSistemare: [], fornitori: [], movimenti: [],
 });

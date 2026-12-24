@@ -2,13 +2,16 @@
 // tested with a fixture. Add a step and bump SCHEMA_VERSION together; never edit a released step.
 import type { Dati } from './models';
 
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 
 export type Migration = (data: Record<string, unknown>) => Record<string, unknown>;
-export const MIGRATIONS: Migration[] = [];
+export const MIGRATIONS: Migration[] = [
+  // v1 → v2 (2026-12-24): income and expenses (SPEC §4.12).
+  (d) => ({ ...d, movimenti: Array.isArray(d.movimenti) ? d.movimenti : [] }),
+];
 
 const LISTS: (keyof Dati)[] = [
-  'clienti', 'note', 'eventi', 'schede', 'preventivi', 'lavori', 'documenti', 'certificazioni', 'daSistemare', 'fornitori',
+  'clienti', 'note', 'eventi', 'schede', 'preventivi', 'lavori', 'documenti', 'certificazioni', 'daSistemare', 'fornitori', 'movimenti',
 ];
 
 export class NewerSchemaError extends Error {

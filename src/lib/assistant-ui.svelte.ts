@@ -2,9 +2,7 @@
 // The bot itself is pure (src/lib/assistant/bot.ts); this file connects it to the store, voice and router.
 import type { MicState } from '../ui/MicButton.svelte';
 import { snack } from '../ui/snack.svelte';
-import { apply } from './assistant/actions';
-import { respond, savedText, type Reply, type Session } from './assistant/bot';
-import { makeContext } from './assistant/context';
+import type { Reply, Session } from './assistant/bot';
 import { say } from './assistant/phrases.it';
 import { config } from './config/config.svelte';
 import { isNative } from './native/platform';
@@ -18,6 +16,11 @@ export type Turn =
 
 let seq = 0;
 
+type Engine = typeof import('./assistant/engine');
+let engine: Engine | null = null;
+/** Loads the bot chunk. Called when the sheet opens and while the phone is idle. */
+export const loadEngine = (): Promise<Engine> => (engine ? Promise.resolve(engine) : import('./assistant/engine').then((m) => (engine = m)));
+
 class AssistantUi {
   open = $state(false);
   mic = $state<MicState>('idle');
@@ -30,8 +33,8 @@ class AssistantUi {
   focusInput = $state(0);
   private session: Session = {};
 
-  private context() {
-    return makeContext(config.value, config.profile, store.dati, new Date());
+  private context(e: Engine) {
+    return e.makeContext(config.value, config.profile, store.dati, new Date());
   }
 
   private trim() {
@@ -42,6 +45,7 @@ class AssistantUi {
   /** Opens the sheet. On the phone it will start listening at once (M4); in a browser the user taps the mic. */
   show() {
     this.open = true;
+    void loadEngine();
     if (isNative() && speechInput.available()) this.listen();
   }
 
@@ -58,14 +62,15 @@ class AssistantUi {
     this.transcript = '';
   }
 
-  /** Sends a phrase to the bot. Returns true when the bot understood it. */
-  send(text = this.input): boolean {
+  /** Sends a phrase to the bot. Resolves true when the bot understood it. */
+  async send(text = this.input): Promise<boolean> {
     const said = text.trim();
     if (!said) return false;
     this.input = '';
     this.transcript = '';
     this.turns.push({ id: ++seq, from: 'me', text: said });
-    const { reply, session } = respond(said, this.context(), this.session);
+    const e = await loadEngine();
+    const { reply, session } = e.respond(said, this.context(e), this.session);
     this.session = session;
     this.turns.push({ id: ++seq, from: 'bot', reply, state: 'open' });
     this.trim();
@@ -83,12 +88,13 @@ class AssistantUi {
   /** Conferma: the only place where the assistant writes. */
   confirm(id: number) {
     const turn = this.turns.find((t) => t.id === id);
-    if (!turn || turn.from !== 'bot' || turn.state !== 'open' || !turn.reply.confirm) return;
+    // A confirm card exists only after a reply, so the engine is loaded.
+    if (!turn || turn.from !== 'bot' || turn.state !== 'open' || !turn.reply.confirm || !engine) return;
     const now = new Date();
-    const out = apply(turn.reply.confirm.draft, store.dati, now);
+    const out = engine.apply(turn.reply.confirm.draft, store.dati, now);
     store.commit(out.dati);
     turn.state = 'confirmed';
-    turn.said = savedText(turn.reply.confirm.draft, now);
+    turn.said = engine.savedText(turn.reply.confirm.draft, now);
     snack.show(turn.said, { label: say.see, run: () => this.go(out.route) });
     if (config.value.assistant.speakReplies) speak(turn.said, config.value.assistant.speechRate);
   }
@@ -132,7 +138,7 @@ class AssistantUi {
       onPartial: (t) => (this.transcript = t),
       onFinal: (t) => {
         this.mic = 'thinking';
-        this.send(t);
+        void this.send(t);
       },
       onError: (e: SpeechError) => {
         this.mic = 'error';

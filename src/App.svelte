@@ -2,30 +2,15 @@
   import { App as CapApp } from '@capacitor/app';
   import { onMount, type Component } from 'svelte';
   import { it } from './lib/i18n/it';
-  import { assistantUi } from './lib/assistant-ui.svelte';
+  import { assistantUi, loadEngine } from './lib/assistant-ui.svelte';
   import { config } from './lib/config/config.svelte';
   import { lock } from './lib/native/lock.svelte';
   import { isNative } from './lib/native/platform';
   import { router, isTabRoot } from './lib/router.svelte';
   import { store } from './lib/store/store.svelte';
-  import Agenda from './screens/Agenda.svelte';
-  import Archivio from './screens/Archivio.svelte';
   import Assistente from './screens/Assistente.svelte';
-  import Certificazioni from './screens/Certificazioni.svelte';
-  import Cliente from './screens/Cliente.svelte';
-  import Clienti from './screens/Clienti.svelte';
-  import DaSistemare from './screens/DaSistemare.svelte';
-  import Documento from './screens/Documento.svelte';
-  import Impostazioni from './screens/Impostazioni.svelte';
   import Lock from './screens/Lock.svelte';
-  import Onboarding from './screens/Onboarding.svelte';
-  import Lavori from './screens/Lavori.svelte';
-  import Lavoro from './screens/Lavoro.svelte';
   import Oggi from './screens/Oggi.svelte';
-  import Preventivo from './screens/Preventivo.svelte';
-  import SchedaMisure from './screens/SchedaMisure.svelte';
-  import Conti from './screens/Conti.svelte';
-  import Vetri from './screens/Vetri.svelte';
   import Icon from './ui/Icon.svelte';
   import MicButton from './ui/MicButton.svelte';
   import Snackbar from './ui/Snackbar.svelte';
@@ -59,31 +44,64 @@
     };
   });
 
-  const screens: Record<string, Component> = {
-    oggi: Oggi, clienti: Clienti, lavori: Lavori, agenda: Agenda, archivio: Archivio,
-    preventivi: Preventivo, misure: SchedaMisure, documenti: Documento,
-    certificazioni: Certificazioni, impostazioni: Impostazioni, 'da-sistemare': DaSistemare,
-    vetri: Vetri, conti: Conti,
+  // Screens other than Oggi load as separate chunks (DECISIONS D40): the first render stays small,
+  // and every chunk is fetched while the phone is idle, so opening a screen later is instant.
+  type Loader = () => Promise<{ default: Component }>;
+  const loaders: Record<string, Loader> = {
+    clienti: () => import('./screens/Clienti.svelte'),
+    cliente: () => import('./screens/Cliente.svelte'),
+    lavori: () => import('./screens/Lavori.svelte'),
+    lavoro: () => import('./screens/Lavoro.svelte'),
+    agenda: () => import('./screens/Agenda.svelte'),
+    archivio: () => import('./screens/Archivio.svelte'),
+    preventivi: () => import('./screens/Preventivo.svelte'),
+    misure: () => import('./screens/SchedaMisure.svelte'),
+    documenti: () => import('./screens/Documento.svelte'),
+    certificazioni: () => import('./screens/Certificazioni.svelte'),
+    impostazioni: () => import('./screens/Impostazioni.svelte'),
+    'da-sistemare': () => import('./screens/DaSistemare.svelte'),
+    vetri: () => import('./screens/Vetri.svelte'),
+    conti: () => import('./screens/Conti.svelte'),
   };
+  const loaded = new Map<string, Component>([['oggi', Oggi]]);
+  const keyOf = (r: typeof router.route) =>
+    r.name === 'clienti' && r.params[0] ? 'cliente' : r.name === 'lavori' && r.params[0] ? 'lavoro' : loaders[r.name] ? r.name : 'oggi';
+
+  let Screen = $state<Component>(Oggi);
+  $effect(() => {
+    const key = keyOf(router.route);
+    const ready = loaded.get(key);
+    if (ready) {
+      Screen = ready;
+      return;
+    }
+    void loaders[key]!().then((m) => {
+      loaded.set(key, m.default);
+      if (keyOf(router.route) === key) Screen = m.default;
+    });
+  });
+  onMount(() => {
+    const prefetch = () => {
+      void loadEngine();
+      Object.entries(loaders).forEach(([k, load]) => void load().then((m) => loaded.set(k, m.default)));
+    };
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(prefetch);
+    else setTimeout(prefetch, 1500);
+  });
+
   // Each screen starts at the top. The main element is the one scroll container (large titles collapse in it).
   let main: HTMLElement | undefined = $state();
   $effect(() => {
     void router.route.path;
     main?.scrollTo(0, 0);
   });
-
-  const Screen = $derived.by((): Component => {
-    const r = router.route;
-    if (r.name === 'clienti' && r.params[0]) return Cliente;
-    if (r.name === 'lavori' && r.params[0]) return Lavoro;
-    return screens[r.name] ?? Oggi;
-  });
 </script>
 
 {#if lock.locked}
   <Lock />
 {:else if config.loaded && !config.onboarded && router.route.query.get('onboarding') !== 'skip'}
-  <Onboarding />
+  {#await import('./screens/Onboarding.svelte') then m}<m.default />{/await}
 {:else}
 <div class="shell">
   {#if store.offline}

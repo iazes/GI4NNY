@@ -123,5 +123,5 @@ Why: five tabs already fill the floating bar at 18 px labels. Both are also one 
 **D39 · Period filter on Conti uses chips, not a segmented control.**
 Why: "Settimana" does not fit a quarter of the width at the 18 px minimum and wrapped onto two lines.
 
-**D40 · Initial JS grew to 81 KB of 90 with the new screens; screens get lazy chunks before M7.**
-Why: the budget is kept for now, but the quote and PDF work would cross it. Route-level `import()` for the screens not on the first render is the planned fix.
+**D40 · Screens other than Oggi, the bot and the demo data load as separate chunks.**
+Why: initial JS had grown to 81 KB of 90. Now 56.6 KB: `App.svelte` loads each screen with `import()` and fetches them all while the phone is idle, the bot loads through `assistant/engine.ts` when the sheet opens (or at idle), and the demo JSON only in a browser. Navigation stays instant because the chunks are already there after the first seconds.

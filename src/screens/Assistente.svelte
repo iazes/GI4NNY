@@ -50,7 +50,7 @@
         </div>
         <div class="chips" aria-label={it.assistant.suggestions}>
           {#each examples.start as ex (ex)}
-            <Chip onclick={() => assistantUi.send(ex)}>{ex}</Chip>
+            <Chip onclick={() => void assistantUi.send(ex)}>{ex}</Chip>
           {/each}
         </div>
       {/if}
@@ -99,7 +99,7 @@
           {#if r.suggestions?.length}
             <div class="chips">
               {#each r.suggestions as ex (ex)}
-                <Chip onclick={() => assistantUi.send(ex)}>{ex}</Chip>
+                <Chip onclick={() => void assistantUi.send(ex)}>{ex}</Chip>
               {/each}
             </div>
           {/if}
@@ -120,11 +120,11 @@
           enterkeyhint="send"
           bind:value={assistantUi.input}
           bind:input
-          onenter={() => assistantUi.send()}
+          onenter={() => void assistantUi.send()}
         />
       </div>
       {#if assistantUi.input.trim()}
-        <IconButton icon="send" label={it.mic.send} variant="ink" onclick={() => assistantUi.send()} />
+        <IconButton icon="send" label={it.mic.send} variant="ink" onclick={() => void assistantUi.send()} />
       {:else}
         <MicButton size="inline" state={assistantUi.mic} onclick={() => assistantUi.listen()} />
       {/if}

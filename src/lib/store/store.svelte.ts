@@ -1,6 +1,6 @@
 // The app's data: one reactive `Dati`, loaded from the encrypted file and saved 400 ms after each change.
 // Screens read `store.dati`; every change goes through `store.commit(next)`.
-import { buildDemoData, emptyData } from '../demo/demo';
+import { emptyData } from './empty';
 import { isNative } from '../native/platform';
 import type { EncryptedFile } from '../persist/encrypted-file';
 import { StoreUnreadableError } from '../persist/encrypted-file';
@@ -46,7 +46,7 @@ class Store {
         this.restoredFrom = loaded.source.endsWith('.enc') ? null : loaded.source;
       } else {
         // Fresh install. In a browser (dev, Playwright) start from demo data so every screen has content.
-        this.dati = isNative() ? emptyData() : buildDemoData();
+        this.dati = isNative() ? emptyData() : (await import('../demo/demo')).buildDemoData();
       }
       this.status = 'ready';
       this.watch();
@@ -79,8 +79,8 @@ class Store {
   }
 
   /** Dev builds: Impostazioni → "Carica dati di prova". */
-  loadDemo() {
-    this.commit(buildDemoData());
+  async loadDemo() {
+    this.commit((await import('../demo/demo')).buildDemoData());
   }
 
   private watch() {

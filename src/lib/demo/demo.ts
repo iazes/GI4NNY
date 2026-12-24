@@ -22,7 +22,4 @@ export function buildDemoData(today: Date = new Date()): Dati {
   return rest as unknown as Dati;
 }
 
-export const emptyData = (): Dati => ({
-  clienti: [], note: [], eventi: [], schede: [], preventivi: [], lavori: [],
-  documenti: [], certificazioni: [], daSistemare: [], fornitori: [], movimenti: [],
-});
+export { emptyData } from '../store/empty';

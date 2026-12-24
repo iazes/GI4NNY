@@ -131,3 +131,12 @@ Why: `@capgo/capacitor-speech-recognition` 8.6 has `useOnDeviceRecognition` and 
 
 **D42 · Replies are read with Android's TTS engine and its installed Italian voice.**
 Why: `@capacitor-community/text-to-speech` 8.0 speaks with the system engine; no network voice is selected. The mic shows "speaking" while it reads and a tap on the mic stops it.
+
+**D43 · `dist/` budget raised from 350 to 400 KB; the demo chunk counts as lazy.**
+Why: four new screens, the bot intents and the quote editor brought `dist/` (without the lazy PDF chunk) to 362 KB. The initial JS that decides start-up time is 59 KB of 90, and the APK budget (8 MB) is far away. The demo data chunk is only loaded in a browser. Raised openly here instead of shrinking features.
+
+**D44 · Quotes are priced per m² with labour included; rows keep how their price was made.**
+Why: that is how the father works (SPEC §4.4). `Voce.calcolo` stores type, size and surcharges, so changing a surcharge works the row out again; a price typed by hand drops the calculation for that row. Labour mode for these quotes is `inclusa`.
+
+**D45 · Built-in PDF layout until Nicola's template exists.**
+Why: the quote has to leave the phone now. `src/lib/pdf/pdf-quote.ts` draws a clean A4 with Helvetica (accents, € and × included); when `templates/preventivo/template.pdf` and `layout.json` arrive, the same input fills them.

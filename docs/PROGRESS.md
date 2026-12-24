@@ -12,7 +12,7 @@ Updated by the agent at the end of every milestone. Newest log entry on top.
 | M4 Voice (on-device) | done (device check left) | On-device recognizer + TTS wired; airplane-mode test on a phone still to do |
 | M5 Local bot | partly done | Offline Italian bot with 13 intents, confirm card, fallback; writes in memory until M3 |
 | M6 Clienti, Agenda, Oggi | todo | |
-| M7 Misure, fornitore, preventivo, PDF | todo | |
+| M7 Misure, fornitore, preventivo, PDF | partly done | Quote from the sheet priced per m², fixed items, VAT, discount, PDF on WhatsApp, states, job on accept; supplier request and Nicola's template left |
 | M8 Lavori, Archivio | todo | |
 | M9 Certificazioni (L1) | todo | |
 | M10 Android assistant integration | todo | |
@@ -22,6 +22,7 @@ Updated by the agent at the end of every milestone. Newest log entry on top.
 | M14 Listini fornitori | todo | Waiting for Q30 |
 
 ## Waiting on Nicola
+- Quote PDF: fill `config/local` business data (name, P.IVA, address, phone, IBAN) and, when ready, the graphic template (`templates/preventivo/README.md`). Until then the PDF uses a clean built-in layout.
 - On the test phone: Settings › System › Languages › Speech (Google): download Italian for offline use, then try the mic in airplane mode. If the father's phone has no on-device Italian, decide whether the online recognizer is acceptable (D41).
 - With the father, open Impostazioni › Profili e regole vetri and enter his real profiles and rules (Q23–Q26), then check 3 windows against his calculator. Ask the rest of OPEN-QUESTIONS Q27–Q32 (glass rules and the real profile thicknesses, surcharges and fixed prices, VAT in the ledger, categories, suppliers and price lists, invoice software). Best at home with a profile catalogue and the calculator: check 3 real windows against `#/vetri`.
 - Tell the father: supplier prices will come from price list files, the app stays offline (SPEC §4.13).
@@ -60,6 +61,7 @@ Updated by the agent at the end of every milestone. Newest log entry on top.
 - Not verifiable here: glass and scroll-driven titles inside the Android WebView, speech on the phone (M4).
 
 ## Log
+- 2026-12-24 · M7 (quote part): "Fai il preventivo" on a measure sheet makes a quote priced per m² (`quote/quote.ts`), with surcharges and fixed items by tap, hand-written prices, VAT chips, discount; "Manda su WhatsApp" builds the PDF (`pdf/pdf-quote.ts`, pdf-lib, lazy) and marks it sent; Accettato → "Crea il lavoro"; Duplica. dist budget 400 KB (D43).
 - 2026-12-24 · M12: `#/profili-vetri` edits the rules (battuta, aria centrale, aria vetro, per lato, dividi per ante) and the profiles; the yellow warning on `#/vetri` links there. Measure sheet "Ordine vetri" makes one order text from all rows (`ordineVetri`, `anteDaApertura`). Q23–Q26 can now be answered directly in the app.
 - 2026-12-24 · M13: write a movement by hand, edit or delete it (undo in the snackbar), "Da incassare" from accepted quotes minus income on their job, month CSV for the commercialista through the share sheet (`calc/conti.ts` `daIncassare`, `csv`; e2e `conti.spec.ts`).
 - 2026-12-24 · M4 voice: on-device Android recognizer (it-IT, partial results, `useOnDeviceRecognition`), keyboard when the phone has none (D41); TTS with the installed Italian voice (D42); microphone explanation before Android asks; mic states listening/thinking/speaking; haptic tick; `?mockstt=` for e2e; onboarding last step lets him try "cosa ho oggi". Screens, bot and demo data load as chunks: initial JS 56.6 KB (D40). Device checks left: airplane mode, timing ≤ 300 ms.

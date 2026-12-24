@@ -95,7 +95,13 @@ export interface Voce {
   quantita: number;
   prezzoUnitarioCents: number;
   rigaMisuraId?: Id;
+  /** How the price was made, so it can be worked out again when the type or a surcharge changes. */
+  calcolo?: VoceCalcolo;
 }
+
+export type VoceCalcolo =
+  | { kind: 'mq'; tipo: string; larghezzaMm: number; altezzaMm: number; sovrapprezzi: string[]; prodotto: string }
+  | { kind: 'fissa'; id: string };
 
 export interface Preventivo extends Base {
   numero: string;

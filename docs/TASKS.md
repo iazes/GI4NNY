@@ -86,10 +86,10 @@ Already done on 2026-12-14 (before M3): normalization, numbers, dates, vocabular
 ## M7 — Scheda misure, richiesta fornitore, preventivo, PDF  ·  read: SPEC §4.4, ARCHITECTURE §9, `templates/preventivo/README.md`
 - [ ] SchedaMisure screen (MeasureField with big digits, unit shown, voice per row), photos per row.
 - [ ] Richiesta fornitore: text + simple PDF, send via WhatsApp/email intent, state + reminder.
-- [ ] Preventivo: voci, manodopera modes (config), sconto, IVA list, totals (cents), stati, duplica, numero progressivo, "Crea lavoro" on accept.
+- [x] Preventivo: voci, sconto, IVA list, totals (cents), stati, duplica, numero progressivo, "Crea lavoro" on accept. (Manodopera modes other than `inclusa` still to do if he needs them.)
 - [x] Price engine as the father does it: per m² by type + surcharges + fixed items, prices `null` = typed by hand (`src/lib/calc/prezzo.ts`, tests).
-- [ ] Quote at the client's in one minute: rows from the measure sheet priced per m² (`pricing`), fixed items (cassonetti, motori, tapparelle…) added with a tap, missing prices asked inline, PDF shared on WhatsApp before leaving. Voice: "preventivo per Rossi: sei finestre taglio termico come la scheda, sei cassonetti, sei motori".
-- [ ] PDF engine lazy chunk + placeholder template + `#/dev/pdf` tuning page; share PDF.
+- [x] Quote at the client's in one minute (by touch; the voice phrase is left): rows from the measure sheet priced per m² (`pricing`), fixed items (cassonetti, motori, tapparelle…) added with a tap, missing prices asked inline, PDF shared on WhatsApp before leaving. Voice: "preventivo per Rossi: sei finestre taglio termico come la scheda, sei cassonetti, sei motori".
+- [x] PDF engine lazy chunk with a built-in layout (D45); share PDF. Template + `#/dev/pdf` page wait for Nicola's design.
 - [ ] Assistant intents for the module ("misure" already exists); phrase set extended (+10).
 **Accept**: unit tests for totals/rounding (VAT on discounted total, cents rounding half-up), PDF generated in e2e (non-empty, correct number of pages for 30 rows); initial JS budget unchanged (PDF is lazy); first APK handed to Nicola for the father → write "Livello 1 consegnato" in PROGRESS.md.
 

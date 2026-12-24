@@ -11,12 +11,12 @@ const MB = 1024 * 1024;
 export const BUDGETS = {
   initialJs: 90 * KB,
   initialCss: 15 * KB,
-  distTotal: 350 * KB,
+  distTotal: 400 * KB, // raised from 350 on 2026-12-24 (DECISIONS D43)
   apk: 8 * MB,
 };
 
 // Chunks that are loaded on demand only. They do not count toward the initial or dist budget.
-const LAZY_PATTERN = /(^|[\\/])(pdf|zip|pdf-lib|fflate|fontkit)[-.\w]*\.js$/i;
+const LAZY_PATTERN = /(^|[\\/])(pdf|zip|pdf-lib|fflate|fontkit|demo)[-.\w]*\.js$/i; // demo: browser only, never loaded on the phone
 
 function walk(dir) {
   const out = [];

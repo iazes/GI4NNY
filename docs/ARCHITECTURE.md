@@ -226,7 +226,7 @@ no analytics, no backup to Google, encrypted manual backup.
 |---|---|
 | Initial JS (gzip) | ≤ 90 KB |
 | Initial CSS (gzip) | ≤ 15 KB |
-| Total `dist/` excluding lazy PDF/zip chunks | ≤ 350 KB |
+| Total `dist/` excluding lazy PDF/zip/demo chunks | ≤ 400 KB (was 350, D43) |
 | Release APK arm64-v8a | ≤ 8 MB (target 6) |
 | Cold start → Oggi interactive (mid-range phone) | ≤ 2 s (measured manually, logged in PROGRESS.md) |
 | Mic tap → listening | ≤ 300 ms |

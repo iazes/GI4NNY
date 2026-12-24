@@ -5,6 +5,8 @@
   import { ordineVetri, testoOrdine } from '../lib/calc/vetri';
   import { config } from '../lib/config/config.svelte';
   import { snack } from '../ui/snack.svelte';
+  import { daScheda } from '../lib/quote/quote';
+  import { toLocalIso } from '../lib/assistant/when';
   import { clienteById, live } from '../lib/store/queries';
   import { router } from '../lib/router.svelte';
   import { store } from '../lib/store/store.svelte';
@@ -34,6 +36,15 @@
     snack.show(o.scartate.length ? it.misure.glassOrderSkipped(o.scartate.length) : it.misure.glassOrderDone);
   }
   let order = $state('');
+
+  /** A quote from this sheet, priced per m² (SPEC §4.4), then straight to it. */
+  function makeQuote() {
+    if (!s) return;
+    const now = new Date();
+    const p = daScheda(s, store.dati, config.value, now, toLocalIso(now));
+    store.commit({ ...store.dati, preventivi: [...store.dati.preventivi, p] });
+    router.go(`/preventivi/${p.id}`);
+  }
 </script>
 
 <TopBar title={it.misure.title} onback={() => router.back() || router.replace('/clienti')} />
@@ -64,7 +75,8 @@
         {/each}
 
         <div class="actions">
-          <BigButton icon="mic" onclick={() => assistantUi.start(it.misure.startPhrase(cliente?.nome ?? ''))}>{it.misure.addByVoice}</BigButton>
+          <BigButton icon="receipt-euro" disabled={!s.righe.length} onclick={makeQuote}>{it.preventivo.fromSheet}</BigButton>
+          <BigButton variant="secondary" icon="mic" onclick={() => assistantUi.start(it.misure.startPhrase(cliente?.nome ?? ''))}>{it.misure.addByVoice}</BigButton>
           <BigButton variant="secondary" icon="calculator" onclick={() => void glassOrder()}>{it.misure.glassOrder}</BigButton>
           <BigButton variant="secondary" icon="send">{it.misure.sendSupplier}</BigButton>
         </div>

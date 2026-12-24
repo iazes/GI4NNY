@@ -125,3 +125,9 @@ Why: "Settimana" does not fit a quarter of the width at the 18 px minimum and wr
 
 **D40 · Screens other than Oggi, the bot and the demo data load as separate chunks.**
 Why: initial JS had grown to 81 KB of 90. Now 56.6 KB: `App.svelte` loads each screen with `import()` and fetches them all while the phone is idle, the bot loads through `assistant/engine.ts` when the sheet opens (or at idle), and the demo JSON only in a browser. Navigation stays instant because the chunks are already there after the first seconds.
+
+**D41 · Voice input only through Android's on-device recognizer; otherwise the keyboard.**
+Why: `@capgo/capacitor-speech-recognition` 8.6 has `useOnDeviceRecognition` and `isOnDeviceRecognitionAvailable({language:'it-IT'})`, but no way to force the default recognizer offline. The default (Google) recognizer may send audio to a server, so when the phone has no on-device Italian model the mic says so and the keyboard stays. Allowing the online recognizer is a privacy choice for Nicola (CLAUDE.md: new host), not made here. On many phones the on-device model appears after downloading Italian in Settings › System › Languages › Speech (Google), to be checked on the father's phone.
+
+**D42 · Replies are read with Android's TTS engine and its installed Italian voice.**
+Why: `@capacitor-community/text-to-speech` 8.0 speaks with the system engine; no network voice is selected. The mic shows "speaking" while it reads and a tap on the mic stops it.

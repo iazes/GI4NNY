@@ -7,6 +7,7 @@ import { say } from './assistant/phrases.it';
 import { config } from './config/config.svelte';
 import { isNative } from './native/platform';
 import { speak, speechInput, stopSpeaking, type SpeechError } from './native/speech';
+import { tick as hapticTick } from './native/haptics';
 import { router } from './router.svelte';
 import { store } from './store/store.svelte';
 
@@ -31,6 +32,8 @@ class AssistantUi {
   turns = $state<Turn[]>([]);
   /** Set when "Correggi" puts a phrase back in the field, so the field can take focus. */
   focusInput = $state(0);
+  /** Shown once before Android asks for the microphone: why, and that audio stays on the phone. */
+  rationale = $state(false);
   private session: Session = {};
 
   private context(e: Engine) {
@@ -46,7 +49,8 @@ class AssistantUi {
   show() {
     this.open = true;
     void loadEngine();
-    if (isNative() && speechInput.available()) this.listen();
+    // On the phone the sheet opens already listening (TASKS M4).
+    if (isNative() && speechInput.available()) void this.listen();
   }
 
   toggle() {
@@ -74,7 +78,8 @@ class AssistantUi {
     this.session = session;
     this.turns.push({ id: ++seq, from: 'bot', reply, state: 'open' });
     this.trim();
-    if (config.value.assistant.speakReplies) speak(reply.text, config.value.assistant.speechRate);
+    if (this.mic === 'thinking') this.mic = 'idle';
+    void this.speakOut(reply.text);
     return reply.understood;
   }
 
@@ -96,7 +101,15 @@ class AssistantUi {
     turn.state = 'confirmed';
     turn.said = engine.savedText(turn.reply.confirm.draft, now);
     snack.show(turn.said, { label: say.see, run: () => this.go(out.route) });
-    if (config.value.assistant.speakReplies) speak(turn.said, config.value.assistant.speechRate);
+    void this.speakOut(turn.said);
+  }
+
+  /** Reads a reply aloud when the user wants it; the mic shows "speaking" meanwhile. */
+  private async speakOut(text: string) {
+    if (!config.value.assistant.speakReplies) return;
+    this.mic = 'speaking';
+    await speak(text, config.value.assistant.speechRate);
+    if (this.mic === 'speaking') this.mic = 'idle';
   }
 
   cancel(id: number) {
@@ -120,20 +133,31 @@ class AssistantUi {
     router.go(route);
   }
 
-  listen() {
+  async listen() {
     if (this.mic === 'listening') {
       speechInput.stop();
       return;
     }
+    stopSpeaking();
     if (!speechInput.available()) {
       this.mic = 'idle';
       snack.show(say.voiceUnavailable);
       this.focusInput += 1;
       return;
     }
-    stopSpeaking();
+    const perm = await speechInput.permission();
+    if (perm === 'prompt') {
+      this.rationale = true;
+      return;
+    }
+    if (perm === 'denied') {
+      snack.show(say.voiceDenied);
+      this.focusInput += 1;
+      return;
+    }
     this.mic = 'listening';
     this.transcript = '';
+    hapticTick();
     speechInput.start({
       onPartial: (t) => (this.transcript = t),
       onFinal: (t) => {
@@ -146,9 +170,27 @@ class AssistantUi {
         else if (e === 'unavailable') snack.show(say.voiceUnavailable);
       },
       onEnd: () => {
-        if (this.mic !== 'error') this.mic = 'idle';
+        hapticTick();
+        if (this.mic === 'listening' || this.mic === 'error') this.mic = this.mic === 'error' ? 'error' : 'idle';
       },
     });
+  }
+
+  /** "Va bene" on the microphone explanation: Android asks, then we listen. */
+  async allowMic() {
+    this.rationale = false;
+    const perm = await speechInput.requestPermission();
+    if (perm === 'granted') void this.listen();
+    else {
+      snack.show(say.voiceDenied);
+      this.focusInput += 1;
+    }
+  }
+
+  /** "Scrivo" on the microphone explanation. */
+  useKeyboard() {
+    this.rationale = false;
+    this.focusInput += 1;
   }
 }
 

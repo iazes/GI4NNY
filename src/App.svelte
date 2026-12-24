@@ -6,6 +6,7 @@
   import { config } from './lib/config/config.svelte';
   import { lock } from './lib/native/lock.svelte';
   import { isNative } from './lib/native/platform';
+  import { initSpeech } from './lib/native/speech';
   import { router, isTabRoot } from './lib/router.svelte';
   import { store } from './lib/store/store.svelte';
   import Assistente from './screens/Assistente.svelte';
@@ -81,6 +82,7 @@
     });
   });
   onMount(() => {
+    void initSpeech();
     const prefetch = () => {
       void loadEngine();
       Object.entries(loaders).forEach(([k, load]) => void load().then((m) => loaded.set(k, m.default)));

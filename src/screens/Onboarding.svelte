@@ -11,9 +11,46 @@
   import Field from '../ui/Field.svelte';
   import Icon from '../ui/Icon.svelte';
   import { examples } from '../lib/assistant/phrases.it';
+  import { loadEngine } from '../lib/assistant-ui.svelte';
+  import { initSpeech, speak, speechInput } from '../lib/native/speech';
+  import { store } from '../lib/store/store.svelte';
+  import MicButton, { type MicState } from '../ui/MicButton.svelte';
   import Segmented from '../ui/Segmented.svelte';
 
   const TOTAL = 4;
+
+  // Last step: try the voice once ("cosa ho oggi"), answered and read aloud (TASKS M4).
+  let voiceOk = $state(speechInput.available());
+  void initSpeech().then((ok) => (voiceOk = ok || speechInput.available()));
+  let tryMic = $state<MicState>('idle');
+  let heard = $state('');
+  let answer = $state('');
+  async function tryVoice() {
+    if (tryMic === 'listening') return speechInput.stop();
+    if ((await speechInput.permission()) !== 'granted' && (await speechInput.requestPermission()) !== 'granted') {
+      voiceOk = false;
+      return;
+    }
+    tryMic = 'listening';
+    heard = '';
+    speechInput.start({
+      onPartial: (t) => (heard = t),
+      onFinal: async (t) => {
+        heard = t;
+        tryMic = 'thinking';
+        const e = await loadEngine();
+        const ctx = e.makeContext(config.value, config.profile, store.dati, new Date());
+        answer = e.respond(t, ctx).reply.text;
+        tryMic = 'speaking';
+        await speak(answer, config.value.assistant.speechRate);
+        tryMic = 'idle';
+      },
+      onError: () => (tryMic = 'error'),
+      onEnd: () => {
+        if (tryMic === 'listening') tryMic = 'idle';
+      },
+    });
+  }
   let step = $state(1);
   let name = $state(config.value.user.name);
   let pin1 = $state('');
@@ -120,7 +157,18 @@
       <ul class="examples">
         {#each examples.help.slice(0, 4) as ex (ex)}<li>{ex}</li>{/each}
       </ul>
-      <p class="soon"><Icon name="mic" size={24} /> {it.onboarding.voiceSoon}</p>
+      {#if voiceOk}
+        <div class="try">
+          <MicButton size="inline" state={tryMic} onclick={() => void tryVoice()} />
+          <div>
+            <p class="try-title">{it.onboarding.voiceTry}</p>
+            <p class="muted">{heard || it.onboarding.voiceTryHint}</p>
+          </div>
+        </div>
+        {#if answer}<p class="answer" role="status">{answer}</p>{/if}
+      {:else}
+        <p class="soon"><Icon name="keyboard" size={24} /> {it.onboarding.voiceSoon}</p>
+      {/if}
     {/if}
   </div>
 
@@ -151,6 +199,9 @@
   .t-lilac { background: var(--tint-lilac); }
   h1 { font-size: var(--t-large); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
   h2 { font-size: var(--t-title); font-weight: 700; }
+  .try { display: flex; align-items: center; gap: var(--s3); }
+  .try-title { font-weight: 700; }
+  .answer { padding: var(--s3) var(--s4); border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--hairline); }
   .note, .soon { display: flex; align-items: center; gap: var(--s2); font-weight: 600; }
   .examples {
     list-style: none; margin: 0; padding: var(--s2) var(--s4); display: flex; flex-direction: column;

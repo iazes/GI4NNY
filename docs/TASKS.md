@@ -58,12 +58,12 @@ chunks (initial JS is 81 KB of 90).
 **Accept**: tests cover round-trip encrypt/decrypt, corrupted file recovery, migration v1→v2 fixture, 5 000-record load < 300 ms in Node; app restarts keep data on device (manual).
 
 ## M4 — Voice (on-device only)  ·  read: ARCHITECTURE §7, DESIGN.md §5 Assistente
-- [ ] Wire `src/lib/native/speech.ts` to `@capgo/capacitor-speech-recognition` on Android (it-IT, partial results, **offline recognizer only**: check the `.d.ts`; if offline cannot be forced, record it in DECISIONS and keep the keyboard as the default).
-- [ ] Native TTS (`@capacitor-community/text-to-speech`, it-IT, rate from config); stop on mic press.
-- [ ] Permission rationale screen, MicButton states (idle/listening/thinking/speaking/error), live transcript in the assistant sheet, haptics, keyboard always available.
-- [ ] `?mockstt=` query for Playwright (feeds a phrase into `speechInput`).
-- [ ] Onboarding last step: "prova a dire: cosa ho oggi" with the answer read aloud.
-- [ ] Mic tap opens the sheet already listening (`assistantUi.show()` starts `listen()` on native).
+- [x] Wire `src/lib/native/speech.ts` to `@capgo/capacitor-speech-recognition` on Android (it-IT, partial results, **offline recognizer only**: check the `.d.ts`; if offline cannot be forced, record it in DECISIONS and keep the keyboard as the default).
+- [x] Native TTS (`@capacitor-community/text-to-speech`, it-IT, rate from config); stop on mic press.
+- [x] Permission rationale screen, MicButton states (idle/listening/thinking/speaking/error), live transcript in the assistant sheet, haptics, keyboard always available.
+- [x] `?mockstt=` query for Playwright (feeds a phrase into `speechInput`).
+- [x] Onboarding last step: "prova a dire: cosa ho oggi" with the answer read aloud.
+- [x] Mic tap opens the sheet already listening (`assistantUi.show()` starts `listen()` on native).
 **Accept**: e2e with mock STT (phrase → bubble → confirm card); on device: "cosa ho domani" transcribed offline (airplane mode) and read back (manual, logged); mic tap → listening ≤ 300 ms (log timing).
 
 ## M5 — Local bot, complete  ·  read: ARCHITECTURE §6, SPEC §4.2, DESIGN.md §4 ConfirmCard

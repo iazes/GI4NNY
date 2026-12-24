@@ -89,4 +89,14 @@ test.describe('assistant (offline, on the phone)', () => {
     await expect(page.getByRole('log')).toContainText('Chiamo Giuseppe Esposito al +39 338 4445566?');
     await expect(page.getByRole('log').getByRole('button', { name: 'Chiama' })).toBeVisible();
   });
+
+  test('voice (mock recognizer): the phrase said becomes a bubble and a confirm card', async ({ page }) => {
+    await page.goto('/#/oggi?mockstt=nuovo%20cliente%20Lina%20Voce%203331112233');
+    await page.getByRole('button', { name: /Parla con GI4NNY/ }).click();
+    await page.getByRole('dialog').getByRole('button', { name: /Parla con GI4NNY/ }).click();
+    await expect(page.getByRole('log')).toContainText('nuovo cliente Lina Voce 3331112233');
+    const card = page.getByRole('region', { name: 'Ho capito così:' });
+    await expect(card).toContainText('Lina Voce');
+    await expect(card).toContainText('333 1112233');
+  });
 });

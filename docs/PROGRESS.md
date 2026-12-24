@@ -9,7 +9,7 @@ Updated by the agent at the end of every milestone. Newest log entry on top.
 | M1 Design system, shell | done | 20 screens on demo data, light and dark, screenshots checked by hand |
 | M2 Security, config, onboarding | done | Native parts (biometric, FLAG_SECURE, font scale) built in CI, not yet tried on a phone |
 | M3 Data layer | done | Encrypted store with daily copies; restart keeping data still to try on a phone |
-| M4 Voice (on-device) | todo | `speech.ts` interface ready, native recognizer is the TODO |
+| M4 Voice (on-device) | done (device check left) | On-device recognizer + TTS wired; airplane-mode test on a phone still to do |
 | M5 Local bot | partly done | Offline Italian bot with 13 intents, confirm card, fallback; writes in memory until M3 |
 | M6 Clienti, Agenda, Oggi | todo | |
 | M7 Misure, fornitore, preventivo, PDF | todo | |
@@ -22,6 +22,7 @@ Updated by the agent at the end of every milestone. Newest log entry on top.
 | M14 Listini fornitori | todo | Waiting for Q30 |
 
 ## Waiting on Nicola
+- On the test phone: Settings › System › Languages › Speech (Google): download Italian for offline use, then try the mic in airplane mode. If the father's phone has no on-device Italian, decide whether the online recognizer is acceptable (D41).
 - Ask the father OPEN-QUESTIONS Q23–Q32 (glass rules and the real profile thicknesses, surcharges and fixed prices, VAT in the ledger, categories, suppliers and price lists, invoice software). Best at home with a profile catalogue and the calculator: check 3 real windows against `#/vetri`.
 - Tell the father: supplier prices will come from price list files, the app stays offline (SPEC §4.13).
 - Ask the father for 10 phrases he would really say (OPEN-QUESTIONS Q20–Q22) and check them in the assistant: anything not understood goes into `assistant.vocabulary`.
@@ -59,6 +60,7 @@ Updated by the agent at the end of every milestone. Newest log entry on top.
 - Not verifiable here: glass and scroll-driven titles inside the Android WebView, speech on the phone (M4).
 
 ## Log
+- 2026-12-24 · M4 voice: on-device Android recognizer (it-IT, partial results, `useOnDeviceRecognition`), keyboard when the phone has none (D41); TTS with the installed Italian voice (D42); microphone explanation before Android asks; mic states listening/thinking/speaking; haptic tick; `?mockstt=` for e2e; onboarding last step lets him try "cosa ho oggi". Screens, bot and demo data load as chunks: initial JS 56.6 KB (D40). Device checks left: airplane mode, timing ≤ 300 ms.
 - 2026-12-24 · Interview needs (SPEC §1, §4.11–§4.13): glass sizes from the frame with every step (`calc/vetri.ts`, screen `#/vetri`), quote price per m² with surcharges and fixed items (`calc/prezzo.ts`), income and expenses by voice with DDT-then-invoice (`calc/conti.ts`, schema v2, screen `#/conti`), to-bring list per job (bot + job screen + Oggi), money per job. 7 new bot intents, 183 unit tests, 63 e2e. Initial JS 81.2 KB of 90 (D40). New milestones M12–M14; TASKS re-planned. Next: M4 voice, then M12 with the real profiles.
 - 2026-12-14 · M3 data layer: AES-GCM store file with atomic write, 3 daily copies and recovery, key in secure storage, migrations, 30-day purge of deleted records. Every change goes through `store.commit()` and is saved after 400 ms or when the app goes to the background. Bot writes are now kept. Tests: round-trip, tampering, damaged file recovery, v1→v2 fixture, 5 000 records under 300 ms, e2e reload keeps a new client. Also: fade under the floating tab bar. Next: M4 voice.
 - 2026-12-14 · Direction change by Nicola: no API keys or cloud AI, an offline Italian bot (Gianny), Apple-style design. Done in the commits before this entry.

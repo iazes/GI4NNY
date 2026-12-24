@@ -106,6 +106,15 @@
         {/if}
       {/each}
 
+      {#if assistantUi.rationale}
+        <div class="why" role="dialog" aria-labelledby="why-title">
+          <p id="why-title" class="lead"><Icon name="mic" size={22} /> {it.mic.whyTitle}</p>
+          <p>{it.mic.whyBody}</p>
+          <BigButton icon="mic" onclick={() => void assistantUi.allowMic()}>{it.mic.whyOk}</BigButton>
+          <BigButton variant="text" icon="keyboard" onclick={() => assistantUi.useKeyboard()}>{it.mic.whyKeyboard}</BigButton>
+        </div>
+      {/if}
+
       {#if assistantUi.mic === 'listening'}
         <p class="live">{assistantUi.transcript || it.mic.listening}</p>
       {/if}
@@ -126,13 +135,18 @@
       {#if assistantUi.input.trim()}
         <IconButton icon="send" label={it.mic.send} variant="ink" onclick={() => void assistantUi.send()} />
       {:else}
-        <MicButton size="inline" state={assistantUi.mic} onclick={() => assistantUi.listen()} />
+        <MicButton size="inline" state={assistantUi.mic} onclick={() => void assistantUi.listen()} />
       {/if}
     </div>
   </div>
 </Sheet>
 
 <style>
+  .why {
+    display: flex; flex-direction: column; gap: var(--s3);
+    padding: var(--s4); border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--hairline);
+  }
+  .why .lead { display: flex; align-items: center; gap: var(--s2); }
   .assistant { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--s3); }
   .head { flex: none; display: flex; align-items: center; gap: var(--s3); }
   .avatar {

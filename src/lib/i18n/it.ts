@@ -41,6 +41,10 @@ export const it = {
     keyboard: 'Scrivi invece',
     typePlaceholder: 'Scrivi qui cosa devo fare',
     send: 'Manda',
+    whyTitle: 'Mi serve il microfono',
+    whyBody: 'Così mi puoi parlare invece di scrivere. Quello che dici lo capisco qui sul telefono: non va su internet.',
+    whyOk: 'Va bene',
+    whyKeyboard: 'Scrivo',
   },
 
   states: {
@@ -372,7 +376,9 @@ export const it = {
     pinSaved: 'PIN salvato.',
     botTitle: (name: string) => `Ecco ${name}`,
     botBody: 'Ti aiuta con agenda, clienti, promemoria e misure. Lavora solo sul telefono, anche senza rete, e prima di scrivere qualcosa ti chiede conferma. Puoi dirgli per esempio:',
-    voiceSoon: 'Il microfono arriva presto. Intanto puoi scrivergli.',
+    voiceSoon: 'Su questo telefono il riconoscimento vocale senza internet non c\u2019è: puoi scrivergli.',
+    voiceTry: 'Prova a dire: cosa ho oggi',
+    voiceTryHint: 'Tocca il microfono e parla.',
     soon: 'Disponibile presto',
     demoData: 'Carica dati di prova',
     demoLoaded: 'Dati di prova caricati',

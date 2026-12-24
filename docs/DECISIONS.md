@@ -104,3 +104,24 @@ Why: a few thousand records at most; the 5 000-record load test passes with time
 
 **D33 · `@capacitor/filesystem` 8.1 added (listed in ARCHITECTURE §2).**
 Why: the store file lives in `Directory.Data/gi4nny/`, the app's private directory.
+
+**D34 · The father's own calculations become pure engines in `src/lib/calc/`, rules in config.**
+Why: glass sizes, price per m² and ledger totals are arithmetic he already does; written as small pure functions with his worked examples as tests, a wrong rule is one config value, not a code change. Values not confirmed yet are marked (profile "da verificare", prices `null`) and never guessed.
+
+**D35 · The glass result shows every step.**
+Why: he trusts his calculator; seeing "1.200 − 50 − 50 = 1.100" lets him check the app against it, and a wrong rule is visible at once.
+
+**D36 · Ledger amounts are stored as said (VAT included) and a DDT purchase is stored without an amount.**
+Why: he knows the amount only from the invoice, which arrives later; a movement with `inAttesaFattura` keeps the purchase from being forgotten. VAT handling waits for Q28.
+
+**D37 · Supplier prices come from imported price lists, not from reading supplier websites.**
+Why: the app makes no network calls (D19). Scraping sites breaks when they change and would send requests from the phone to new hosts; CLAUDE.md requires Nicola's decision for any new host.
+
+**D38 · Conti and Calcolo vetri are reached from Oggi (section "Strumenti"), not new tabs.**
+Why: five tabs already fill the floating bar at 18 px labels. Both are also one sentence away through the assistant.
+
+**D39 · Period filter on Conti uses chips, not a segmented control.**
+Why: "Settimana" does not fit a quarter of the width at the 18 px minimum and wrapped onto two lines.
+
+**D40 · Initial JS grew to 81 KB of 90 with the new screens; screens get lazy chunks before M7.**
+Why: the budget is kept for now, but the quote and PDF work would cross it. Route-level `import()` for the screens not on the first render is the planned fix.

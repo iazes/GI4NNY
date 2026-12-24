@@ -23,6 +23,15 @@ le rende configurabili.
 - [I] Età e dimestichezza: trattarlo come un utente esperto del suo mestiere ma non di app gestionali. Nessuna formazione: deve capire tutto al primo uso.
 - [I] Ambiente: laboratorio rumoroso, mani sporche, sole, furgone, casa del cliente.
 
+Dall'intervista del 19/12/2026 (Nicola con il papà, in macchina):
+- [V] La mattina perde tempo tra fatture e messaggi ai clienti, e arriva tardi al montaggio. Durante il giorno passano clienti in officina a chiedere.
+- [V] Va a prendere il materiale di persona per non aspettare le consegne.
+- [V] Sviluppo dei vetri: lo fa con la calcolatrice dagli spessori dei profili; un passaggio sbagliato = vetro ordinato sbagliato (§4.11).
+- [V] Preventivi: spesso **non li fa** per non perdere tempo, ma gli serve una prova scritta (un cliente non lo paga). Prezzo al metro quadro (taglio termico 400 €/m² IVA esclusa, materiale e posa) più sovrapprezzi, e le voci scritte una per una (infissi, cassonetti, motori, tapparelle, serratura, cancellate). Li manda su WhatsApp.
+- [V] Vuole sapere **in ogni momento** quanto ha incassato e speso (giorno, settimana, mese, anno), segnando entrate e uscite **a voce**, con la voce di spesa. Il 90% degli acquisti arriva prima con il DDT, la fattura dopo. Da gennaio 2027 (§4.12).
+- [V] Si dimentica gli attrezzi giusti (finestrino incastrato, piede di porco): lista "da portare" per lavoro (§4.5).
+- [V] Si serve da 2 ditte di profili e 1–3 di ferramenta; ha i prezzi in testa. Nicola gli ha parlato di prendere i prezzi dai siti dei fornitori (§4.13).
+
 ## 2. Il flusso di lavoro e dove interviene l'app
 
 | Fase | Oggi (problema) | Cosa fa GI4NNY | Livello |
@@ -38,6 +47,8 @@ le rende configurabili.
 | Posa | Indirizzo, misure, accessori da ricordare | Scheda del giorno con tutto, foto prima/dopo | L1 |
 | Documenti (DDT, fatture fornitori, ordini) | Carta sparsa | Foto o PDF condiviso → scrive lui numero e data (finché non lo fa il documento aspetta in "Da sistemare") → collegato al lavoro | L1 |
 | Certificazioni vetri | Portale lento e complicato | Richiesta guidata da DDT/fattura, archiviazione nel lavoro giusto, controllo corrispondenze (`docs/CERTIFICATES.md`) | L1 base, L2 automatica |
+| Sviluppo vetri | Calcolatrice, passaggi a memoria, rischio di ordinare il vetro sbagliato | "Vetri per finestra 120 per 145, due ante" → misure di ante e vetri con ogni passaggio (§4.11) | L1 |
+| Soldi | Per sapere come va deve ricostruire tutto a ritroso | Spese e incassi a voce, DDT poi fattura, totali al momento (§4.12) | L1 |
 | Chiusura e commercialista | Dati dettati al telefono | Riepilogo del lavoro/mese pronto da girare su WhatsApp | L2 |
 
 ## 3. Livelli e priorità
@@ -57,6 +68,10 @@ Valutazione: **Impatto** (tempo o errori tolti) × **Fattibilità** (difficoltà
 | Lavori con 4 stati e foto | Non sapere a che punto è ogni lavoro | Ogni giorno | A | A | 3 |
 | Certificazioni: archivio + richiesta via email/portale manuale assistito + controllo corrispondenze | Ricerca lunga, documenti persi | Alcune volte al mese | A | M | 3 |
 | Blocco con impronta, dati cifrati, backup cifrato | Telefono perso = dati clienti esposti o persi | Sempre | A | A | 1 |
+| Calcolo vetri dalle misure del telaio | Calcoli a mano, vetri sbagliati | Ogni lavoro | A | A | 1 |
+| Preventivo al m² dal cliente, PDF su WhatsApp | Preventivi non fatti, nessuna prova scritta | 10–15/mese | A | M | 2 |
+| Entrate e uscite a voce, totali al momento | Non sa come va senza rifare i conti | Ogni giorno | A | A | 2 |
+| Lista "da portare" per lavoro | Attrezzo dimenticato, viaggio in più | Ogni settimana | M | A | 2 |
 
 ### Livello 2 — Automazioni
 - Proposta automatica del lavoro a cui collegare un documento, dai dati scritti a mano (numero DDT, cliente).
@@ -92,7 +107,7 @@ niente in agenda." e il microfono.
 - Le frasi lasciate in "Da sistemare" si passano all'assistente con un tocco.
 - Ogni azione dell'assistente è anche raggiungibile con i tasti.
 
-Frasi che capisce oggi (test in `tests/unit/assistant-bot.test.ts`): "cosa ho oggi / domani / giovedì", "cerca/apri cliente Rossi", "chiama Rossi", "portami da Esposito", "preventivi in attesa", "lavori pronti senza data", "cosa c'è da sistemare", "certificati da chiedere", "nuovo cliente Mario Rossi 333…", "ricordami di … domani alle 9", "fissa un sopralluogo da Rossi giovedì alle 9", "aggiungi misura finestra 120 per 145 al cliente Rossi", "cosa sai fare".
+Frasi che capisce oggi (test in `tests/unit/assistant-bot.test.ts` e `assistant-interview.test.ts`): "cosa ho oggi / domani / giovedì", "cerca/apri cliente Rossi", "chiama Rossi", "portami da Esposito", "preventivi in attesa", "lavori pronti senza data", "cosa c'è da sistemare", "certificati da chiedere", "nuovo cliente Mario Rossi 333…", "ricordami di … domani alle 9", "fissa un sopralluogo da Rossi giovedì alle 9", "aggiungi misura finestra 120 per 145 al cliente Rossi", "cosa sai fare", "calcola i vetri per finestra 120 per 145, due ante", "ho pagato 85 euro di gasolio", "ieri ho speso 42,50 di viti e silicone in contanti per il lavoro Gallo", "ho preso i pannelli da Profili Emilia con il DDT 7731", "è arrivata la fattura di Profili Emilia, 340 euro", "Gallo mi ha dato 1.200 euro di acconto con bonifico", "quanto ho speso questo mese", "cosa aspetta la fattura", "da Gallo porta il piede di porco", "cosa devo portare domani".
 
 Esempi da coprire nelle milestone successive (alcuni già funzionano):
 - "Segna che domani alle nove vado da Esposito per le misure del portoncino." → evento sopralluogo + cliente cercato/creato.
@@ -115,6 +130,7 @@ Creazione anche importando un contatto della rubrica (L2, solo se non aggiunge p
 1. **Scheda misure**: righe con tipo prodotto (dal vocabolario del profilo), quantità, larghezza × altezza (mm interi), apertura, materiale/colore, vetro, accessori, note; foto opzionali.
 2. **Richiesta fornitore**: testo + PDF semplice dalla scheda, scelta del fornitore (lista in config), invio con WhatsApp/email, stato "in attesa prezzi" + promemoria.
 3. **Preventivo**: voci con prezzo materiale (dal fornitore), manodopera secondo la modalità configurata (`a corpo`, `a pezzo`, `a ora`, `percentuale sul materiale`, oppure manuale: default **manuale** finché non è chiaro come fa), sconto, IVA dalla lista configurata, totale. Importi in centesimi interi.
+   **Come lo fa lui (intervista 19/12/2026)**: infissi **al metro quadro** per tipo (`pricing.prezziMq`, taglio termico 400 €/m², materiale e posa compresi, IVA esclusa) + **sovrapprezzi** (`pricing.sovrapprezzi`: color legno e altri, al m², al pezzo o in percentuale) + **voci fisse** al pezzo (`pricing.vociFisse`: cassonetto, motore, tapparella, serratura, cancellata, smaltimento). Un prezzo ancora `null` non si inventa: l'app lo fa scrivere. Il preventivo si fa **dal cliente**, in un minuto, e parte su WhatsApp prima di andarsene. Motore: `src/lib/calc/prezzo.ts` (già fatto, con test).
 4. Stati: **da preparare → inviato → accettato / rifiutato**. Duplica. Accettato → "Creo il lavoro?".
 5. PDF: modello grafico di Nicola (`templates/preventivo/`), compilato in automatico, condiviso con WhatsApp. Numerazione configurabile (`AAAA-NNN` di default).
 L'app non decide le aliquote né le agevolazioni fiscali: offre la lista che ha impostato chi la configura.
@@ -124,6 +140,7 @@ Cliente, tipo di intervento, indirizzo di posa, misure (dalla scheda), materiali
 stato (**da iniziare / in lavorazione / pronto per la posa / completato**), data lavorazione, data posa,
 note, foto, documenti, certificazioni. Vista a 4 gruppi, una lista per gruppo (niente kanban trascinabile:
 troppo fine per le dita). Cambio stato con un tasto o a voce.
+**Da portare**: per ogni lavoro una lista di attrezzi e pezzi da portare la prossima volta ("da Gallo porta il piede di porco"). Si spunta con un tocco; in Oggi compare per gli appuntamenti e le pose del giorno. **Soldi del lavoro**: incassato, speso, quanto resta (da §4.12).
 
 ### 4.6 Agenda
 Tipi: sopralluogo, appuntamento, posa, consegna, richiamo cliente, scadenza, cosa da fare. Vista "lista
@@ -152,8 +169,29 @@ promemoria, moduli attivi, colori, dimensione testo, modello PDF, parole che l'a
 procedura guidata in 4 passi (nome · mestiere · blocco impronta · presentazione dell'assistente). Nessuna chiave. Esporta/importa
 la configurazione come file.
 
+### 4.11 Calcolo vetri (sviluppo)
+Dalle misure esterne del telaio alle misure di ante e vetri, come la fa il papà con la calcolatrice:
+- **Larghezza**: luce interna = larghezza − spessore telaio × 2 → ante = luce + battuta (12 mm) − aria centrale (7 mm per ogni giunta), diviso per il numero di ante → vetro = anta − spessore anta × 2 − aria del vetro (10 mm).
+- **Altezza**: luce interna = altezza − traverso sopra − traverso sotto (diversi) → anta = luce + battuta (12 mm) → vetro = anta − anta sopra − anta sotto − aria del vetro (10 mm).
+- Regole e spessori per profilo in `config.glassCalc` (si cambiano senza toccare il codice). Il profilo di esempio è segnato "da verificare" e l'app lo dice in giallo finché non ci sono gli spessori veri.
+- Schermata con il risultato grande e **ogni passaggio** scritto ("1.200 − 50 − 50 = 1.100"), tasto "Copia per il vetraio". A voce risponde subito (è un calcolo, non scrive niente).
+- Da confermare con il papà: OPEN-QUESTIONS Q23–Q26. Motore: `src/lib/calc/vetri.ts` (test con il conto fatto a mano).
+
+### 4.12 Conti (entrate e uscite)
+- Si segnano **a voce**: "ho pagato 85 euro di gasolio", "Rossi mi ha dato 1.200 con bonifico". Scheda di conferma come sempre.
+- **Voci** in config (`ledger.vociUscita`, `ledger.vociEntrata`), parole che le riconoscono in `ledger.alias` (gasolio → Carburante, viti → Ferramenta…).
+- **DDT prima, fattura dopo**: "ho preso i pannelli da Profili Emilia con il DDT 7731" segna l'acquisto **senza importo**, in "Aspettano la fattura". "È arrivata la fattura di Profili Emilia, 340 euro" mette l'importo su quell'acquisto.
+- Schermata **Conti**: incassato, speso, quanto resta per oggi / settimana / mese / anno, per voce, elenco; sotto, gli acquisti che aspettano la fattura. In Oggi una riga "Conti" con quanto resta questo mese. In ogni lavoro quanto ha reso.
+- Importi salvati come li dice (IVA compresa) finché non si decide diversamente (Q28). Partenza da gennaio 2027 (`ledger.startDate`).
+- **Non è contabilità**: niente fatture elettroniche, niente IVA da versare. A fine mese esporta per il commercialista (M13).
+
+### 4.13 Listini dei fornitori
+- L'app resta **senza rete** (D19). I prezzi dei fornitori entrano **importando il listino** (PDF/Excel/CSV scaricato da Nicola o dal papà) o scrivendoli in config. Nessuna lettura automatica dei siti (fragile, e i dati uscirebbero dal telefono): se un giorno servisse, è una decisione da prendere con Nicola (CLAUDE.md, nuovo host).
+- Servono: nomi dei fornitori e se danno listini scaricabili (Q30).
+
 ## 5. Non obiettivi
-- Non è un gestionale aziendale, né un software di fatturazione elettronica (le fatture restano al commercialista).
+- Non è un gestionale aziendale, né un software di fatturazione elettronica (le fatture restano al commercialista). I Conti (§4.12) sono un controllo per lui, non la contabilità.
+- Niente collegamento alla banca: le entrate e le uscite le dice lui.
 - Nessun server, nessun account, nessuna sincronizzazione multi-dispositivo nella prima versione.
 - Nessun grafico o statistica nella home.
 - Niente iOS per ora (il codice non deve impedirlo, ma non si testa).

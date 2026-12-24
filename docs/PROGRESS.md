@@ -17,8 +17,13 @@ Updated by the agent at the end of every milestone. Newest log entry on top.
 | M9 Certificazioni (L1) | todo | |
 | M10 Android assistant integration | todo | |
 | M11 Commercialista, backup, polish, release | todo | |
+| M12 Calcolo vetri | partly done | Engine, bot, screen; waiting for Q23–Q26 and the real profiles |
+| M13 Conti | partly done | Voice entries, DDT then invoice, totals, screen; edit/export left; live from Jan 2027 |
+| M14 Listini fornitori | todo | Waiting for Q30 |
 
 ## Waiting on Nicola
+- Ask the father OPEN-QUESTIONS Q23–Q32 (glass rules and the real profile thicknesses, surcharges and fixed prices, VAT in the ledger, categories, suppliers and price lists, invoice software). Best at home with a profile catalogue and the calculator: check 3 real windows against `#/vetri`.
+- Tell the father: supplier prices will come from price list files, the app stays offline (SPEC §4.13).
 - Ask the father for 10 phrases he would really say (OPEN-QUESTIONS Q20–Q22) and check them in the assistant: anything not understood goes into `assistant.vocabulary`.
 - Look at the new design on the screenshots (CI artifact `screens`) and say what to change (rules go to DESIGN.md §10).
 - OPEN-QUESTIONS Q1–Q3 for Cristal Sud (needed at M9).
@@ -54,6 +59,7 @@ Updated by the agent at the end of every milestone. Newest log entry on top.
 - Not verifiable here: glass and scroll-driven titles inside the Android WebView, speech on the phone (M4).
 
 ## Log
+- 2026-12-24 · Interview needs (SPEC §1, §4.11–§4.13): glass sizes from the frame with every step (`calc/vetri.ts`, screen `#/vetri`), quote price per m² with surcharges and fixed items (`calc/prezzo.ts`), income and expenses by voice with DDT-then-invoice (`calc/conti.ts`, schema v2, screen `#/conti`), to-bring list per job (bot + job screen + Oggi), money per job. 7 new bot intents, 183 unit tests, 63 e2e. Initial JS 81.2 KB of 90 (D40). New milestones M12–M14; TASKS re-planned. Next: M4 voice, then M12 with the real profiles.
 - 2026-12-14 · M3 data layer: AES-GCM store file with atomic write, 3 daily copies and recovery, key in secure storage, migrations, 30-day purge of deleted records. Every change goes through `store.commit()` and is saved after 400 ms or when the app goes to the background. Bot writes are now kept. Tests: round-trip, tampering, damaged file recovery, v1→v2 fixture, 5 000 records under 300 ms, e2e reload keeps a new client. Also: fade under the floating tab bar. Next: M4 voice.
 - 2026-12-14 · Direction change by Nicola: no API keys or cloud AI, an offline Italian bot (Gianny), Apple-style design. Done in the commits before this entry.
 - 2026-12-14 · Change of direction from Nicola: no API keys, a local bot, Apple-style design, all in Italian. Removed every cloud AI piece (key step, settings, config, CSP host, tests). Built "Gianny", an on-device rule-based Italian assistant (numbers and dates in words, 13 intents, vocabulary in config, confirm card for every write, fallback chips) wired into the assistant sheet. Redesigned tokens, components and every screen (glass only on the floating layer). Documents are now entered by hand. Docs and decisions D19–D27 updated. Next: Session B (M3 data layer, M4 on-device voice, M5 bot completion).

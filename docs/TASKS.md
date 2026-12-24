@@ -11,6 +11,12 @@ Session plan (the kickoff prompt says which range to run):
 - **Session D**: M8 → M9 (lavori, archive, certificates base).
 - **Session E**: M10 → M11 (Android assistant integration, commercialista, backup, polish, release).
 
+**Re-planned 2026-12-24 after the interview with the father (SPEC §1, §4.11–§4.13).** The engines, the bot
+intents and first screens for glass sizes, ledger and to-bring list are done (PROGRESS log). Priority order
+for what is left: **M4 voice → M12 vetri (with the real profiles) → M7 preventivo al m² → M13 conti (live
+from January 2027) → M6 → M8 → M14 listini → M9 → M10 → M11.** Before M7: split screens into lazy
+chunks (initial JS is 81 KB of 90).
+
 ---
 
 ## M0 — Scaffold, tooling, CI  ·  read: ARCHITECTURE §2 §3 §12 §14, SECURITY §Signing
@@ -81,6 +87,8 @@ Already done on 2026-12-14 (before M3): normalization, numbers, dates, vocabular
 - [ ] SchedaMisure screen (MeasureField with big digits, unit shown, voice per row), photos per row.
 - [ ] Richiesta fornitore: text + simple PDF, send via WhatsApp/email intent, state + reminder.
 - [ ] Preventivo: voci, manodopera modes (config), sconto, IVA list, totals (cents), stati, duplica, numero progressivo, "Crea lavoro" on accept.
+- [x] Price engine as the father does it: per m² by type + surcharges + fixed items, prices `null` = typed by hand (`src/lib/calc/prezzo.ts`, tests).
+- [ ] Quote at the client's in one minute: rows from the measure sheet priced per m² (`pricing`), fixed items (cassonetti, motori, tapparelle…) added with a tap, missing prices asked inline, PDF shared on WhatsApp before leaving. Voice: "preventivo per Rossi: sei finestre taglio termico come la scheda, sei cassonetti, sei motori".
 - [ ] PDF engine lazy chunk + placeholder template + `#/dev/pdf` tuning page; share PDF.
 - [ ] Assistant intents for the module ("misure" already exists); phrase set extended (+10).
 **Accept**: unit tests for totals/rounding (VAT on discounted total, cents rounding half-up), PDF generated in e2e (non-empty, correct number of pages for 30 rows); initial JS budget unchanged (PDF is lazy); first APK handed to Nicola for the father → write "Livello 1 consegnato" in PROGRESS.md.
@@ -88,6 +96,7 @@ Already done on 2026-12-14 (before M3): normalization, numbers, dates, vocabular
 ## M8 — Lavori and Archivio  ·  read: SPEC §4.5 §4.7, ARCHITECTURE §8 (ShareIn) §4
 - [ ] Lavori grouped by the 4 states, detail with photos/docs/measures/quote, state change by tap or voice.
 - [ ] Archivio: camera, gallery, `ShareInPlugin` ("Condividi con GI4NNY" for PDF/images), search by number/client/supplier/text.
+- [x] To-bring list per job (bot "da Gallo porta il piede di porco", tick on the job screen, shown in Oggi) and money per job (from M13 data).
 - [ ] Manual document entry (D21): photo/PDF attached, tipo/numero/data/fornitore typed (the `Documento` screen already has number and date) → `match.ts` proposes lavoro/cliente from the typed numbers → confirm. Unfinished documents stay in "Da sistemare".
 **Accept**: share a PDF from Files/WhatsApp into the app on device (manual); match unit tests; nothing linked without confirmation.
 
@@ -110,3 +119,28 @@ Already done on 2026-12-14 (before M3): normalization, numbers, dates, vocabular
 - [ ] Full pass: `impeccable polish` + `harden`, `review-animations`, `remove-animations`, `interrupt-ui`, `fix-layout-shift`, `no-ai-slop` Detect on all strings, `break-ui` on every list screen.
 - [ ] Tag `v1.0.0` → Release with signed APK. README "Come installare sul telefono" verified.
 **Accept**: restore from backup reproduces all data and files; release APK ≤ 8 MB; PROGRESS.md has the manual device checklist all ✓.
+
+## M12 — Calcolo vetri, with the real profiles  ·  read: SPEC §4.11, `src/lib/calc/vetri.ts`
+Done on 2026-12-24: engine with steps, config `glassCalc`, bot intent, screen `#/vetri`, warning for placeholder profiles.
+- [ ] Answers to OPEN-QUESTIONS Q23–Q26 written in config and tests (division by sashes, glass gap total or per side, same rules for every profile, real thicknesses of his profiles).
+- [ ] Settings → "Profili": add/edit a profile's thicknesses on screen (writes `glassCalc.profili`), remove the example one.
+- [ ] From a measure sheet row: "Calcola vetri" for every row → one order text for the glazier (WhatsApp), quantities summed by size.
+- [ ] Sliding and fixed windows if he uses different rules for them (ask first).
+**Accept**: the father checks 3 real windows against his calculator and the numbers match (log in PROGRESS); tests carry those 3 cases.
+
+## M13 — Conti, live from January 2027  ·  read: SPEC §4.12, `src/lib/calc/conti.ts`
+Done on 2026-12-24: model `Movimento` (schema v2), voice intents (spesa, incasso, DDT then fattura, totals), screen `#/conti`, row in Oggi, money per job.
+- [ ] Edit and delete a movement on screen (delete = soft delete with "Annulla" in the snackbar).
+- [ ] Write a movement by hand too (amount, voce from the list, date), for when he cannot talk.
+- [ ] Answers to Q27–Q29 (VAT shown apart or not, categories, payment methods, money still to collect from accepted quotes).
+- [ ] "Da incassare": accepted quotes minus income linked to their job.
+- [ ] Month export for the commercialista (CSV + PDF, lazy) shared on WhatsApp/email.
+- [ ] Optional reminder at 19:00 "Hai spese da segnare?" (config, off by default).
+**Accept**: a week of real use by the father with no lost movement (log); export opens in Excel/Sheets.
+
+## M14 — Listini dei fornitori (offline)  ·  read: SPEC §4.13
+- [ ] Answer to Q30 (which suppliers, which file formats).
+- [ ] Import a price list file (CSV/XLSX first; PDF only if the supplier has no other format) into a local table `listini` (schema bump + migration).
+- [ ] Price lookup in the quote: by code or by words, with the date of the price list shown.
+**Accept**: one real supplier list imported and used in a quote; no network call (CSP unchanged).
+

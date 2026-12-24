@@ -63,14 +63,15 @@ src/
     config/      types.ts · defaults.ts · load.ts (profile + overrides + validate) · validate.ts
     store/       models.ts · store.svelte.ts (runes) · queries.ts · migrations.ts · ids.ts
     persist/     adapter.ts (interface) · encrypted-file.ts (native) · indexeddb.ts (web dev) · memory.ts (tests) · crypto.ts · backup.ts
-    assistant/   text.ts (normalize, numbers) · when.ts (dates, times) · vocabulary.ts · clients.ts · bot.ts (intents → reply) · actions.ts (writes on Conferma) · phrases.it.ts · context.ts
+    assistant/   text.ts (normalize, numbers) · when.ts (dates, times) · vocabulary.ts · clients.ts · bot.ts (intents → reply) · bot-extra.ts (vetri, spesa, incasso, fattura, conti, da portare) · actions.ts (writes on Conferma) · phrases.it.ts · context.ts
     voice/       stt.ts · tts.ts (web fallback: Web Speech API for dev only)
     native/      lock.ts · secure.ts · intents.ts (tel/wa/maps/calendar/mailto) · notify.ts · share.ts · share-in.ts · launch.ts · portal.ts · haptics.ts
     rules/       reminders.ts (preventivi in attesa, lavori senza posa, richiami) · briefing.ts
     pdf/         engine.ts (dynamic import) · layout.ts (types) · supplier-request.ts · quote.ts · summary.ts
     docs/        match.ts (DDT/fattura ↔ lavoro ↔ certificato, from fields typed by hand)
+    calc/        vetri.ts (glass sizes from the frame, step by step) · prezzo.ts (price per m², surcharges, fixed items, totals) · conti.ts (income/expense totals per period, pending invoices, per job)
   ui/            BigButton · IconButton · MicButton · Card · Row · Sheet · ConfirmCard · Snackbar · Field · NumberField · MeasureField · StatusChip · EmptyState · TopBar · TabBar · Icon (inlined SVG map)
-  screens/       Lock · Onboarding · Oggi · Assistente · Clienti · Cliente · Lavori · Lavoro · Preventivo · SchedaMisure · Agenda · Archivio · Documento · Certificazioni · Impostazioni · DaSistemare
+  screens/       Lock · Onboarding · Oggi · Assistente · Clienti · Cliente · Lavori · Lavoro · Preventivo · SchedaMisure · Agenda · Archivio · Documento · Certificazioni · Impostazioni · DaSistemare · Vetri · Conti
 config/
   gi4nny.config.example.json   profiles/infissi.json   profiles/generico.json
   local/ (gitignored: the real config of a user, never committed)
@@ -97,7 +98,8 @@ RigaMisura   { prodotto (vocab key), quantita, larghezzaMm, altezzaMm, apertura?
 RichiestaFornitore { schedaId, fornitoreId, inviataIl?, canale: 'whatsapp'|'email'|'altro', stato: 'bozza'|'inviata'|'risposta_ricevuta', risposta?: {importoCents?, allegati: FileRef[], note?} }
 Preventivo   { numero, clienteId, schedaId?, voci: Voce[], manodopera: {modalita, valore}, scontoCents, ivaBp, stato: 'da_preparare'|'inviato'|'accettato'|'rifiutato', inviatoIl?, validoFinoA?, note?, pdf?: FileRef }
 Voce         { descrizione, quantita, prezzoUnitarioCents, rigaMisuraId? }
-Lavoro       { titolo, clienteId, preventivoId?, tipo, indirizzoPosa?, stato: 'da_iniziare'|'in_lavorazione'|'pronto_posa'|'completato', dataLavorazione?, dataPosa?, materiali: string[], note?, foto: FileRef[] }
+Lavoro       { titolo, clienteId, preventivoId?, tipo, indirizzoPosa?, stato: 'da_iniziare'|'in_lavorazione'|'pronto_posa'|'completato', dataLavorazione?, dataPosa?, materiali: string[], note?, foto: FileRef[], daPortare?: {id, testo, fatto}[] }
+Movimento    { tipo: 'entrata'|'uscita', data, importoCents? (missing = waits for the invoice), voce, descrizione?, clienteId?, lavoroId?, fornitore?, metodo?, documento?: {tipo: 'ddt'|'fattura'|'scontrino'|'ricevuta', numero?, data?}, inAttesaFattura?, trascrizione? }   // schema v2
 Documento    { tipo: 'preventivo'|'fattura'|'ddt'|'ordine'|'scheda_tecnica'|'certificazione'|'doc_cliente'|'foto'|'altro', file: FileRef, numero?, data?, fornitoreId?, clienteId?, lavoroId?, verificato: boolean }  // numero/data typed by hand
 Certificazione { ddtNumero?, fatturaNumero?, ordineNumero?, documentoId?, lavoroId?, stato: 'da_richiedere'|'richiesta'|'ricevuta'|'verificata'|'non_trovata'|'discordante', dettagli?: {misure?, composizione?, codiceProdotto?}, log: {quando, cosa, esito}[] }
 DaSistemare  { testo, quando, motivo: 'offline'|'non_capito'|'errore' }
@@ -106,7 +108,7 @@ FileRef      { path (relative to app data dir), mime, bytes, sha256 }
 ```
 
 Indexes are plain `Map`s rebuilt on load (data volume: thousands of records at most). Search: normalized
-(lowercase, no accents) substring + token match over a precomputed `searchText` per entity.
+(lowercase, no accents) substring + token match, computed on the fly (D32).
 
 ### Persistence (`src/lib/persist/`)
 - One JSON document `{schemaVersion, data}` → encrypted with **AES-GCM 256** (WebCrypto), random 96-bit IV per write, AAD = `"gi4nny:v" + schemaVersion`.

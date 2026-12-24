@@ -6,6 +6,12 @@ import { fold } from './text';
 /** Everything the assistant understands. The order is the priority when a phrase matches two. */
 export const INTENTS = [
   'aiuto',
+  'vetri',
+  'daPortare',
+  'conti',
+  'fatturaArrivata',
+  'incasso',
+  'spesa',
   'nuovoCliente',
   'promemoria',
   'misura',

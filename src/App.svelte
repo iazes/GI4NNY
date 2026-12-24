@@ -24,6 +24,8 @@
   import Oggi from './screens/Oggi.svelte';
   import Preventivo from './screens/Preventivo.svelte';
   import SchedaMisure from './screens/SchedaMisure.svelte';
+  import Conti from './screens/Conti.svelte';
+  import Vetri from './screens/Vetri.svelte';
   import Icon from './ui/Icon.svelte';
   import MicButton from './ui/MicButton.svelte';
   import Snackbar from './ui/Snackbar.svelte';
@@ -61,6 +63,7 @@
     oggi: Oggi, clienti: Clienti, lavori: Lavori, agenda: Agenda, archivio: Archivio,
     preventivi: Preventivo, misure: SchedaMisure, documenti: Documento,
     certificazioni: Certificazioni, impostazioni: Impostazioni, 'da-sistemare': DaSistemare,
+    vetri: Vetri, conti: Conti,
   };
   // Each screen starts at the top. The main element is the one scroll container (large titles collapse in it).
   let main: HTMLElement | undefined = $state();

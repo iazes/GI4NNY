@@ -6,6 +6,8 @@
   import {
     certificazioniDaRichiedere, clienteById, daFare, eventiDelGiorno, live, lavoriProntiSenzaData, nomeCliente, preventiviInAttesa,
   } from '../lib/store/queries';
+  import { riepilogo } from '../lib/calc/conti';
+  import { formatCents } from '../lib/format/money';
   import { router } from '../lib/router.svelte';
   import { store } from '../lib/store/store.svelte';
   import Card from '../ui/Card.svelte';
@@ -46,6 +48,15 @@
     { label: it.oggi.tileReady, icon: 'truck', tone: 'green', n: pronti.length, href: '#/lavori', sub: pronti.length ? it.oggi.withoutDate : it.oggi.allPlanned },
   ]);
   const user = $derived(config.value.user.callMe || config.value.user.name);
+  const mese = $derived(riepilogo(d.movimenti, 'mese', now));
+  // Things to bring for today's appointments and today's fitting (SPEC §4.5).
+  const today = now.toDateString();
+  const bring = $derived.by(() => {
+    const ids = new Set(appuntamenti.map((e) => e.clienteId).filter(Boolean));
+    return live(d.lavori)
+      .filter((l) => l.stato !== 'completato' && (ids.has(l.clienteId) || (l.dataPosa && new Date(l.dataPosa).toDateString() === today)))
+      .flatMap((l) => (l.daPortare ?? []).filter((x) => !x.fatto).map((x) => ({ ...x, lavoro: l })));
+  });
 </script>
 
 <TopBar title={formatDayLong(now)} eyebrow={it.oggi.greeting(user)}>
@@ -70,6 +81,17 @@
               <span class="tile-sub" class:alert={t.alert}>{t.sub}</span>
             </a>
           {/each}
+        </section>
+      {/if}
+
+      {#if bring.length}
+        <section class="section">
+          <h2>{it.oggi.bringTitle}</h2>
+          <Card flush>
+            {#each bring as b (b.id)}
+              <Row title={b.testo} subtitle={b.lavoro.titolo} icon="backpack" tone="amber" href="#/lavori/{b.lavoro.id}" chevron />
+            {/each}
+          </Card>
         </section>
       {/if}
 
@@ -139,6 +161,13 @@
           </Card>
         </section>
       {/if}
+      <section class="section">
+        <h2>{it.oggi.tools}</h2>
+        <Card flush>
+          <Row title={it.oggi.glassTool} subtitle={it.oggi.glassToolSub} icon="calculator" tone="blue" href="#/vetri" chevron />
+          <Row title={it.oggi.ledgerTool} subtitle={it.oggi.ledgerToolSub(formatCents(mese.saldoCents))} icon="wallet" tone="green" href="#/conti" chevron />
+        </Card>
+      </section>
     </StateGate>
   </div>
 </div>

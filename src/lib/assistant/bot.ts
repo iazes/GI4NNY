@@ -8,7 +8,9 @@ import type { Cliente, Dati, TipoEvento } from '../store/models';
 import {
   certificazioniDaRichiedere, clienteById, daFare, eventiDelGiorno, lavoriProntiSenzaData, live, nomeCliente, preventiviInAttesa,
 } from '../store/queries';
+import type { GlassCalcConfig, LedgerConfig } from '../config/types';
 import type { Draft } from './actions';
+import { bring, fattura, glass, income, ledgerRead, spend } from './bot-extra';
 import { clienteInPhrase, findClienti } from './clients';
 import { atHour, examples, fieldLabel, say, words } from './phrases.it';
 import { capitalize, findPhrase, fold, titleCase, tokenize, type Token } from './text';
@@ -25,6 +27,10 @@ export interface BotContext {
   lengthInput: string[];
   /** Event type labels of the profile ("posa" -> "Posa"). */
   eventLabels: Record<string, string>;
+  /** Glass rules and profiles (config.glassCalc). */
+  glass: GlassCalcConfig;
+  /** Categories and spoken aliases for income and expenses (config.ledger). */
+  ledger: LedgerConfig;
 }
 
 export interface ReplyItem {
@@ -68,6 +74,9 @@ export const openLabel = {
   fix: 'Apri Da sistemare',
   certs: 'Apri i certificati',
   sheet: 'Apri la scheda misure',
+  ledger: 'Apri i conti',
+  glass: 'Apri il calcolo',
+  job: 'Apri il lavoro',
   call: 'Chiama',
   maps: 'Apri Maps',
   todo: 'Da fare',
@@ -131,7 +140,7 @@ export function findDims(tokens: Token[], lengthInput: string[]): { w: number; h
   return null;
 }
 
-interface Hit {
+export interface Hit {
   intent: IntentName;
   start: number;
   length: number;
@@ -164,14 +173,14 @@ function detect(tokens: Token[], ctx: BotContext): Hit | null {
   return null;
 }
 
-const range = (start: number, length: number) => new Set(Array.from({ length }, (_, i) => start + i));
+export const range = (start: number, length: number) => new Set(Array.from({ length }, (_, i) => start + i));
 
 /** Indexes of the words left once trigger, date, measures and filler words are taken out. */
-function leftover(tokens: Token[], used: Set<number>, ctx: BotContext): number[] {
+export function leftover(tokens: Token[], used: Set<number>, ctx: BotContext): number[] {
   return tokens.map((_, i) => i).filter((i) => !used.has(i) && !ctx.vocab.stopWords.has(tokens[i]!.norm));
 }
 
-interface Resolved {
+export interface Resolved {
   cliente?: Cliente;
   many?: Cliente[];
   /** The words used as the name, as said. */
@@ -181,7 +190,7 @@ interface Resolved {
 }
 
 /** Finds the client in the leftover words: all of them as a name first, then word by word. */
-function resolveClient(tokens: Token[], idx: number[], d: Dati): Resolved {
+export function resolveClient(tokens: Token[], idx: number[], d: Dati): Resolved {
   const said = idx.map((i) => tokens[i]!.raw).join(' ');
   if (!idx.length) return { said, at: [] };
   const all = findClienti(d, idx.map((i) => tokens[i]!.norm).join(' '));
@@ -213,7 +222,7 @@ function rebuild(tokens: Token[], at: number[], name: string): string {
   return capitalize(out.join(' '));
 }
 
-function whichClient(tokens: Token[], r: Resolved, intent: IntentName): Reply {
+export function whichClient(tokens: Token[], r: Resolved, intent: IntentName): Reply {
   const many = r.many!.slice(0, 5);
   return {
     text: say.whichClient(r.many!.length),
@@ -588,6 +597,18 @@ export function respond(text: string, ctx: BotContext, session: Session = {}): {
     }
     case 'misura':
       return { reply: measure(tokens, hit, ctx, text), session: {} };
+    case 'vetri':
+      return { reply: glass(tokens, hit, ctx), session: {} };
+    case 'conti':
+      return { reply: ledgerRead(tokens, ctx), session: {} };
+    case 'spesa':
+      return { reply: spend(tokens, hit, ctx, text), session: {} };
+    case 'incasso':
+      return { reply: income(tokens, hit, ctx, text), session: {} };
+    case 'fatturaArrivata':
+      return { reply: fattura(tokens, hit, ctx, text), session: {} };
+    case 'daPortare':
+      return { reply: bring(tokens, hit, ctx), session: {} };
   }
 }
 
@@ -606,5 +627,11 @@ export function savedText(draft: Draft, now: Date): string {
     }
     case 'misura':
       return say.savedMeasure(draft.schedaTitolo);
+    case 'movimento':
+      return draft.inAttesaFattura ? say.savedWaiting : draft.tipo === 'entrata' ? say.savedIncome : say.savedExpense;
+    case 'fattura':
+      return say.savedInvoice;
+    case 'daPortare':
+      return say.savedBring(draft.testo, draft.lavoroTitolo);
   }
 }

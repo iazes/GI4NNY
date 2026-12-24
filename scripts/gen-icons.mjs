@@ -13,7 +13,7 @@ const LUCIDE = [
   'receipt-euro', 'package', 'truck', 'loader-circle', 'circle-check', 'circle', 'file-text', 'file-check',
   'file-plus', 'share-2', 'volume-2', 'keyboard', 'info', 'user', 'triangle-exclamation-point', 'list-checks',
   'hourglass', 'circle-x', 'stamp', 'download', 'mail', 'file-question-mark', 'repeat', 'eye', 'eye-off',
-  'audio-lines', 'message-circle',
+  'audio-lines', 'message-circle', 'calculator', 'wallet', 'backpack', 'arrow-down-left', 'arrow-up-right', 'copy',
 ];
 const SIMPLE = ['whatsapp', 'googlemaps'];
 

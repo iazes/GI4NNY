@@ -17,7 +17,46 @@ export const say = {
   empty: 'Non ho sentito niente. Riprova.',
 
   help: (name: string) =>
-    `Sono ${name}. Ti leggo l’agenda, cerco i clienti, li chiamo, ti porto da loro e segno clienti, promemoria, appuntamenti e misure. Prima di scrivere qualcosa ti chiedo sempre conferma.`,
+    `Sono ${name}. Ti leggo l’agenda, cerco i clienti, li chiamo e ti porto da loro. Segno clienti, promemoria, appuntamenti, misure, spese e incassi, ti calcolo i vetri e ti ricordo cosa portare. Prima di scrivere qualcosa ti chiedo sempre conferma.`,
+
+  // glass
+  glass: (vetro: string, anta: string, ante: number) =>
+    ante === 1 ? `Il vetro viene ${vetro}. L’anta ${anta}.` : `Ogni vetro viene ${vetro}. Ogni anta ${anta}.`,
+  glassCheck: 'Attenzione: gli spessori del profilo sono di esempio, vanno controllati nelle impostazioni.',
+  glassNoSize: 'Dimmi le misure del telaio, per esempio: vetri per finestra 120 per 145, due ante.',
+  glassError: {
+    misure: 'Queste misure non tornano. Ridimmele, per esempio 120 per 145.',
+    ante: 'Quante ante? Da una a sei.',
+    troppoPiccolo: 'Con queste misure il vetro non ci sta. Controlla le misure o il profilo.',
+  },
+
+  // money
+  ledger: (period: string, inn: string, out: string, rest: string) => `${period} hai incassato ${inn} e speso ${out}. Restano ${rest}.`,
+  ledgerMinus: (period: string, inn: string, out: string, rest: string) => `${period} hai incassato ${inn} e speso ${out}. Sei sotto di ${rest}.`,
+  ledgerEmpty: (period: string) => `${period} non hai segnato né spese né incassi.`,
+  ledgerWaiting: (k: number) => (k === 1 ? 'Una spesa aspetta ancora la fattura.' : `${k} spese aspettano ancora la fattura.`),
+  waitingNone: 'Nessuna spesa aspetta la fattura.',
+  waitingSome: (k: number, first: string) =>
+    k === 1 ? `Una spesa aspetta la fattura: ${first}.` : `${k} spese aspettano la fattura. La più vecchia: ${first}.`,
+  askExpense: 'Segno questa spesa?',
+  askIncome: 'Segno questo incasso?',
+  askWaiting: 'Segno l’acquisto? L’importo lo metti quando arriva la fattura.',
+  askInvoice: 'Metto l’importo della fattura su questo acquisto?',
+  noAmount: 'Quanto? Dimmi la cifra, per esempio 85 euro.',
+  noIncomeAmount: 'Quanto ti ha dato? Dimmi la cifra, per esempio 1.200 euro.',
+  noInvoiceAmount: 'Di quanto è la fattura?',
+  noWaitingFrom: (who: string) => `Non ho acquisti di ${who} che aspettano la fattura. Se è una spesa nuova dimmi: ho pagato, la cifra e cosa.`,
+  noWaiting: 'Non ho acquisti che aspettano la fattura. Se è una spesa nuova dimmi: ho pagato, la cifra e cosa.',
+  whichWaiting: (k: number) => `Ci sono ${k} acquisti che aspettano la fattura. Dimmi anche il fornitore.`,
+
+  // to bring
+  bringNone: (job: string) => `Per ${job} non hai niente da portare.`,
+  bringSome: (job: string, list: string) => `Per ${job} porta: ${list}.`,
+  bringAllNone: 'Non hai segnato niente da portare.',
+  askBring: 'Lo aggiungo alle cose da portare?',
+  noBringText: 'Cosa devi portare?',
+  noJob: (name: string) => `${name} non ha lavori aperti. Le cose da portare si segnano su un lavoro.`,
+  bringWhichClient: 'Da quale cliente? Dimmi per esempio: da Gallo porta il piede di porco.',
 
   // agenda
   agendaNone: (day: string) => `${day} non hai niente in agenda.`,
@@ -68,6 +107,11 @@ export const say = {
   savedReminder: (when: string) => `Fatto, te lo ricordo ${when}.`,
   savedEvent: (when: string) => `Fatto, è in agenda ${when}.`,
   savedMeasure: (scheda: string) => `Fatto, misura aggiunta a ${scheda}.`,
+  savedExpense: 'Fatto, spesa segnata.',
+  savedIncome: 'Fatto, incasso segnato.',
+  savedWaiting: 'Fatto, l’acquisto aspetta la fattura.',
+  savedInvoice: 'Fatto, importo della fattura segnato.',
+  savedBring: (what: string, job: string) => `Fatto, ${what} è tra le cose da portare per ${job}.`,
   cancelled: 'Va bene, non ho segnato niente.',
   see: 'Vedi',
   correctHint: 'Correggi la frase e mandala di nuovo.',
@@ -92,6 +136,15 @@ export const fieldLabel = {
   quantity: 'Quantità',
   sheet: 'Scheda',
   note: 'Attenzione',
+  amount: 'Importo',
+  category: 'Voce',
+  supplier: 'Fornitore',
+  document: 'Documento',
+  method: 'Pagato con',
+  job: 'Lavoro',
+  day: 'Giorno',
+  bring: 'Da portare',
+  purchase: 'Acquisto',
 } as const;
 
 export const words = {
@@ -105,7 +158,21 @@ export const words = {
   noDate: 'senza data di posa',
   ddt: (num: string) => `DDT ${num}`,
   withClient: (label: string, name: string) => `${label} da ${name}`,
+  toInvoice: 'da mettere quando arriva la fattura',
+  docLabel: { ddt: 'DDT', fattura: 'Fattura', scontrino: 'Scontrino', ricevuta: 'Ricevuta' } as Record<string, string>,
+  periodWord: { oggi: 'Oggi', settimana: 'Questa settimana', mese: 'Questo mese', anno: 'Quest’anno' } as Record<string, string>,
+  stepLine: (label: string, formula: string, mm: string) => `${label}: ${formula} = ${mm}`,
+  glassOrder: 'Per il vetraio',
+  sashes: (k: number) => (k === 1 ? '1 anta' : `${k} ante`),
 } as const;
+
+/** Euro amounts as they are read aloud: "85 euro", "85,50 euro", "1.200 euro". */
+export function euro(cents: number): string {
+  const abs = Math.abs(cents);
+  const e = String(Math.floor(abs / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const c = abs % 100;
+  return `${e}${c ? `,${String(c).padStart(2, '0')}` : ''} euro`;
+}
 
 /** Example phrases shown as chips. They must all be understood by the bot (unit test). */
 export const examples = {
@@ -119,6 +186,11 @@ export const examples = {
     'Nuovo cliente Mario Bruno 3331234567',
     'Fissa un sopralluogo da Esposito giovedì alle 9',
     'Aggiungi misura finestra 120 per 145 al cliente Rossi',
+    'Calcola i vetri per finestra 120 per 145, due ante',
+    'Ho pagato 85 euro di gasolio',
+    'Rossi mi ha pagato 1.200 euro con bonifico',
+    'Quanto ho speso questo mese?',
+    'Da Gallo porta il piede di porco',
   ],
   fallback: ['Cosa ho oggi?', 'Cerca cliente Rossi', 'Cosa sai fare?'],
 } as const;

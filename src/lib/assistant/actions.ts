@@ -1,6 +1,6 @@
 // Writes the assistant prepares. A draft is only a proposal: nothing changes until the user taps
 // Conferma and `apply` runs. Pure: takes the data, returns new data (the store swaps it in).
-import type { Cliente, Dati, Evento, Id, RigaMisura, SchedaMisure, TipoEvento } from '../store/models';
+import type { Cliente, Dati, Evento, Id, Movimento, RigaMisura, SchedaMisure, TipoDocMovimento, TipoEvento, TipoMovimento } from '../store/models';
 import { words } from './phrases.it';
 import { toLocalIso } from './when';
 
@@ -18,7 +18,26 @@ export type Draft =
       larghezzaMm: number;
       altezzaMm: number;
       trascrizione: string;
-    };
+    }
+  | {
+      type: 'movimento';
+      tipo: TipoMovimento;
+      /** Missing while a purchase waits for its invoice. */
+      importoCents?: number;
+      voce: string;
+      data: string;
+      descrizione?: string;
+      clienteId?: Id;
+      lavoroId?: Id;
+      fornitore?: string;
+      metodo?: string;
+      documento?: { tipo: TipoDocMovimento; numero?: string };
+      inAttesaFattura?: boolean;
+      trascrizione: string;
+    }
+  /** The invoice of a purchase made with a DDT: fills in the amount. */
+  | { type: 'fattura'; movimentoId: Id; importoCents: number; numero?: string; data: string }
+  | { type: 'daPortare'; lavoroId: Id; lavoroTitolo: string; testo: string };
 
 export interface Applied {
   dati: Dati;
@@ -74,6 +93,30 @@ export function apply(draft: Draft, dati: Dati, now: Date): Applied {
       }
       const scheda: SchedaMisure = { id: newId('s'), ...base, clienteId: draft.clienteId, titolo: draft.schedaTitolo, righe: [riga], foto: [] };
       return { dati: { ...dati, schede: [...dati.schede, scheda] }, id: scheda.id, route: `/misure/${scheda.id}` };
+    }
+    case 'movimento': {
+      const { type: _t, ...fields } = draft;
+      const m: Movimento = { id: newId('m'), ...base, ...fields };
+      return { dati: { ...dati, movimenti: [...dati.movimenti, m] }, id: m.id, route: '/conti' };
+    }
+    case 'fattura': {
+      const movimenti = dati.movimenti.map((m) =>
+        m.id === draft.movimentoId
+          ? {
+              ...m, updatedAt: stamp, importoCents: draft.importoCents, inAttesaFattura: false,
+              documento: { tipo: 'fattura' as const, numero: draft.numero, data: draft.data },
+            }
+          : m,
+      );
+      return { dati: { ...dati, movimenti }, id: draft.movimentoId, route: '/conti' };
+    }
+    case 'daPortare': {
+      const lavori = dati.lavori.map((l) =>
+        l.id === draft.lavoroId
+          ? { ...l, updatedAt: stamp, daPortare: [...(l.daPortare ?? []), { id: newId('dp'), testo: draft.testo, fatto: false }] }
+          : l,
+      );
+      return { dati: { ...dati, lavori }, id: draft.lavoroId, route: `/lavori/${draft.lavoroId}` };
     }
   }
 }

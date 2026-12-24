@@ -20,5 +20,7 @@ export function makeContext(config: Config, profile: Profile, dati: Dati, now = 
     userName: config.user.callMe || config.user.name,
     lengthInput: config.units.lengthInput,
     eventLabels: profile.eventTypes,
+    glass: config.glassCalc,
+    ledger: config.ledger,
   };
 }

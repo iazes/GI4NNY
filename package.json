@@ -14,7 +14,8 @@
     "test": "vitest run",
     "e2e": "playwright test",
     "size": "node scripts/check-size.mjs",
-    "cap:sync": "npm run build && cap sync android"
+    "cap:sync": "npm run build && cap sync android",
+    "build:preview": "GI4NNY_PREVIEW=1 VITE_PREVIEW=1 vite build --base ./ --outDir preview-dist"
   },
   "dependencies": {
     "@aparajita/capacitor-biometric-auth": "^10.0.0",

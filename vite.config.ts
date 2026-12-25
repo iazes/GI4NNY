@@ -23,7 +23,8 @@ const cspPlugin = (): Plugin => ({
 });
 
 export default defineConfig({
-  plugins: [svelte(), cspPlugin()],
+  // The browser preview published as a claude.ai page runs under that host's own policy (DECISIONS D46).
+  plugins: process.env.GI4NNY_PREVIEW ? [svelte()] : [svelte(), cspPlugin()],
   base: './',
   build: {
     target: 'es2022',

@@ -140,3 +140,6 @@ Why: that is how the father works (SPEC §4.4). `Voce.calcolo` stores type, size
 
 **D45 · Built-in PDF layout until Nicola's template exists.**
 Why: the quote has to leave the phone now. `src/lib/pdf/pdf-quote.ts` draws a clean A4 with Helvetica (accents, € and × included); when `templates/preventivo/template.pdf` and `layout.json` arrive, the same input fills them.
+
+**D46 · A browser preview of the app for Nicola, built with `npm run build:preview`.**
+Why: Nicola could not see the app without installing the APK. The preview build uses relative paths, skips the CSP meta (the hosting page has its own policy), opens on Oggi with the demo data, and falls back to unsaved demo data when browser storage is blocked. It is shown inside a phone frame (`app.html` in an iframe). Voice and PDF only work on the phone. The phone build is unchanged.

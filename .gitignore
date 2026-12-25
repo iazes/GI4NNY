@@ -42,3 +42,4 @@ graphify-out/.graphify_labels.json.sig
 graphify-out/.graphify_labels.pending.json
 graphify-out/.graphify_partition_cache.json
 graphify-out/20*/
+preview-dist/

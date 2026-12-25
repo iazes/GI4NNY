@@ -51,6 +51,13 @@ class Store {
       this.status = 'ready';
       this.watch();
     } catch (e) {
+      // In a browser whose storage is blocked (a sandboxed preview) show the demo data, unsaved.
+      if (!isNative() && !(e instanceof StoreUnreadableError)) {
+        this.file = null;
+        this.dati = (await import('../demo/demo')).buildDemoData();
+        this.status = 'ready';
+        return;
+      }
       this.file = null; // never overwrite files we could not read
       this.error = e instanceof StoreUnreadableError ? 'unreadable' : e instanceof Error && e.name === 'NewerSchemaError' ? 'newer' : 'other';
       this.status = 'error';

@@ -38,7 +38,8 @@ class ConfigStore {
       }
     }
     this.value = buildConfig(this.overrides).config;
-    this.onboarded = (await prefs.get(KEY_ONBOARDED)) === '1';
+    // The browser preview (VITE_PREVIEW) opens straight on Oggi with the demo data.
+    this.onboarded = import.meta.env.VITE_PREVIEW === '1' || (await prefs.get(KEY_ONBOARDED)) === '1';
     this.loaded = true;
     this.apply();
   }
